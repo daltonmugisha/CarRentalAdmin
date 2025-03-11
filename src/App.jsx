@@ -1,18 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./components/home";
+import Navbar from "./components/navbar";
+import Testimonials from "./components/reviews";
+import Reviews from "./components/reviews";
+import Services from "./components/services";
+
+
+
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div className='bg-gray-700 h-full'>
-        <p className='text-white'>Hii</p>
-        </div>
-    </>
-  )
+    <Router>
+      <div className="bg-white min-h-screen text-center text-white">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={
+            <>
+          <Home />
+          <Services />
+          <Testimonials/>
+          </>
+          } />
+        </Routes>
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;
