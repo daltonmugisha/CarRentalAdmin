@@ -4,8 +4,16 @@ import Navbar from "./components/navbar";
 import Testimonials from "./components/reviews";
 import Reviews from "./components/reviews";
 import Services from "./components/services";
-
-
+import TrustedCompanies from "./components/company";
+import PartnerLogos from "./components/partener";
+import CustomerReviews from "./components/customer";
+import CaseStudies from "./components/caseStudy";
+import GreatSoftware from "./components/greatSoftware";
+import DesignDevelopmentApproach from "./components/features";
+import TechStack from "./components/techStack";
+import HowDevelopmentWorks from "./components/howDev";
+import FeaturedResources from "./components/resources";
+import Footer from "./components/footer";
 
 
 function App() {
@@ -18,7 +26,16 @@ function App() {
             <>
           <Home />
           <Services />
-          <Testimonials/>
+          <TrustedCompanies />
+          <PartnerLogos />
+          <Testimonials />
+            <CaseStudies />
+            <GreatSoftware />
+            <DesignDevelopmentApproach />
+            <TechStack />
+            <HowDevelopmentWorks />
+            <FeaturedResources />
+            <Footer />
           </>
           } />
         </Routes>
