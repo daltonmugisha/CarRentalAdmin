@@ -2,31 +2,34 @@ import React from "react";
 
 const TrustedCompanies = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+    <section className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8 mb-15">
       {/* Text Section */}
-      <div>
-        <h2 className="text-3xl font-semibold mb-4 text-red-700">
-          Leading companies trust us <br />
-          <span className="font-bold">to develop software</span>
+      <div className="text-center md:text-left">
+        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto md:mx-0 mt-2 mb-5"></div>
+
+        <h2 className="text-3xl font-semibold mb-4 text-black">
+          Businesses trust us <br />
+          <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+            to streamline operations with AI
+          </span>
         </h2>
         <p className="text-gray-600 mb-4">
-          We <span className="text-pink-500">add development capacity</span> to tech teams. Our value isn’t limited
-          to building teams but is equally distributed across the project lifecycle. We are a custom software
-          development company that guarantees the successful delivery of your project.
+          Our advanced AI-powered solutions revolutionize <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+            booking, scheduling, and customer interactions
+          </span>. Bonet Concierge Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
         </p>
-        <a href="#" className="text-pink-600 font-medium flex items-center hover:underline">
-          See more informations <span className="ml-2">→</span>
+        <a href="#" className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-medium flex items-center justify-center md:justify-start hover:underline">
+          Learn more about our AI solutions <span className="ml-2">→</span>
         </a>
       </div>
       
-      {/* Image Section */}
-      <div className="w-full max-w-2xl mx-auto overflow-hidden rounded-2xl shadow-lg">
-      <video autoPlay muted loop className="w-full h-auto">
-        <source src="../assets/images/vd.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-
+      {/* Video Section */}
+      <div className="w-full max-w-2xl mx-auto overflow-hidden rounded-2xl shadow-lg flex justify-center">
+        <video autoPlay muted loop className="w-full h-auto">
+          <source src="../assets/videos/ai_services.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
     </section>
   );
 };

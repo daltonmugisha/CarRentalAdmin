@@ -1,57 +1,90 @@
 import React from "react";
 
-const teamSections = [
+const aiFeatures = [
   {
-    image: "../assets/images/mobille.png",
-    name: "Joseph Simpkins",
-    title: "Build the right team to scale",
+    image: "../assets/images/s1.jpeg",
+    profile: "../assets/images/pr1.png",
+    name: "Michael Thompson",
+    title: "AI-Powered Chatbot for Customer Support",
     description:
-      "Finding the right talent is never easy. When you hire the best talent that suits your needs, tackle key problems, and scale with the right team members, you ensure success.",
-    highlight: "Our delivery model helps you cut costs and deliver with higher impact.",
+      "Enhance customer experience with an AI-driven chatbot that provides instant responses to FAQs, assists with bookings, and guides business registration processes, ensuring seamless communication and engagement.",
+    highlight:
+      "AI chatbots streamline interactions, reducing response time and improving customer satisfaction.",
     link: "#",
   },
   {
-    image: "../assets/images/mobill.png",
-    name: "Jonathan Richardson",
-    title: "Build the right team to scale",
+    image: "../assets/images/s2.jpeg",
+    profile: "../assets/images/pr2.png",
+    name: "Sophia Martinez",
+    title: "AI-Driven Booking System for Hotels & Transport",
     description:
-      "Finding the right talent is never easy. When you hire the best talent that suits your needs, tackle key problems, and scale with the right team members, you ensure success.",
-    highlight: "Our delivery model helps you cut costs and deliver with higher impact.",
+      "Optimize travel and hospitality experiences with an AI-powered booking system that personalizes recommendations and simplifies reservations for hotels, transport, and tours, making trip planning effortless.",
+    highlight:
+      "AI-based automation enhances efficiency, reducing errors and maximizing user convenience.",
     link: "#",
   },
   {
-    image: "../assets/images/mob.png",
-    name: "Jessica Anderson",
-    title: "Build the right team to scale",
+    image: "../assets/images/s3.jpeg",
+    profile: "../assets/images/pr3.png",
+    name: "Daniel Carter",
+    title: "AI-Powered Business Insights & Document Assistance",
     description:
-      "Finding the right talent is never easy. When you hire the best talent that suits your needs, tackle key problems, and scale with the right team members, you ensure success.",
-    highlight: "Our delivery model helps you cut costs and deliver with higher impact.",
+      "Leverage AI to generate business insights, analyze trends, and assist with document preparation for business setup, enabling data-driven decision-making and smoother administrative processes.",
+    highlight:
+      "AI analytics help businesses gain a competitive edge through intelligent data processing and automation.",
     link: "#",
   },
 ];
 
-const GreatSoftware = () => {
+const AiSolutions = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
-      <h2 className="text-center text-xl font-semibold mb-2 text-gray-800">Way of building</h2>
-      <h3 className="text-center text-3xl font-bold mb-6 text-gray-800">Great Software</h3>
+        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-center text-xl font-semibold mb-2 text-gray-800">
+        Transforming Business with
+      </h2>
+      <h3 className="text-center text-3xl font-bold mb-6 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        AI-Powered Solutions
+      </h3>
       <div className="space-y-10">
-        {teamSections.map((section, index) => (
+        {aiFeatures.map((feature, index) => (
           <div
             key={index}
-            className={`flex flex-col md:flex-row items-center gap-6 ${index % 2 === 1 ? "md:flex-row-reverse" : ""}`}
+            className={`flex flex-col md:flex-row items-center gap-6 ${
+              index % 2 === 1 ? "md:flex-row-reverse" : ""
+            }`}
           >
             <img
-              src={section.image}
-              alt={section.title}
+              src={feature.image}
+              alt={feature.title}
               className="w-full md:w-1/2 rounded-lg object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
-              <h4 className="text-xl font-bold text-gray-800 mb-2">{section.title}</h4>
-              <p className="text-gray-600 mb-2">{section.description}</p>
-              <p className="text-pink-600 font-semibold mb-4">{section.highlight}</p>
-              <a href={section.link} className="text-pink-600 font-semibold hover:underline">Learn more →</a>
-              <p className="text-gray-500 mt-2">— {section.name}</p>
+              <h4 className="text-xl font-bold text-[#1A202C] mb-2" style={{ fontSize: "28px" }}>
+                {feature.title}
+              </h4>
+              <p className="text-[#2D3748] mb-2" style={{ fontSize: "18px" }}>
+                {feature.description}
+              </p>
+              {/* Styled Quote Section */}
+              <div className="flex items-start gap-3 mt-4">
+                <div className="w-1 h-full bg-gradient-to-b from-[#57007B] to-[#F76680]"></div>
+                <p className="text-lg italic text-gray-600 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                  "{feature.highlight}"
+                </p>
+              </div>
+              {/* Learn more link */}
+              <a href={feature.link} className="bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
+                Learn more →
+              </a>
+              {/* Name, Profile & Title */}
+              <div className="mt-4 flex items-center gap-3">
+                <img src={feature.profile} alt={feature.name} className="w-10 h-10 rounded-full object-cover" />
+                <div>
+                  <p className="text-gray-700 font-medium">{feature.name}</p>
+                  <span className="text-gray-500 text-sm">AI Specialist</span>
+                </div>
+              </div>
             </div>
           </div>
         ))}
@@ -60,4 +93,4 @@ const GreatSoftware = () => {
   );
 };
 
-export default GreatSoftware;
+export default AiSolutions;

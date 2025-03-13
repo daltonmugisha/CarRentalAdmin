@@ -13,7 +13,9 @@ import DesignDevelopmentApproach from "./components/features";
 import TechStack from "./components/techStack";
 import HowDevelopmentWorks from "./components/howDev";
 import FeaturedResources from "./components/resources";
-import Footer from "./components/footer";
+import SuperFooter from "./components/Superfooter";
+import FAQ from "./components/footer";
+
 
 
 function App() {
@@ -24,18 +26,20 @@ function App() {
         <Routes>
           <Route path="/" element={
             <>
-          <Home />
-          <Services />
-          <TrustedCompanies />
-          <PartnerLogos />
-          <Testimonials />
+             <Home />
+             <Services />
+             <TrustedCompanies />
+             <PartnerLogos />
+             <Testimonials />
             <CaseStudies />
             <GreatSoftware />
             <DesignDevelopmentApproach />
-            <TechStack />
+            {/* <TechStack /> */}
             <HowDevelopmentWorks />
             <FeaturedResources />
-            <Footer />
+            <FAQ/>
+            <SuperFooter/>
+            
           </>
           } />
         </Routes>

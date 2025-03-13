@@ -1,70 +1,80 @@
 import React from "react";
-import { RiShieldCheckLine } from "react-icons/ri";
-import { CiBarcode } from "react-icons/ci";
-import { LuSearchCheck } from "react-icons/lu";
-import { FaRegFileCode } from "react-icons/fa";
-import { FaBug } from "react-icons/fa";
-
+import { RiRobot2Line } from "react-icons/ri";
+import { MdSupportAgent, MdInsights } from "react-icons/md";
+import { FaHotel, FaMicrophoneAlt } from "react-icons/fa";
+import { AiOutlineFileSearch } from "react-icons/ai";
 
 const features = [
   {
-    title: "UX Driven Engineering",
+    title: "AI-Powered Chatbot",
     description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <CiBarcode className="w-6 h-6 text-white" />,
-    iconBg: "bg-black",
-  },
-  {
-    title: "Developing Shared Understanding",
-    description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <LuSearchCheck className="w-6 h-6 text-white" />,
+      "Our AI chatbot assists with customer support, answering FAQs, handling bookings, and guiding users through business registration.",
+    icon: <MdSupportAgent className="w-6 h-6 text-white" />,
     iconBg: "bg-blue-500",
   },
   {
-    title: "Proven Experience and Expertise",
+    title: "Smart Booking System",
     description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <RiShieldCheckLine className="w-6 h-6 text-white" />,
-    iconBg: "bg-pink-500",
-  },
-  {
-    title: "Security & Intellectual Property (IP)",
-    description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <FaRegFileCode className="w-6 h-6 text-white" />,
+      "The AI-driven booking system automates hotel, transport, and tour reservations, offering seamless scheduling and real-time updates.",
+    icon: <FaHotel className="w-6 h-6 text-white" />,
     iconBg: "bg-green-500",
   },
   {
-    title: "Code Reviews",
+    title: "Personalized Recommendations",
     description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <FaRegFileCode className="w-6 h-6 text-white" />,
+      "AI analyzes user behavior to offer personalized recommendations, enhancing user experience and engagement.",
+    icon: <RiRobot2Line className="w-6 h-6 text-white" />,
+    iconBg: "bg-purple-500",
+  },
+  {
+    title: "AI-Driven Document Assistance",
+    description:
+      "Our AI tools help users generate, review, and manage business setup documents, simplifying administrative tasks.",
+    icon: <AiOutlineFileSearch className="w-6 h-6 text-white" />,
     iconBg: "bg-yellow-500",
   },
   {
-    title: "Quality Assurance & Testing",
+    title: "Business Insights & Reports",
     description:
-      "Unlike other companies, we are a UX first development company. Projects are driven by designers and they make sure design and experiences translate to code.",
-    icon: <FaBug className="w-6 h-6 text-white" />,
-    iconBg: "bg-purple-500",
+      "AI gathers and processes data to generate actionable business insights and detailed reports for strategic decision-making.",
+    icon: <MdInsights className="w-6 h-6 text-white" />,
+    iconBg: "bg-pink-500",
+  },
+  {
+    title: "Voice Assistant Integration",
+    description:
+      "Enable hands-free customer interaction with an AI-powered voice assistant for answering queries and assisting users.",
+    icon: <FaMicrophoneAlt className="w-6 h-6 text-white" />,
+    iconBg: "bg-red-500",
   },
 ];
 
-const DesignDevelopmentApproach = () => {
+const AIFeatures = () => {
   return (
-    <div className="py-16 px-6 max-w-7xl mx-auto text-center">
-      <h2 className="text-gray-700 text-lg font-medium">Our design and</h2>
-      <h3 className="text-2xl font-bold text-gray-900">development approach</h3>
+    <div className="py-16 px-6 max-w-7xl mx-auto text-center border-2 border-[#E7DAED] rounded-lg">
+        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-gray-700 text-3xl font-medium">Our AI-Powered</h2>
+      <h3 className="text-3xl font-bold bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        Features & Benefits
+      </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
         {features.map((feature, index) => (
-          <div key={index} className="bg-white shadow-md p-6 rounded-lg text-left flex items-start">
-            <div className={`w-10 h-10 flex-shrink-0 rounded-full flex items-center justify-center ${feature.iconBg} mr-4`}>
+          <div
+            key={index}
+            className="bg-white shadow-md p-6 rounded-lg text-left flex items-start border border-[#E7DAED]"
+          >
+            <div
+              className={`w-10 h-10 flex-shrink-0 rounded-full flex items-center justify-center ${feature.iconBg} mr-4`}
+            >
               {feature.icon}
             </div>
             <div>
-              <h4 className="text-lg font-semibold text-gray-900">{feature.title}</h4>
-              <p className="text-gray-600 mt-2 text-sm">{feature.description}</p>
+              <h4 className="text-lg font-semibold text-[#1A202C]" style={{ fontSize: "20px" }}>
+                {feature.title}
+              </h4>
+              <p className="text-gray-600 mt-2 text-sm" style={{ fontSize: "14px" }}>
+                {feature.description}
+              </p>
             </div>
           </div>
         ))}
@@ -73,4 +83,4 @@ const DesignDevelopmentApproach = () => {
   );
 };
 
-export default DesignDevelopmentApproach;
+export default AIFeatures;

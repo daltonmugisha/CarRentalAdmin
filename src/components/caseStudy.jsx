@@ -2,26 +2,26 @@ import React from "react";
 
 const caseStudies = [
   {
-    image: "../assets/images/mobille.png",
-    title: "Website Design for SCFC Canada",
+    image: "../assets/images/cs1.jpeg",
+    title: "AI-Powered Chatbot for Customer Support",
     description:
-      "Born out of a vision, a single-minded objective that puts service before anything else, Swift Clearance and Forwarding Corp. surging forth to deliver the best services in the shipping and logistics scenario. Its meteoric rise stems out of a solid foundation. The management boasts of over 20 years of rich and varied experience in the shipping and freight forwarding industry.",
+      "We developed an advanced AI chatbot that handles customer queries, assists with bookings, and guides users through business registration. The chatbot significantly improved response time, reducing customer wait times by 60%.",
     link: "#",
     bgColor: "bg-blue-100",
   },
   {
-    image: "../assets/images/mobill.png",
-    title: "Website Design for SCFC Canada",
+    image: "../assets/images/cs2.jpeg",
+    title: "AI-Driven Booking System for Hotels & Transport",
     description:
-      "Born out of a vision, a single-minded objective that puts service before anything else, Swift Clearance and Forwarding Corp. surging forth to deliver the best services in the shipping and logistics scenario. Its meteoric rise stems out of a solid foundation. The management boasts of over 20 years of rich and varied experience in the shipping and freight forwarding industry.",
+      "Our AI-powered booking system automates hotel, transport, and tour reservations. By leveraging machine learning, it provides dynamic pricing, personalized recommendations, and optimizes availability based on real-time data.",
     link: "#",
     bgColor: "bg-green-100",
   },
   {
-    image: "../assets/images/mob.png",
-    title: "Website Design for SCFC Canada",
+    image: "../assets/images/cs3.jpeg",
+    title: "AI-Powered Business Insights & Document Assistance",
     description:
-      "Born out of a vision, a single-minded objective that puts service before anything else, Swift Clearance and Forwarding Corp. surging forth to deliver the best services in the shipping and logistics scenario. Its meteoric rise stems out of a solid foundation. The management boasts of over 20 years of rich and varied experience in the shipping and freight forwarding industry.",
+      "This AI-driven solution offers automated document assistance for business setup and provides deep business insights. It analyzes customer behavior, financial trends, and generates predictive reports to help businesses make data-driven decisions.",
     link: "#",
     bgColor: "bg-pink-100",
   },
@@ -30,28 +30,46 @@ const caseStudies = [
 const CaseStudies = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
-      <h2 className="text-center text-3xl font-semibold mb-6">
-        Our recent <span className="font-bold">Case studies</span>
+        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-center text-3xl mb-6 text-black mx-auto" style={{ maxWidth: "250px" }}>
+        Our recent{" "}
+        <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          AI Solutions
+        </span>
       </h2>
       <div className="space-y-6">
         {caseStudies.map((study, index) => (
-          <div key={index} className={`p-6 rounded-lg ${study.bgColor} flex flex-col md:flex-row items-center`}> 
+          <div key={index} className={`p-6 rounded-lg ${study.bgColor} flex flex-col md:flex-row items-center`}>
             <img
               src={study.image}
               alt={study.title}
               className="w-full md:w-1/3 rounded-lg object-cover mb-4 md:mb-0"
             />
             <div className="md:ml-6 text-center md:text-left">
-              <h3 className="text-xl font-semibold mb-2">{study.title}</h3>
-              <p className="text-gray-600 mb-4">{study.description}</p>
-              <a href={study.link} className="text-pink-600 font-semibold hover:underline">Read more →</a>
+              <h3 className="font-semibold mb-2" style={{ color: "#2D3748", fontSize: "28px" }}>
+                {study.title}
+              </h3>
+              <p className="mb-4" style={{ color: "#4A5568", fontSize: "14px" }}>
+                {study.description}
+              </p>
+              <div className="text-right">
+                <a
+                  href={study.link}
+                  className="font-semibold hover:underline bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+                >
+                  Read more →
+                </a>
+              </div>
             </div>
           </div>
         ))}
       </div>
-      <div className="text-center mt-6">
-        <a href="#" className="text-pink-600 font-semibold hover:underline">
-          Read more case studies →
+      <div className="text-right mt-6">
+        <a
+          href="#"
+          className="font-semibold hover:underline bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+        >
+          Read more Solutions →
         </a>
       </div>
     </section>

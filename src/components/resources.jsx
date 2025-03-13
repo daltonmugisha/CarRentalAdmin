@@ -1,47 +1,48 @@
-import { FaArrowRight } from "react-icons/fa";
+import React from "react";
+import { FaArrowRight } from "react-icons/fa6";
 
 const resources = [
   {
     id: 1,
-    image: "../assets/images/comp.png",
-    title: "How to Build a Scalable Application up to 1 Million Users on AWS",
+    image: "../assets/images/ai_chatbot.png",
+    title: "Leveraging AI Chatbots for Seamless Customer Support",
   },
   {
     id: 2,
-    image: "../assets/images/computer.png",
-    title: "How to Build a Scalable Application up to 1 Million Users on AWS",
+    image: "../assets/images/ai_booking.png",
+    title: "Building an AI-Powered Booking System for Hotels and Tours",
   },
   {
     id: 3,
-    image: "../assets/images/comp.png",
-    title: "How to Build a Scalable Application up to 1 Million Users on AWS",
+    image: "../assets/images/ai_recommendations.png",
+    title: "Personalized AI Recommendations: Enhancing User Experience",
   },
   {
     id: 4,
-    image: "../assets/images/computer.png",
-    title: "How to Build a Scalable Application up to 1 Million Users on AWS",
-  },
-  {
-    id: 5,
-    image: "../assets/images/comp.png",
-    title: "How to Build a Scalable Application up to 1 Million Users on AWS",
+    image: "../assets/images/ai_insights.png",
+    title: "AI-Driven Business Insights: Making Data-Backed Decisions",
   },
 ];
 
 export default function FeaturedResources() {
   return (
     <section className="py-10 px-5">
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+
+      {/* Header Section */}
       <div className="text-center mb-8">
-        <h2 className="text-lg text-gray-500 uppercase">Featured</h2>
-        <h1 className="text-3xl font-bold text-gray-900">Resources</h1>
-        <div className="w-12 h-1 bg-purple-500 mx-auto mt-2"></div>
+        <h2 className="text-lg text-gray-500 uppercase">AI-Powered</h2>
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          Resources
+        </h1>
       </div>
 
-      <div className="flex gap-6 overflow-x-auto hide-scrollbar">
+      {/* Cards Section */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {resources.map((resource) => (
           <div
             key={resource.id}
-            className="min-w-[250px] md:min-w-[300px] lg:min-w-[350px] bg-white shadow-md rounded-lg overflow-hidden"
+            className="bg-white shadow-lg rounded-lg border border-gray-200 overflow-hidden"
           >
             <img
               src={resource.image}
@@ -52,13 +53,18 @@ export default function FeaturedResources() {
               <h3 className="text-lg font-semibold text-gray-900">
                 {resource.title}
               </h3>
-              <div className="mt-4 flex items-center text-purple-600 font-medium">
-                <span>Read More</span>
-                <FaArrowRight className="ml-2" />
-              </div>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* More Features Button */}
+      <div className="flex justify-center mt-8">
+        <button className="px-6 py-3 text-lg font-semibold rounded-lg border border-gray-300 bg-gradient-to-r from-[#57007B] to-[#F76680] hover:shadow-md transition duration-300">
+          <span className="text-white bg-clip-text text-transparent">
+            Explore More AI Features
+          </span>
+        </button>
       </div>
     </section>
   );

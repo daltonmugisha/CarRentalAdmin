@@ -4,63 +4,70 @@ const HowDevelopmentWorks = () => {
   const steps = [
     {
       id: "#1",
-      title: "Assemble the right team",
+      title: "AI-Powered Chatbot",
       description:
-        "We handle all aspects of vetting and choosing the right team so that you don’t have the time, expertise, or desire to do.",
+        "Our intelligent chatbot assists customers 24/7, answering FAQs, guiding business registrations, and handling bookings effortlessly.",
     },
     {
       id: "#2",
-      title: "Sprint planning",
+      title: "Smart Booking System",
       description:
-        "Sprint roadmap is a collective planning effort. Team members collaborate to clarify items and ensure shared understanding.",
+        "AI-driven booking for hotels, transport, and tours, ensuring seamless scheduling and a personalized experience for users.",
     },
     {
       id: "#3",
-      title: "Tech architecture",
+      title: "Personalized Recommendations",
       description:
-        "We break monolithic apps into microservices. Decoupling the code allows teams to move faster and more independently.",
+        "By analyzing user behavior, our AI provides tailored suggestions to enhance engagement and satisfaction.",
     },
     {
       id: "#4",
-      title: "Standups & weekly demos",
+      title: "AI Document Assistance",
       description:
-        "Standups, weekly demos, and weekly reviews make sure everyone is on the same page and can raise their concerns.",
+        "From business setup paperwork to contract generation, AI streamlines document handling for accuracy and efficiency.",
     },
     {
       id: "#5",
-      title: "Code reviews",
+      title: "Business Insights & Reports",
       description:
-        "Code reviews before release help detect issues like memory leaks, file leaks, performance signs, and general bad smells.",
+        "AI-driven analytics provide deep insights, helping businesses make data-backed decisions with confidence.",
     },
     {
       id: "#6",
-      title: "Iterative delivery",
+      title: "Voice Assistant Integration",
       description:
-        "We divide the implementation process into several checkpoints rather than a single deadline.",
+        "Customers can interact with our voice assistant for instant support, making the experience more interactive and convenient.",
     },
   ];
 
   return (
     <div className="bg-white py-16 px-6 text-center">
-      <h2 className="text-lg text-gray-600">How development</h2>
-      <h1 className="text-2xl font-bold text-gray-900">
-        through Alcaline works
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-3xl text-gray-600">How AI</h2>
+      <h1 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        Powers Your Business
       </h1>
+
       <div className="relative mt-12 max-w-4xl mx-auto">
-        <div className="absolute left-1/2 top-8 w-1 h-full bg-gray-300 transform -translate-x-1/2"></div>
-        <div className="grid grid-cols-3 gap-6 relative">
+        {/* Vertical Line for Desktop */}
+        <div className="hidden md:block absolute left-1/2 top-8 w-1 h-full bg-gray-300 transform -translate-x-1/2"></div>
+
+        {/* Responsive Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
           {steps.map((step, index) => (
             <div
               key={index}
-              className={`relative bg-white p-4 shadow-md rounded-md border-t-4 ${
-                index % 2 === 0 ? "border-pink-500" : "border-purple-500"
+              className={`relative bg-white p-6 shadow-md rounded-lg border-t-4 transition-all ${
+                index % 2 === 0 ? "border-blue-500" : "border-green-500"
               }`}
             >
-              <h3 className="font-bold text-gray-800">
-                <span className="text-pink-500">{step.id} </span>
+              <h3 className="font-bold text-[#1A202C]">
+                <span className="bg-gradient-to-r from-[#0066FF] to-[#00CC99] bg-clip-text text-transparent">
+                  {step.id}{" "}
+                </span>
                 {step.title}
               </h3>
-              <p className="text-sm text-gray-600 mt-2">{step.description}</p>
+              <p className="text-sm text-[#718096] mt-2">{step.description}</p>
             </div>
           ))}
         </div>
