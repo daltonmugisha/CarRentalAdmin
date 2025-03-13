@@ -15,6 +15,14 @@ import HowDevelopmentWorks from "./components/howDev";
 import FeaturedResources from "./components/resources";
 import SuperFooter from "./components/Superfooter";
 import FAQ from "./components/footer";
+import MissionVisionComponent from "./aboutUs/mission";
+import ExperienceComponent from "./aboutUs/experience";
+import AboutUs from "./aboutUs/about";
+import ServicesPage from "./services/service";
+import Pricing from "./pricing/price";
+import BookNow from "./bookNow/book";
+
+
 
 
 
@@ -43,6 +51,38 @@ function App() {
           </>
           } />
         </Routes>
+
+        <Route path="/about-us" element={
+          <>
+          <AboutUs />
+          <ExperienceComponent />
+          <MissionVisionComponent />
+          <Testimonials />
+          <SuperFooter />
+          </>
+        } />
+
+      <Route path="/services" element={
+          <>
+          <ServicesPage />
+          <FAQ />
+          <SuperFooter />
+          </>
+        } />
+
+      <Route path="/bookNow" element={
+          <>
+         <BookNow />
+          <SuperFooter />
+          </>
+        } />
+
+        <Route path="/pricing" element={
+          <>
+         <Pricing />
+          <SuperFooter />
+          </>
+        } />
       </div>
     </Router>
   );
