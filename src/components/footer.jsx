@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { motion } from "framer-motion";
 
 const faqs = [
   {
@@ -32,12 +33,18 @@ export default function FAQ() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+    <motion.div 
+      className="max-w-2xl mx-auto p-6"
+      initial={{ opacity: 0, y: -20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+    >
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
       <h2 className="text-2xl font-bold mb-4 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">FAQ</h2>
       <div className="space-y-4">
         {faqs.map((faq, index) => (
-          <div key={index}className="border rounded-lg p-4 shadow-md bg-white cursor-pointer"onClick={() => toggleFAQ(index)}>
+          <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>
             <div className="flex justify-between items-center">
               <p className="font-bold text-gray-600">{faq.question}</p>
               {openIndex === index ? (
@@ -52,6 +59,6 @@ export default function FAQ() {
           </div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

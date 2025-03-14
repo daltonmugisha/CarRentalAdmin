@@ -1,11 +1,11 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 
-const BookNow = () => {
+const FirstBook = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    date: "",
-    time: "",
+    phone: "",
     service: "",
   });
 
@@ -15,89 +15,107 @@ const BookNow = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Booking Confirmed! We will contact you soon.");
+    alert("Booking Confirmed! We will contact you soon via email for further details.");
   };
 
   return (
-    <div className="w-full flex flex-col items-center p-8 bg-white min-h-[500px]">
-      <h2 className="text-black text-3xl font-bold text-center mb-6">
-        Book <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Now</span>
-      </h2>
-      <form 
-        className="bg-gray-100 p-6 rounded-lg shadow-lg w-full max-w-lg" 
-        onSubmit={handleSubmit}
-      >
-        <div className="mb-4">
-          <label className="block text-gray-700">Name</label>
-          <input 
-            type="text" 
-            name="name" 
-            value={formData.name} 
-            onChange={handleChange} 
-            className="w-full p-2 border rounded mt-1"
-            required
-          />
+    <motion.div
+      initial={{ opacity: 0, y: -50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200"
+    >
+      {/* Left Side - Booking Form */}
+      <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
+        {/* Custom Header Shape */}
+        <div
+          className="absolute top-0 z-10 w-full max-w-md flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-5 pt-12 border-b border-gray-200"
+          style={{
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%)",
+            borderRadius: "12px 12px 0 0",
+          }}
+        >
+          <h3 className="text-lg sm:text-xl font-bold">Book Now</h3>
         </div>
 
-        <div className="mb-4">
-          <label className="block text-gray-700">Email</label>
-          <input 
-            type="email" 
-            name="email" 
-            value={formData.email} 
-            onChange={handleChange} 
-            className="w-full p-2 border rounded mt-1"
-            required
-          />
-        </div>
-
-        <div className="mb-4 grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-gray-700">Date</label>
-            <input 
-              type="date" 
-              name="date" 
-              value={formData.date} 
-              onChange={handleChange} 
-              className="w-full p-2 border rounded mt-1"
+        {/* Booking Form */}
+        <form
+          className="bg-white p-6 sm:p-8 border border-gray-200 shadow-lg rounded-lg w-full max-w-md relative z-0 mt-16"
+          onSubmit={handleSubmit}
+        >
+          <div className="mb-4">
+            <label className="block text-gray-700 text-sm font-medium">Name</label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
               required
             />
           </div>
-          <div>
-            <label className="block text-gray-700">Time</label>
-            <input 
-              type="time" 
-              name="time" 
-              value={formData.time} 
-              onChange={handleChange} 
-              className="w-full p-2 border rounded mt-1"
+
+          <div className="mb-4">
+            <label className="block text-gray-700 text-sm font-medium">Email</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
               required
             />
           </div>
-        </div>
 
-        <div className="mb-4">
-          <label className="block text-gray-700">Service</label>
-          <select 
-            name="service" 
-            value={formData.service} 
-            onChange={handleChange} 
-            className="w-full p-2 border rounded mt-1"
-            required
+          <div className="mb-4">
+            <label className="block text-gray-700 text-sm font-medium">Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
+              required
+            />
+          </div>
+
+          <div className="mb-4">
+            <label className="block text-gray-700 text-sm font-medium">Service</label>
+            <select
+              name="service"
+              value={formData.service}
+              onChange={handleChange}
+              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
+              required
+            >
+              <option value="">Select a Service</option>
+              <option value="AI-Powered Booking">AI-Powered Booking</option>
+              <option value="AI-Powered Scheduling">AI-Powered Scheduling</option>
+              <option value="Business Insights">Business Insights & Reporting</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
           >
-            <option value="">Select a Service</option>
-            <option value="AI-Powered Booking">AI-Powered Booking</option>
-            <option value="AI-Powered Scheduling">AI-Powered Scheduling</option>
-            <option value="Business Insights">Business Insights & Reporting</option>
-          </select>
-        </div>
+            Confirm Booking
+          </button>
+        </form>
+      </div>
 
-        <button type="submit" className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-90 transition-all">
-          Confirm Booking
-        </button>
-      </form>
-    </div>
+      {/* Right Side - Booking Info */}
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-12 mt-8 lg:mt-0">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
+          AI-Powered Booking System
+        </h1>
+        <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
+          Thank you for your interest! Once you complete your booking, we will reach out via email with further details regarding your reservation.
+        </p>
+      </div>
+    </motion.div>
   );
 };
 
-export default BookNow;
+export default FirstBook;

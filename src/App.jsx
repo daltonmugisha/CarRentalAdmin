@@ -21,6 +21,9 @@ import AboutUs from "./aboutUs/about";
 import ServicesPage from "./services/service";
 import Pricing from "./pricing/price";
 import BookNow from "./bookNow/book";
+import FirstPrice from "./pricing/firstprice";
+import FirstService from "./services/firstservice";
+import FirstBook from "./bookNow/firstbook";
 
 
 
@@ -29,62 +32,66 @@ import BookNow from "./bookNow/book";
 function App() {
   return (
     <Router>
-      <div className="bg-white min-h-screen text-center text-white">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={
-            <>
-             <Home />
-             <Services />
-             <TrustedCompanies />
-             <PartnerLogos />
-             <Testimonials />
-            <CaseStudies />
-            <GreatSoftware />
-            <DesignDevelopmentApproach />
-            {/* <TechStack /> */}
-            <HowDevelopmentWorks />
-            <FeaturedResources />
-            <FAQ/>
-            <SuperFooter/>
-            
-          </>
-          } />
-        </Routes>
+  <div className="bg-white min-h-screen text-center text-white">
+    <Navbar />
 
-        <Route path="/about-us" element={
-          <>
+    <Routes>
+      <Route path="/" element={
+        <>
+          <Home />
+          <Services />
+          <TrustedCompanies />
+          <PartnerLogos />
+          <Testimonials />
+          <CaseStudies />
+          <GreatSoftware />
+          <DesignDevelopmentApproach />
+          {/* <TechStack /> */}
+          <HowDevelopmentWorks />
+          <FeaturedResources />
+          <FAQ />
+          <SuperFooter />
+        </>
+      } />
+
+      <Route path="/about-us" element={
+        <>
           <AboutUs />
           <ExperienceComponent />
           <MissionVisionComponent />
           <Testimonials />
           <SuperFooter />
-          </>
-        } />
+        </>
+      } />
 
       <Route path="/services" element={
-          <>
+        <>
+          <FirstService/>
           <ServicesPage />
           <FAQ />
           <SuperFooter />
-          </>
-        } />
+        </>
+      } />
 
       <Route path="/bookNow" element={
-          <>
-         <BookNow />
+        <>
+          <FirstBook/>
+          <BookNow />
           <SuperFooter />
-          </>
-        } />
+        </>
+      } />
 
-        <Route path="/pricing" element={
-          <>
-         <Pricing />
+      <Route path="/pricing" element={
+        <>
+          <FirstPrice/>
+          <Pricing />
           <SuperFooter />
-          </>
-        } />
-      </div>
-    </Router>
+        </>
+      } />
+    </Routes>
+  </div>
+</Router>
+
   );
 }
 

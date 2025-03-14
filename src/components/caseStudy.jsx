@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const caseStudies = [
   {
@@ -30,8 +31,8 @@ const caseStudies = [
 const CaseStudies = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-center text-3xl mb-6 text-black mx-auto" style={{ maxWidth: "250px" }}>
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-center text-3xl mb-6 mx-auto text-black font-semibold" style={{ maxWidth: "250px" }}>
         Our recent{" "}
         <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
           AI Solutions
@@ -39,14 +40,21 @@ const CaseStudies = () => {
       </h2>
       <div className="space-y-6">
         {caseStudies.map((study, index) => (
-          <div key={index} className={`p-6 rounded-lg ${study.bgColor} flex flex-col md:flex-row items-center`}>
+          <motion.div
+            key={index}
+            className={`p-6 rounded-lg ${study.bgColor} flex flex-col md:flex-row items-center`}
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: true }}
+          >
             <img
               src={study.image}
               alt={study.title}
               className="w-full md:w-1/3 rounded-lg object-cover mb-4 md:mb-0"
             />
             <div className="md:ml-6 text-center md:text-left">
-              <h3 className="font-semibold mb-2" style={{ color: "#2D3748", fontSize: "28px" }}>
+              <h3 className="font-semibold mb-2 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "28px" }}>
                 {study.title}
               </h3>
               <p className="mb-4" style={{ color: "#4A5568", fontSize: "14px" }}>
@@ -61,7 +69,7 @@ const CaseStudies = () => {
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
       <div className="text-right mt-6">

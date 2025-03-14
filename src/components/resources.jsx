@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
 
 const resources = [
@@ -26,7 +27,13 @@ const resources = [
 
 export default function FeaturedResources() {
   return (
-    <section className="py-10 px-5">
+    <motion.section
+      className="py-10 px-5"
+      initial={{ opacity: 0, y: -50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+    >
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
 
       {/* Header Section */}
@@ -40,9 +47,13 @@ export default function FeaturedResources() {
       {/* Cards Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {resources.map((resource) => (
-          <div
+          <motion.div
             key={resource.id}
             className="bg-white shadow-lg rounded-lg border border-gray-200 overflow-hidden"
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
             <img
               src={resource.image}
@@ -50,22 +61,28 @@ export default function FeaturedResources() {
               className="w-full h-48 object-cover"
             />
             <div className="p-4">
-              <h3 className="text-lg font-semibold text-gray-900">
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
                 {resource.title}
               </h3>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
       {/* More Features Button */}
       <div className="flex justify-center mt-8">
-        <button className="px-6 py-3 text-lg font-semibold rounded-lg border border-gray-300 bg-gradient-to-r from-[#57007B] to-[#F76680] hover:shadow-md transition duration-300">
+        <motion.button
+          className="px-6 py-3 text-lg font-semibold rounded-lg border border-gray-300 bg-gradient-to-r from-[#57007B] to-[#F76680] hover:shadow-md transition duration-300"
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
           <span className="text-white bg-clip-text text-transparent">
             Explore More AI Features
           </span>
-        </button>
+        </motion.button>
       </div>
-    </section>
+    </motion.section>
   );
 }

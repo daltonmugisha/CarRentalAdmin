@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { RiRobot2Line } from "react-icons/ri";
 import { MdSupportAgent, MdInsights } from "react-icons/md";
 import { FaHotel, FaMicrophoneAlt } from "react-icons/fa";
@@ -51,16 +52,26 @@ const features = [
 
 const AIFeatures = () => {
   return (
-    <div className="py-16 px-6 max-w-7xl mx-auto text-center border-2 border-[#E7DAED] rounded-lg">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+    <motion.div 
+      initial={{ opacity: 0, y: -50 }} 
+      whileInView={{ opacity: 1, y: 0 }} 
+      transition={{ duration: 0.8, ease: "easeOut" }} 
+      viewport={{ once: true }}
+      className="py-16 px-6 max-w-7xl mx-auto text-center border-2 border-[#E7DAED] rounded-lg"
+    >
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-medium">Our AI-Powered</h2>
       <h3 className="text-3xl font-bold bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
         Features & Benefits
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
         {features.map((feature, index) => (
-          <div
+          <motion.div
             key={index}
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: true }}
             className="bg-white shadow-md p-6 rounded-lg text-left flex items-start border border-[#E7DAED]"
           >
             <div
@@ -69,17 +80,20 @@ const AIFeatures = () => {
               {feature.icon}
             </div>
             <div>
-              <h4 className="text-lg font-semibold text-[#1A202C]" style={{ fontSize: "20px" }}>
+              <h4
+                className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+                style={{ fontSize: "20px" }}
+              >
                 {feature.title}
               </h4>
               <p className="text-gray-600 mt-2 text-sm" style={{ fontSize: "14px" }}>
                 {feature.description}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 };
 

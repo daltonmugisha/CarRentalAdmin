@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const HowDevelopmentWorks = () => {
   const steps = [
@@ -55,20 +56,22 @@ const HowDevelopmentWorks = () => {
         {/* Responsive Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: -20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
               className={`relative bg-white p-6 shadow-md rounded-lg border-t-4 transition-all ${
                 index % 2 === 0 ? "border-blue-500" : "border-green-500"
               }`}
             >
-              <h3 className="font-bold text-[#1A202C]">
-                <span className="bg-gradient-to-r from-[#0066FF] to-[#00CC99] bg-clip-text text-transparent">
-                  {step.id}{" "}
-                </span>
-                {step.title}
+              <h3 className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                <span className="">{step.id}</span> 
+                <span className="">{step.title}</span>
               </h3>
               <p className="text-sm text-[#718096] mt-2">{step.description}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

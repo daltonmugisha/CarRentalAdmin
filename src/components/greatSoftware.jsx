@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const aiFeatures = [
   {
@@ -39,17 +40,21 @@ const aiFeatures = [
 const AiSolutions = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-center text-xl font-semibold mb-2 text-gray-800">
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-center text-3xl font-semibold mb-2 text-gray-800">
         Transforming Business with
       </h2>
-      <h3 className="text-center text-3xl font-bold mb-6 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <h3 className="text-center text-3xl font-semibold mb-6 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
         AI-Powered Solutions
       </h3>
       <div className="space-y-10">
         {aiFeatures.map((feature, index) => (
-          <div
+          <motion.div
             key={index}
+            initial={{ opacity: 0, y: -30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: true }}
             className={`flex flex-col md:flex-row items-center gap-6 ${
               index % 2 === 1 ? "md:flex-row-reverse" : ""
             }`}
@@ -60,24 +65,21 @@ const AiSolutions = () => {
               className="w-full md:w-1/2 rounded-lg object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
-              <h4 className="text-xl font-bold text-[#1A202C] mb-2" style={{ fontSize: "28px" }}>
+              <h4 className="font-semibold mb-2 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "20px" }}>
                 {feature.title}
               </h4>
-              <p className="text-[#2D3748] mb-2" style={{ fontSize: "18px" }}>
+              <p className="text-[#2D3748] mb-2" style={{ fontSize: "14px" }}>
                 {feature.description}
               </p>
-              {/* Styled Quote Section */}
               <div className="flex items-start gap-3 mt-4">
                 <div className="w-1 h-full bg-gradient-to-b from-[#57007B] to-[#F76680]"></div>
-                <p className="text-lg italic text-gray-600 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                <p className="italic text-gray-600 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "13px" }}>
                   "{feature.highlight}"
                 </p>
               </div>
-              {/* Learn more link */}
               <a href={feature.link} className="bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
                 Learn more →
               </a>
-              {/* Name, Profile & Title */}
               <div className="mt-4 flex items-center gap-3">
                 <img src={feature.profile} alt={feature.name} className="w-10 h-10 rounded-full object-cover" />
                 <div>
@@ -86,7 +88,7 @@ const AiSolutions = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

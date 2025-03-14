@@ -1,8 +1,15 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const TrustedCompanies = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8 mb-15">
+    <motion.section
+      className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 items-center gap-8 mb-15"
+      initial={{ opacity: 0, y: -50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true }}
+    >
       {/* Text Section */}
       <div className="text-center md:text-left">
         <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto md:mx-0 mt-2 mb-5"></div>
@@ -14,23 +21,34 @@ const TrustedCompanies = () => {
           </span>
         </h2>
         <p className="text-gray-600 mb-4">
-          Our advanced AI-powered solutions revolutionize <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          Our advanced AI-powered solutions revolutionize{" "}
+          <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
             booking, scheduling, and customer interactions
-          </span>. Bonet Concierge Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
+          </span>
+          . Bonet Concierge Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
         </p>
-        <a href="#" className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-medium flex items-center justify-center md:justify-start hover:underline">
+        <a
+          href="#"
+          className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-medium flex items-center justify-center md:justify-start hover:underline"
+        >
           Learn more about our AI solutions <span className="ml-2">→</span>
         </a>
       </div>
-      
+
       {/* Video Section */}
-      <div className="w-full max-w-2xl mx-auto overflow-hidden rounded-2xl shadow-lg flex justify-center">
+      <motion.div
+        className="w-full max-w-2xl mx-auto overflow-hidden rounded-2xl shadow-lg flex justify-center"
+        initial={{ opacity: 0, y: -50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+        viewport={{ once: true }}
+      >
         <video autoPlay muted loop className="w-full h-auto">
           <source src="../assets/videos/ai_services.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

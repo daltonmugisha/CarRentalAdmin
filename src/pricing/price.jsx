@@ -1,24 +1,34 @@
 import React from "react";
-import { FaCheckCircle } from "react-icons/fa";
+import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const pricingPlans = [
   {
     title: "Basic",
-    price: "$19/mo",
-    features: ["AI Booking", "Basic Reporting", "Limited Support"],
-    gradient: "from-[#57007B] to-[#F76680]",
+    price: "$29",
+    features: [
+      { name: "24/7 Tech Support", included: true },
+      { name: "Advanced Options", included: true },
+      { name: "Custom Integrations", included: false },
+    ],
   },
   {
     title: "Pro",
-    price: "$49/mo",
-    features: ["Advanced AI Scheduling", "Full Business Insights", "Priority Support"],
-    gradient: "from-[#6675F7] to-[#57007B]",
+    price: "$49",
+    features: [
+      { name: "24/7 Tech Support", included: true },
+      { name: "Advanced Options", included: true },
+      { name: "Custom Integrations", included: true },
+    ],
   },
   {
     title: "Enterprise",
-    price: "Custom Pricing",
-    features: ["All Pro Features", "Custom Integrations", "24/7 Dedicated Support"],
-    gradient: "from-[#F76680] to-[#FFB700]",
+    price: "$69",
+    features: [
+      { name: "All Pro Features", included: true },
+      { name: "Custom Integrations", included: true },
+      { name: "Dedicated Support", included: true },
+    ],
   },
 ];
 
@@ -30,23 +40,55 @@ export default function Pricing() {
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl">
         {pricingPlans.map((plan, index) => (
-          <div
+          <motion.div
             key={index}
-            className={`border p-6 rounded-lg shadow-md transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl bg-gradient-to-r ${plan.gradient} text-white`}
+            className="relative w-full max-w-xs"
+            initial={{ opacity: 0, y: -50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold mb-2">{plan.title}</h3>
-            <p className="text-3xl font-bold mb-4">{plan.price}</p>
-            <ul className="mb-4">
-              {plan.features.map((feature, i) => (
-                <li key={i} className="flex items-center gap-2 mb-2">
-                  <FaCheckCircle className="text-green-300" /> {feature}
-                </li>
-              ))}
-            </ul>
-            <button className="w-full bg-white text-black py-2 rounded-md font-bold hover:bg-gray-200 transition-all">
-              Choose Plan
-            </button>
-          </div>
+            {/* Absolute Price Circle - Moved Outside */}
+            <div className="absolute top-8 left-1/2 -translate-x-1/2 w-16 h-16 flex items-center justify-center text-lg font-bold rounded-full shadow-md z-10 relative">
+              <div className="absolute inset-0 rounded-full p-[2px] bg-gradient-to-r from-[#57007B] to-[#F76680]">
+                <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
+                  <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                    {plan.price}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Top Section - Title & Price */}
+            <div
+              className="relative flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-8 pt-12 px-6"
+              style={{
+                clipPath: "polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%)",
+                borderRadius: "12px 12px 0 0",
+              }}
+            >
+              <h3 className="text-xl font-bold">{plan.title}</h3>
+            </div>
+
+            {/* White Card (Main Section) */}
+            <div className="bg-white p-8 rounded-b-lg shadow-md text-gray-700 min-h-[280px] w-[290px] flex flex-col justify-between mt-[-16px] ml-4">
+              <ul className="mb-4">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="flex items-center gap-2 mb-2 text-lg">
+                    {feature.included ? (
+                      <FaCheckCircle className="text-green-500" />
+                    ) : (
+                      <FaTimesCircle className="text-red-500" />
+                    )}
+                    {feature.name}
+                  </li>
+                ))}
+              </ul>
+              <button className="w-full bg-[#57007B] text-white py-3 rounded-full font-bold hover:bg-[#46005A] transition-all">
+                Choose Plan
+              </button>
+            </div>
+          </motion.div>
         ))}
       </div>
     </div>
