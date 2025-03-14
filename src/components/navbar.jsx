@@ -16,7 +16,11 @@ const Navbar = () => {
     <nav className="flex items-center justify-between px-8 py-3 rounded-md shadow-md shadow-[#0000001A] bg-white relative">
       {/* Left Section - Logo */}
       <div className="flex items-center space-x-2">
-        <img src="/logo.png" alt="Logo" className="w-10 h-10" />
+        <img
+          src="/assets/images/logo.png" // Adjust path if needed
+          alt="Logo"
+          className="w-10 h-10"
+        />
         <span className="font-semibold text-black">Bonet Concierge Services</span>
       </div>
 
@@ -31,21 +35,33 @@ const Navbar = () => {
 
       {/* Right Section - Buttons (Hidden on Mobile) */}
       <div className="hidden md:flex space-x-4">
-        <button className="px-4 py-2 rounded-md text-white bg-gradient-to-r from-[#6675F7] to-[#57007B]">
-          Contact us
-        </button>
+        <Link to="/contact">
+          <button className="px-4 py-2 rounded-md text-white bg-gradient-to-r from-[#6675F7] to-[#57007B]">
+            Contact us
+          </button>
+        </Link>
       </div>
 
       {/* Mobile Menu Button */}
-      <button className="md:hidden text-black text-2xl" onClick={() => setIsOpen(true)}>
+      <button
+        className="md:hidden text-black text-2xl"
+        onClick={() => setIsOpen(true)}
+        aria-label="Open menu"
+      >
         <FiMenu />
       </button>
 
       {/* Mobile Side Menu */}
-      <div className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 z-50 ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <div
+        className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 z-50 ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
         {/* Close Button */}
         <div className="flex justify-start p-4">
-          <button className="text-black text-2xl" onClick={() => setIsOpen(false)}>
+          <button
+            className="text-black text-2xl"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close menu"
+          >
             <FiX />
           </button>
         </div>
@@ -57,9 +73,15 @@ const Navbar = () => {
           <Link to="/services" className={getActiveClass("/services")} onClick={() => setIsOpen(false)}>Services</Link>
           <Link to="/bookNow" className={getActiveClass("/bookNow")} onClick={() => setIsOpen(false)}>Book Now</Link>
           <Link to="/pricing" className={getActiveClass("/pricing")} onClick={() => setIsOpen(false)}>Pricing</Link>
-          <button className="px-4 py-2 rounded-md text-white bg-gradient-to-r from-[#6675F7] to-[#57007B] w-full" onClick={() => setIsOpen(false)}>
-            Contact us
-          </button>
+          <Link to="/contact">
+            <button
+              className="px-4 py-2 rounded-md text-white bg-gradient-to-r from-[#6675F7] to-[#57007B] w-full"
+              onClick={() => setIsOpen(false)}
+              aria-label="Contact us"
+            >
+              Contact us
+            </button>
+          </Link>
         </div>
       </div>
     </nav>
