@@ -24,6 +24,8 @@ import BookNow from "./bookNow/book";
 import FirstPrice from "./pricing/firstprice";
 import FirstService from "./services/firstservice";
 import FirstBook from "./bookNow/firstbook";
+import FirstContact from "./contact/firstcontact";
+import ContactUs from "./contact/contact";
 
 
 
@@ -85,6 +87,14 @@ function App() {
         <>
           <FirstPrice/>
           <Pricing />
+          <SuperFooter />
+        </>
+      } />
+
+<Route path="/contact" element={
+        <>
+          <FirstContact/>
+          <ContactUs/>
           <SuperFooter />
         </>
       } />
