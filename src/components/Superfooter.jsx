@@ -24,7 +24,7 @@ const SuperFooter = () => {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
         {/* First Column */}
         <div className="flex flex-col items-center md:items-start">
-          <img src="/logo.png" alt="Logo" className="h-8" />
+          <img src="../assets/images/logo.png" alt="Logo" className="h-15 w-15" />
           <p className="mt-4 text-gray-500 max-w-xs">
             Experience booking and scheduling effortless with AI-powered assistance while you focus on what matters most.
           </p>

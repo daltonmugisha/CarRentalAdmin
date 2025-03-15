@@ -44,9 +44,9 @@ export default function ExperienceComponent() {
 
       <div className="md:w-1/2 mt-10 md:mt-0">
         <img
-          src="../image/ai-business.png"
+          src="../assets/images/ai.jpeg"
           alt="AI Business Automation"
-          className="w-full rounded-2xl shadow-lg object-cover"
+          className="w-full h-[400px] rounded-2xl shadow-lg object-cover"
         />
       </div>
     </motion.section>

@@ -1,31 +1,36 @@
-import React from "react";
+import React,{useEffect} from "react";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const resources = [
   {
     id: 1,
-    image: "../assets/images/ai_chatbot.png",
+    image: "../assets/images/ai.jpeg",
     title: "Leveraging AI Chatbots for Seamless Customer Support",
   },
   {
     id: 2,
-    image: "../assets/images/ai_booking.png",
+    image: "../assets/images/data.jpeg",
     title: "Building an AI-Powered Booking System for Hotels and Tours",
   },
   {
     id: 3,
-    image: "../assets/images/ai_recommendations.png",
+    image: "../assets/images/bot.jpeg",
     title: "Personalized AI Recommendations: Enhancing User Experience",
   },
   {
     id: 4,
-    image: "../assets/images/ai_insights.png",
+    image: "../assets/images/chat.jpeg",
     title: "AI-Driven Business Insights: Making Data-Backed Decisions",
   },
 ];
 
 export default function FeaturedResources() {
+  useEffect(() => {
+    AOS.init({ duration: 1000, easing: "ease-out", once: true });
+  }, []);
   return (
     <motion.section
       className="py-10 px-5"
@@ -45,7 +50,7 @@ export default function FeaturedResources() {
       </div>
 
       {/* Cards Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-down">
         {resources.map((resource) => (
           <motion.div
             key={resource.id}

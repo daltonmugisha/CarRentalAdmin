@@ -44,7 +44,7 @@ const TrustedCompanies = () => {
         viewport={{ once: true }}
       >
         <video autoPlay muted loop className="w-full h-auto">
-          <source src="../assets/videos/ai_services.mp4" type="video/mp4" />
+          <source src="../assets/images/vd.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </motion.div>

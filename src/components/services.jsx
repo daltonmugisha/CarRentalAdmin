@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Box, Clock, LineChart, Sparkles } from "lucide-react";
 
 const GradientIcon = ({ Icon }) => (
@@ -24,49 +25,27 @@ const services = [
 function Services() {
   const [selectedIndex, setSelectedIndex] = useState(null);
 
-  return (
-    <motion.div
-      className="w-full flex flex-col items-center p-8 min-h-[500px]"
-      initial={{ opacity: 0, y: -50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <motion.div
-        className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        viewport={{ once: true }}
-      />
-      <motion.h2
-        className="text-black text-3xl font-semibold text-center mb-6"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        viewport={{ once: true }}
-      >
-        Services <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">we offer</span>
-      </motion.h2>
+  useEffect(() => {
+    AOS.init({ duration: 800, easing: "ease-out", once: true });
+  }, []);
 
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[250px] mb-5"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut", staggerChildren: 0.2 }}
-        viewport={{ once: true, amount: 0.2 }}
-      >
+  return (
+    <div className="w-full flex flex-col items-center p-8 min-h-[500px]" data-aos="fade-up">
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5" data-aos="fade-up" />
+      <h2 className="text-black text-3xl font-semibold text-center mb-6" data-aos="fade-up">
+        Services <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">we offer</span>
+      </h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[250px] mb-5">
         {services.map((service, index) => (
-          <motion.div
+          <div
             key={index}
             className={`border p-6 rounded-lg shadow-md w-72 h-72 transition-all duration-300 cursor-pointer ${
               selectedIndex === index ? "border-purple-500 translate-y-6" : "border-gray-300"
             }`}
             onClick={() => setSelectedIndex(index)}
-            initial={{ opacity: 0, y: -30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.2 }}
+            data-aos="fade-up"
+            data-aos-delay={`${index * 150}`}
           >
             <div className="flex flex-col items-start">
               <div className="p-1 rounded-full bg-gradient-to-r from-[#57007B] to-[#F76680]">
@@ -79,20 +58,17 @@ function Services() {
               </h3>
               <p className="text-gray-600 text-sm mt-2">{service.description}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
-      <motion.button
+      <button
         className="text-bold mt-4 bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-6 py-2 rounded-lg shadow-md hover:bg-gradient-to-r from-[#6675F7] to-[#57007B] transition-all"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        viewport={{ once: true, amount: 0.2 }}
+        data-aos="fade-up"
       >
         More Services
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 }
 

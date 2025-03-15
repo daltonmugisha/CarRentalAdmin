@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { motion } from "framer-motion";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const faqs = [
   {
@@ -32,9 +34,13 @@ export default function FAQ() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  useEffect(() => {
+    AOS.init({ duration: 1000, easing: "ease-out", once: true });
+  }, []);
+
   return (
     <motion.div 
-      className="max-w-2xl mx-auto p-6"
+      className="max-w-6xl mx-auto p-6"
       initial={{ opacity: 0, y: -20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
@@ -42,7 +48,7 @@ export default function FAQ() {
     >
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
       <h2 className="text-2xl font-bold mb-4 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">FAQ</h2>
-      <div className="space-y-4">
+      <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
           <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>
             <div className="flex justify-between items-center">
