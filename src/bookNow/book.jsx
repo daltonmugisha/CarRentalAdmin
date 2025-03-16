@@ -8,6 +8,7 @@ const FirstBook = () => {
     phone: "",
     service: "",
   });
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -15,7 +16,8 @@ const FirstBook = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Booking Confirmed! We will contact you soon via email for further details.");
+    setShowPopup(true);
+    setTimeout(() => setShowPopup(false), 5000);
   };
 
   return (
@@ -24,11 +26,17 @@ const FirstBook = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200"
+      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200 relative"
     >
+      {/* Popup Notification */}
+      {showPopup && (
+        <div className="fixed top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-lg z-50 text-sm sm:text-base">
+          Booking Confirmed! Please check your email ({formData.email}) for further details.
+        </div>
+      )}
+
       {/* Left Side - Booking Form */}
       <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
-        {/* Custom Header Shape */}
         <div
           className="absolute top-0 z-10 w-full max-w-md flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-5 pt-12 border-b border-gray-200"
           style={{

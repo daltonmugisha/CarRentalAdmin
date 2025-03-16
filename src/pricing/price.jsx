@@ -36,13 +36,16 @@ export default function Pricing() {
   return (
     <div className="w-full flex flex-col items-center p-8">
       <h2 className="text-black text-2xl font-bold text-center mb-6">
-        Pricing <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Plans</span>
+        Pricing{" "}
+        <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          Plans
+        </span>
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl justify-center items-center">
         {pricingPlans.map((plan, index) => (
           <motion.div
             key={index}
-            className="relative w-full max-w-xs"
+            className="relative w-full max-w-xs mx-auto md:mx-0"
             initial={{ opacity: 0, y: -50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -71,7 +74,7 @@ export default function Pricing() {
             </div>
 
             {/* White Card (Main Section) */}
-            <div className="bg-white p-8 rounded-b-lg shadow-md text-gray-700 min-h-[280px] w-[290px] flex flex-col justify-between mt-[-16px] ml-4">
+            <div className="bg-white p-8 rounded-b-lg shadow-md text-gray-700 min-h-[280px] w-[290px] flex flex-col justify-between mt-[-16px] mx-auto">
               <ul className="mb-4">
                 {plan.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2 mb-2 text-lg">

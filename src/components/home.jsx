@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const Home = () => {
   return (
-    <section className="flex flex-col lg:flex-row items-center justify-between px-6 sm:px-10 py-16 max-w-7xl mx-auto">
+    <section className="flex flex-col lg:flex-row items-center justify-between px-6 sm:px-10 py-16 max-w-7xl mx-auto mt-15">
       {/* Left Section - Text Content (Moves to top on small screens) */}
       <motion.div 
         initial={{ opacity: 0, y: -50 }} // Start faded out and slightly above

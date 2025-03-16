@@ -26,6 +26,7 @@ import FirstService from "./services/firstservice";
 import FirstBook from "./bookNow/firstbook";
 import FirstContact from "./contact/firstcontact";
 import ContactUs from "./contact/contact";
+import ChatBot from "./components/bot";
 
 
 
@@ -40,6 +41,7 @@ function App() {
     <Routes>
       <Route path="/" element={
         <>
+        <ChatBot/>
           <Home />
           <Services />
           <TrustedCompanies />
@@ -63,6 +65,8 @@ function App() {
           <MissionVisionComponent />
           <Testimonials />
           <SuperFooter />
+        <ChatBot/>
+
         </>
       } />
 
@@ -72,6 +76,8 @@ function App() {
           <ServicesPage />
           <FAQ />
           <SuperFooter />
+        <ChatBot/>
+
         </>
       } />
 
@@ -80,6 +86,8 @@ function App() {
           <FirstBook/>
           <BookNow />
           <SuperFooter />
+        <ChatBot/>
+
         </>
       } />
 
@@ -88,6 +96,8 @@ function App() {
           <FirstPrice/>
           <Pricing />
           <SuperFooter />
+        <ChatBot/>
+
         </>
       } />
 
@@ -96,6 +106,8 @@ function App() {
           <FirstContact/>
           <ContactUs/>
           <SuperFooter />
+        <ChatBot/>
+
         </>
       } />
     </Routes>
