@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { Box, Clock, LineChart, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Hotel, Plane, Briefcase, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const GradientIcon = ({ Icon }) => (
   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -16,23 +15,40 @@ const GradientIcon = ({ Icon }) => (
 );
 
 const services = [
-  { icon: <GradientIcon Icon={Box} />, title: "AI-Powered Booking", description: "Automate your booking process with AI, ensuring quick, hassle-free reservations tailored to your needs." },
-  { icon: <GradientIcon Icon={Clock} />, title: "AI-Powered Scheduling", description: "Seamlessly manage your appointments with AI-driven scheduling that optimizes your time and availability." },
-  { icon: <GradientIcon Icon={LineChart} />, title: "Business Insights & Reporting", description: "Gain valuable insights and detailed reports through AI-driven analytics to enhance decision-making and efficiency." },
-  { icon: <GradientIcon Icon={Sparkles} />, title: "Personalized Recommendations", description: "AI analyzes user preferences to provide tailored suggestions, improving engagement and customer experience." }
+  { 
+    icon: <GradientIcon Icon={Hotel} />, 
+    title: "Travel & Hospitality", 
+    description: "We offer comprehensive travel and hospitality services, including hotel booking, airport transfers, car rentals, and guided tours.",
+    details: "Whether for business or leisure, we ensure a seamless experience from arrival to departure."
+  },
+  { 
+    icon: <GradientIcon Icon={Plane} />, 
+    title: "Investment & Business Setup", 
+    description: "Our experts assist with business registration, licensing, and advisory services.",
+    details: "We provide in-depth market analysis and strategic planning to help you establish and grow your business effectively."
+  },
+  { 
+    icon: <GradientIcon Icon={Briefcase} />, 
+    title: "Business Consulting", 
+    description: "We provide professional business consulting services, including business plan development, project planning, and financial audits.",
+    details: "Our goal is to help businesses optimize operations and drive growth."
+  },
+  { 
+    icon: <GradientIcon Icon={Users} />, 
+    title: "HR & Administrative Support", 
+    description: "We offer recruitment services, HR policy development, and employee training programs.",
+    details: "Our HR solutions are designed to enhance workforce efficiency and compliance with industry standards."
+  }
 ];
 
 function Services() {
-  const [selectedIndex, setSelectedIndex] = useState(null);
-
-  useEffect(() => {
-    AOS.init({ duration: 800, easing: "ease-out", once: true });
-  }, []);
+  const navigate = useNavigate();
+  const [selectedService, setSelectedService] = useState(null);
 
   return (
-    <div className="w-full flex flex-col items-center p-8 min-h-[500px]" data-aos="fade-up">
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5" data-aos="fade-up" />
-      <h2 className="text-black text-3xl font-semibold text-center mb-6" data-aos="fade-up">
+    <div className="w-full flex flex-col items-center p-8 min-h-[500px]">
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5" />
+      <h2 className="text-black text-3xl font-semibold text-center mb-6">
         Services <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">we offer</span>
       </h2>
 
@@ -40,12 +56,8 @@ function Services() {
         {services.map((service, index) => (
           <div
             key={index}
-            className={`border p-6 rounded-lg shadow-md w-72 h-72 transition-all duration-300 cursor-pointer ${
-              selectedIndex === index ? "border-purple-500 translate-y-6" : "border-gray-300"
-            }`}
-            onClick={() => setSelectedIndex(index)}
-            data-aos="fade-up"
-            data-aos-delay={`${index * 150}`}
+            className={`border p-6 rounded-lg shadow-md w-72 h-auto border-gray-300 transition-all duration-300 cursor-pointer ${selectedService === index ? "border-purple-500 scale-105" : ""}`}
+            onClick={() => setSelectedService(selectedService === index ? null : index)}
           >
             <div className="flex flex-col items-start">
               <div className="p-1 rounded-full bg-gradient-to-r from-[#57007B] to-[#F76680]">
@@ -57,6 +69,9 @@ function Services() {
                 {service.title}
               </h3>
               <p className="text-gray-600 text-sm mt-2">{service.description}</p>
+              {selectedService === index && (
+                <p className="text-gray-700 text-sm mt-3 border-t pt-3">{service.details}</p>
+              )}
             </div>
           </div>
         ))}
@@ -64,7 +79,7 @@ function Services() {
 
       <button
         className="text-bold mt-4 bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-6 py-2 rounded-lg shadow-md hover:bg-gradient-to-r from-[#6675F7] to-[#57007B] transition-all"
-        data-aos="fade-up"
+        onClick={() => navigate("/services")}
       >
         More Services
       </button>

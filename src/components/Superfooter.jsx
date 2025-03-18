@@ -26,7 +26,7 @@ const SuperFooter = () => {
         <div className="flex flex-col items-center md:items-start">
           <img src="../assets/images/logo.png" alt="Logo" className="h-15 w-15" />
           <p className="mt-4 text-gray-500 max-w-xs">
-            Experience booking and scheduling effortless with AI-powered assistance while you focus on what matters most.
+          At Bonet Concierge Services, we make travel, business, and investment easy so you can focus on what truly matters. Let’s make your experience in Rwanda seamless and successful!
           </p>
         </div>
 
@@ -46,11 +46,23 @@ const SuperFooter = () => {
 
         {/* Third Column - Contact */}
         <div>
-          <h3 className="font-bold text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text mb-4">Contact Us</h3>
+          <h3 className="font-bold text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text mb-4">
+            Contact Us
+          </h3>
           <p className="text-gray-500 mb-2">
-            Contact us to experience booking and scheduling effortless with AI-powered assistance while you focus on what matters most.
+            Contact us to experience booking and scheduling effortlessly with AI-powered assistance while you focus on what matters most.
           </p>
-          <p className="text-black font-medium">+923183561921</p>
+
+          <p className="text-gray-500 font-medium">
+            <span className="">WhatsApp/Call:</span> +XXXX XXX XXX
+          </p>
+          <p className="text-gray-500 font-medium">
+            <span className="">Email:</span> info@bonetconcierge.com
+          </p>
+          <p className="text-gray-500 font-medium">
+            <span className="">Location:</span> Kigali, Rwanda
+          </p>
+
           {/* Social Icons */}
           <div className="flex justify-center md:justify-start space-x-4 mt-4">
             {[FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn].map((Icon, index) => (
@@ -63,7 +75,7 @@ const SuperFooter = () => {
             ))}
           </div>
         </div>
-      </div>
+      </div> {/* <-- This closing div was missing */}
 
       {/* Divider */}
       <hr className="border-t border-gray-300 mx-6" />

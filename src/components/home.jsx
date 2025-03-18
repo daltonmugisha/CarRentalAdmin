@@ -21,7 +21,7 @@ const Home = () => {
         </h1>
 
         <p className="text-gray-600 text-lg max-w-[500px] ml-0 lg:ml-12">
-          Experience booking and scheduling effortless with AI-powered assistance while you focus on what matters most.
+        Seamless Travel, Business & Investment Support in Rwanda
         </p>
 
         <motion.button 

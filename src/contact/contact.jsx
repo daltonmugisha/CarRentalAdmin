@@ -24,7 +24,7 @@ const ContactUs = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200"
+      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen "
     >
       {/* Left Side - Contact Form */}
       <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
@@ -108,6 +108,23 @@ const ContactUs = () => {
         <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
           We value your feedback and inquiries. Please fill out the form, and we'll respond to you as soon as possible.
         </p>
+        <button className="mt-6 flex items-center gap-3 border border-green-500 text-green-500 bg-white px-5 py-3 rounded-md shadow-md text-sm font-semibold transition-all duration-300 hover:bg-green-500 hover:text-white group" style={{ borderRadius: '30px' }}>
+  <div className="w-8 h-8 flex items-center justify-center overflow-hidden transition-all duration-300">
+    {/* Default Image */}
+    <img
+      src="../assets/images/whatsapp.png"
+      alt="Chat Icon"
+      className="w-6 h-6 transition-all duration-300 group-hover:opacity-0"
+    />
+    {/* Hover Image */}
+    <img
+      src="../assets/images/white.png"
+      alt="Chat Icon Hover"
+      className="w-6 h-6 transition-all duration-300 absolute opacity-0 group-hover:opacity-100"
+    />
+  </div>
+  <h1 className="font-bold" style={{ fontSize: '14px' }}>Chat with Us</h1>
+</button>
       </div>
     </motion.div>
   );

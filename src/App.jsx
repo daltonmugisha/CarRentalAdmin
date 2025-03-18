@@ -27,6 +27,13 @@ import FirstBook from "./bookNow/firstbook";
 import FirstContact from "./contact/firstcontact";
 import ContactUs from "./contact/contact";
 import ChatBot from "./components/bot";
+import MeetOurFounder from "./aboutUs/founder";
+import HRSupport from "./services/hr-support";
+import TravelHospitality from "./services/travel";
+import BusinessSetup from "./services/investment";
+import Consulting from "./services/consulting";
+import GoogleMapEmbed from "./contact/map";
+// import BookingSelection from "./bookNow/bookingdisplay";
 
 
 
@@ -63,6 +70,7 @@ function App() {
           <AboutUs />
           <ExperienceComponent />
           <MissionVisionComponent />
+          <MeetOurFounder/>
           <Testimonials />
           <SuperFooter />
         <ChatBot/>
@@ -101,15 +109,65 @@ function App() {
         </>
       } />
 
-<Route path="/contact" element={
+      <Route path="/contact" element={
         <>
           <FirstContact/>
           <ContactUs/>
+          <GoogleMapEmbed/>
           <SuperFooter />
-        <ChatBot/>
+          <ChatBot/>
 
         </>
       } />
+
+<Route path="/travel" element={
+        <>
+          <FirstService/>
+          <TravelHospitality/>
+          <SuperFooter />
+          <ChatBot/>
+
+        </>
+      } />
+
+<Route path="/investment" element={
+        <>
+          <FirstService/>
+          <BusinessSetup/>
+          <SuperFooter />
+          <ChatBot/>
+
+        </>
+      } />
+
+<Route path="/consulting" element={
+        <>
+          <FirstService/>
+          <Consulting/>
+          <SuperFooter />
+          <ChatBot/>
+
+        </>
+      } />
+
+<Route path="/hr-support" element={
+        <>
+          <FirstService/>
+          <HRSupport/>
+          <SuperFooter />
+          <ChatBot/>
+
+        </>
+      } />
+      {/* <Route path="/booking-selection" element={
+        <>
+          <FirstBook/>
+          <BookingSelection/>
+          <SuperFooter />
+          <ChatBot/>
+
+        </>
+      } /> */}
     </Routes>
   </div>
 </Router>

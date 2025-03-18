@@ -4,6 +4,11 @@ import { FaRobot, FaChartLine, FaLightbulb } from "react-icons/fa";
 
 const AIEnhancedBusinessComponent = () => {
   return (
+    <div>
+
+    <div className="text-3xl font-bold text-black">
+        <h1>Our <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Mission</span></h1>
+      </div>
     <div className="bg-white py-16 flex justify-center px-4">
       <div className="max-w-6xl w-full flex flex-col md:flex-row items-center md:items-stretch gap-6">
         
@@ -60,6 +65,7 @@ const AIEnhancedBusinessComponent = () => {
           <stop stopColor="#F76680" offset="100%" />
         </linearGradient>
       </svg>
+    </div>
     </div>
   );
 };

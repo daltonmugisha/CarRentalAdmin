@@ -1,23 +1,28 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { FaSearch } from "react-icons/fa";
+import Places from "./bookingdata"; // Importing the Places component
 
 const FirstBook = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-  });
-  const [showPopup, setShowPopup] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState(null);
+  const [expanded, setExpanded] = useState(false);
+  
+  const handleSearch = (e) => {
+    const term = e.target.value;
+    setSearchTerm(term);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+    if (term.trim() === "") {
+      setSearchResults(null);
+      return;
+    }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setShowPopup(true);
-    setTimeout(() => setShowPopup(false), 5000);
+    // Allow partial search (case insensitive)
+    const foundPlace = Places.find((place) =>
+      place.name.toLowerCase().includes(term.toLowerCase())
+    );
+
+    setSearchResults(foundPlace || "not_found");
   };
 
   return (
@@ -26,101 +31,115 @@ const FirstBook = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200 relative"
+      className="w-full flex flex-col items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200 relative"
     >
-      {/* Popup Notification */}
-      {showPopup && (
-        <div className="fixed top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-lg z-50 text-sm sm:text-base">
-          Booking Confirmed! Please check your email ({formData.email}) for further details.
-        </div>
-      )}
-
-      {/* Left Side - Booking Form */}
-      <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
-        <div
-          className="absolute top-0 z-10 w-full max-w-md flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-5 pt-12 border-b border-gray-200"
-          style={{
-            clipPath: "polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%)",
-            borderRadius: "12px 12px 0 0",
-          }}
-        >
-          <h3 className="text-lg sm:text-xl font-bold">Book Now</h3>
-        </div>
-
-        {/* Booking Form */}
-        <form
-          className="bg-white p-6 sm:p-8 border border-gray-200 shadow-lg rounded-lg w-full max-w-md relative z-0 mt-16"
-          onSubmit={handleSubmit}
-        >
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Name</label>
+      <div className={`w-full flex ${expanded ? "flex-row items-start space-x-26" : "flex-col items-center"} relative px-4 sm:px-6 lg:px-12`}>
+        {/* Left Section: Search Bar & Results */}
+        <div className="flex flex-col items-center w-full max-w-md">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
+            AI-Powered Booking System
+          </h1>
+          <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
+            Search for hotels, restaurants with any specifications you want.
+          </p>
+          <div className="relative w-full max-w-md mt-4">
             <input
               type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
+              placeholder="Search for anything"
+              value={searchTerm}
+              onChange={handleSearch}
+              className="w-full p-3 border bg-white rounded-md text-gray-500 text-sm shadow-md focus:ring focus:ring-purple-200"
+              style={{ borderImage: "linear-gradient(to right, #57007B, #F76680) 1" }}
             />
+            <span className="absolute top-1/2 right-4 transform -translate-y-1/2 text-[#57007B]">
+              <FaSearch />
+            </span>
           </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            />
-          </div>
+          {searchResults && searchResults !== "not_found" && (
+            <div className="mt-4 w-full max-w-md bg-white p-4 rounded-md shadow-md border border-gray-200 flex flex-col hover:bg-gray-100 transition duration-200">
+              <div className="flex items-center justify-between">
+                <img
+                  src={searchResults.image}
+                  alt={searchResults.name}
+                  className="w-20 h-20 object-cover rounded-md border"
+                />
+                <div className="flex-1 px-4">
+                  <h3 className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                    {searchResults.name}
+                  </h3>
+                  <p className="text-sm text-gray-500">{searchResults.address}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm text-gray-500">
+                    Price: {searchResults.priceRange}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Rating: {searchResults.rating} ⭐
+                  </p>
+                </div>
+              </div>
+              <hr className="my-3 border-gray-200" />
+              <div className="text-center">
+                <button
+                  onClick={() => setExpanded(!expanded)}
+                  className="text-1xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+                >
+                  More About This
+                </button>
+              </div>
+            </div>
+          )}
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Phone Number</label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            />
-          </div>
+          {searchResults === "not_found" && (
+            <p className="text-red-500 text-center mt-4">No results found</p>
+          )}
+        </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Service</label>
-            <select
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            >
-              <option value="">Select a Service</option>
-              <option value="AI-Powered Booking">AI-Powered Booking</option>
-              <option value="AI-Powered Scheduling">AI-Powered Scheduling</option>
-              <option value="Business Insights">Business Insights & Reporting</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
-          >
-            Confirm Booking
-          </button>
-        </form>
-      </div>
-
-      {/* Right Side - Booking Info */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-12 mt-8 lg:mt-0">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
-          AI-Powered Booking System
-        </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
-          Thank you for your interest! Once you complete your booking, we will reach out via email with further details regarding your reservation.
+        {/* Right Section: Expanded Details */}
+{expanded && searchResults && searchResults !== "not_found" && (
+  <div className="w-1/2 p-6 bg-white rounded-md shadow-md border border-gray-200 flex flex-col items-center space-y-4">
+    {/* Title centered at the top */}
+    <h1 className="font-bold text-1xl -mt-3 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+  More about
+</h1>
+    
+    {/* Main content */}
+    <div className="flex space-x-4 w-full">
+      <img
+        src={searchResults.image}
+        alt={searchResults.name}
+        className="w-1/2 h-auto object-cover rounded-md"
+      />
+      <div className="w-1/2 pl-4 text-left">
+        <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          {searchResults.name}
+        </h2>
+        <p className="text-gray-600 mt-2" style={{ fontSize: '13px' }}>
+          {searchResults.description}
         </p>
+        <p className="text-gray-700 mt-2 font-semibold">
+          Location: {searchResults.address}
+        </p>
+        <p className="text-gray-700 font-semibold">
+          Price Range: {searchResults.priceRange}
+        </p>
+        <p className="text-gray-700 font-semibold">
+          Rating: {searchResults.rating} ⭐
+        </p>
+        <hr className="my-3 border-gray-200" />
+        <div className="text-center">
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="text-1xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+          >
+            Book now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
       </div>
     </motion.div>
   );
