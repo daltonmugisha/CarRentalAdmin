@@ -17,14 +17,14 @@ export default function ExperienceComponent() {
       viewport={{ once: true }}
       className="bg-white py-16 px-6 md:px-12 lg:px-24 flex flex-col items-center w-full text-gray-800"
     >
-      <h2 className="text-3xl font-bold text-center mb-10">
+      <h2 className="text-3xl text-gray-700 font-bold text-center mb-10">
       What Makes <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Us Different
         </span>
       </h2>
       
       <div className="flex flex-col md:flex-row items-center w-full gap-10">
         <div className="md:w-1/2 md:pr-8">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-6">
             <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">AI-Powered</span> Business Automation & Optimization
           </h2>
           <p className="text-gray-600 mb-8 leading-relaxed">

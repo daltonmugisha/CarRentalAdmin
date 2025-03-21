@@ -34,13 +34,10 @@ const SuperFooter = () => {
         <div>
           <h3 className="font-bold text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text mb-4">Quick Links</h3>
           <ul className="space-y-3">
-            {["About Us", "Services", "Book Now", "Pricing"].map((link, index) => (
-              <li key={index}>
-                <a href="#" className="text-gray-500 hover:text-black transition-colors duration-200">
-                  {link}
-                </a>
-              </li>
-            ))}
+            <li><a href="/about-us" className="text-gray-500 hover:text-black transition-colors duration-200">About Us</a></li>
+            <li><a href="/services" className="text-gray-500 hover:text-black transition-colors duration-200">Services</a></li>
+            <li><a href="/bookNow" className="text-gray-500 hover:text-black transition-colors duration-200">Book Now</a></li>
+            <li><a href="/pricing" className="text-gray-500 hover:text-black transition-colors duration-200">Pricing</a></li>
           </ul>
         </div>
 
@@ -75,7 +72,7 @@ const SuperFooter = () => {
             ))}
           </div>
         </div>
-      </div> {/* <-- This closing div was missing */}
+      </div>
 
       {/* Divider */}
       <hr className="border-t border-gray-300 mx-6" />

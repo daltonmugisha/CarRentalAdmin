@@ -47,7 +47,7 @@ export default function FAQ() {
       viewport={{ once: true }}
     >
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-2xl font-bold mb-4 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">FAQ</h2>
+      <h2 className="text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">FAQ</h2>
       <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
           <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>

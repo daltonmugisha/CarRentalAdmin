@@ -6,6 +6,7 @@ const Places = [
     rating: 4.6,
     image:'../assets/images/serena.jpg',
     description:"Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.",
+    link:"https://www.serenahotels.com/kigali"
   },
   {
     name: "Kigali Marriott Hotel",
@@ -15,6 +16,8 @@ const Places = [
     image:'../assets/images/mariot.avif',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali',
 
+    link:"https://www.serenahotels.com/kigali"
+    
   },
   {
     name: "Hôtel des Mille Collines",
@@ -23,6 +26,8 @@ const Places = [
     rating: 4.4,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -32,6 +37,8 @@ const Places = [
     rating: 4.7,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -41,6 +48,8 @@ const Places = [
     rating: 4.8,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -50,6 +59,8 @@ const Places = [
     rating: 4.5,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -59,6 +70,8 @@ const Places = [
     rating: 4.6,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -68,6 +81,8 @@ const Places = [
     rating: 4.4,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -77,6 +92,8 @@ const Places = [
     rating: 4.3,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -86,6 +103,8 @@ const Places = [
     rating: 4.2,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -95,6 +114,8 @@ const Places = [
     rating: 4.3,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -104,6 +125,8 @@ const Places = [
     rating: 4.1,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -113,6 +136,8 @@ const Places = [
     rating: 4.5,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -122,6 +147,8 @@ const Places = [
     rating: 4.2,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -131,6 +158,8 @@ const Places = [
     rating: 4.6,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -140,6 +169,8 @@ const Places = [
     rating: 4.7,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -149,6 +180,8 @@ const Places = [
     rating: 4.9,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -158,6 +191,8 @@ const Places = [
     rating: 4.6,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -167,6 +202,8 @@ const Places = [
     rating: 4.5,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -176,7 +213,7 @@ const Places = [
     rating: 4.7,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
-
+    link:"https://www.serenahotels.com/kigali"
   },
   {
     name: "The Hut",
@@ -185,6 +222,8 @@ const Places = [
     rating: 4.4,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -194,6 +233,8 @@ const Places = [
     rating: 4.8,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -203,6 +244,8 @@ const Places = [
     rating: 4.6,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   },
   {
@@ -212,6 +255,8 @@ const Places = [
     rating: 4.5,
     image:'../assets/images/serena.jpg',
     description:'Horizon Hotel offers comfortable rooms, free Wi-Fi, and a rooftop restaurant with stunning city views. Enjoy 24/7 room service, a modern gym, and excellent hospitality in the heart of Kigali.',
+    link:"https://www.serenahotels.com/kigali"
+
 
   }
 ];

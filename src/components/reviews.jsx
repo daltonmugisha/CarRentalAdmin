@@ -3,12 +3,42 @@ import { FaQuoteLeft, FaQuoteRight, FaChevronLeft, FaChevronRight, FaStar } from
 import { motion } from "framer-motion";
 
 const testimonials = [
-  { id: 1, name: "Imran Khan", job: "Software Engineer", image: "/assets/images/2.jpg", review: "Implementing AI-powered automation has transformed our business..." },
-  { id: 2, name: "Romeena De Silva", job: "Founder, Janet Cosmetics", image: "/assets/images/2.jpg", review: "With AI-enhanced customer support and booking automation..." },
-  { id: 3, name: "John Doe", job: "CTO, Tech Solutions", image: "/assets/images/2.jpg", review: "AI-powered recommendations and automated workflows have streamlined..." },
-  { id: 4, name: "Sarah Smith", job: "Marketing Lead", image: "/assets/images/2.jpg", review: "The AI-driven insights provided by Alcaline Solutions have revolutionized..." },
-  { id: 5, name: "Michael Lee", job: "Entrepreneur", image: "/assets/images/2.jpg", review: "Thanks to AI-powered business insights, I now make data-driven decisions effortlessly..." },
-];
+  { 
+    "id": 1, 
+    "name": "Kwame Osei", 
+    "job": "Software Developer", 
+    "image": "/assets/images/rev1.jfif", 
+    "review": "This booking system has saved me so much time! Clients can schedule meetings easily, and I get automatic notifications. It reduces no-shows and makes my work more organized. Highly recommended for businesses that rely on appointments." 
+  },
+  { 
+    "id": 2, 
+    "name": "Aisha Njoroge", 
+    "job": "Founder, Beauty Glow", 
+    "image": "/assets/images/rev2.jfif", 
+    "review": "Before using this system, managing client appointments was a nightmare. Now, bookings are automated, reminders are sent on time, and my customers love the convenience. It has helped me grow my business and improve customer satisfaction." 
+  },
+  { 
+    "id": 3, 
+    "name": "Fatima Diallo", 
+    "job": "CTO", 
+    "image": "/assets/images/rev4.webp", 
+    "review": "This system has changed how we handle bookings in our company. Clients can book appointments anytime, and our team gets real-time updates. The automation reduces mistakes, and we can focus more on delivering quality services instead of managing schedules." 
+  },
+  { 
+    "id": 4, 
+    "name": "Zainab Kamara", 
+    "job": "Marketing Manager", 
+    "image": "/assets/images/rev5.webp", 
+    "review": "Since we started using this booking platform, our customer engagement has improved a lot. The automated confirmations and reminders keep our clients informed, and we no longer have to deal with double bookings. It's a game changer for any business!" 
+  },
+  { 
+    "id": 5, 
+    "name": "Daniel Okafor", 
+    "job": "Entrepreneur", 
+    "image": "/assets/images/rev6.jpg", 
+    "review": "This system has made appointment scheduling effortless. Customers can book without calling, and I can see all my bookings in one place. It saves me time, reduces errors, and gives my business a more professional image." 
+  }
+  ];
 
 function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -35,8 +65,8 @@ function Testimonials() {
       className="flex flex-col items-center text-center p-10 bg-white shadow-lg rounded-lg border-b border-gray-200"
     >
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-3xl text-black font-semibold mt-6 mb-10">
-        Why customers love <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">working with us</span>
+      <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
+        Why customers lo<span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ve  working with us</span>
       </h2>
       
       <motion.div 

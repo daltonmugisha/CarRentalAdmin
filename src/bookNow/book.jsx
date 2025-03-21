@@ -1,13 +1,17 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaSearch } from "react-icons/fa";
+import { useHotel } from "../context/HotelContext"; // Import the context
 import Places from "./bookingdata"; // Importing the Places component
 
 const FirstBook = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState(null);
   const [expanded, setExpanded] = useState(false);
-  
+  const { setSelectedHotel } = useHotel(); // Get setter from context
+  const navigate = useNavigate(); // Hook for navigation
+
   const handleSearch = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
@@ -17,12 +21,27 @@ const FirstBook = () => {
       return;
     }
 
-    // Allow partial search (case insensitive)
     const foundPlace = Places.find((place) =>
       place.name.toLowerCase().includes(term.toLowerCase())
     );
 
     setSearchResults(foundPlace || "not_found");
+  };
+
+  const handleBookNow = () => {
+    if (searchResults && searchResults !== "not_found") {
+      setSelectedHotel(searchResults.name); // Store the selected hotel in context
+      navigate("/booking-selection", {
+        state: {
+          hotelName: searchResults.name,
+          priceRange: searchResults.priceRange,
+          rating: searchResults.rating,
+          address: searchResults.address,
+          image: searchResults.image,
+          description: searchResults.description,
+        },
+      });
+    }
   };
 
   return (
@@ -33,11 +52,12 @@ const FirstBook = () => {
       viewport={{ once: true }}
       className="w-full flex flex-col items-center justify-center p-6 sm:p-8 bg-white min-h-screen border-b border-gray-200 relative"
     >
-      <div className={`w-full flex ${expanded ? "flex-row items-start space-x-26" : "flex-col items-center"} relative px-4 sm:px-6 lg:px-12`}>
+      <div className={`w-full  ${expanded ? "flex-col items-start space-x-26" : "flex-col items-center"} relative px-4 sm:px-6 lg:px-12`}>
+        
         {/* Left Section: Search Bar & Results */}
-        <div className="flex flex-col items-center w-full max-w-md">
+        <div className="flex flex-col items-center w-full max-w-md mx-auto sm:ml-0">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
-            AI-Powered Booking System
+            <span className="text-gray-700">AI-Powered</span> Booking System
           </h1>
           <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
             Search for hotels, restaurants with any specifications you want.
@@ -97,41 +117,38 @@ const FirstBook = () => {
         </div>
 
         {/* Right Section: Expanded Details */}
-{expanded && searchResults && searchResults !== "not_found" && (
-  <div className="w-1/2 p-6 bg-white rounded-md shadow-md border border-gray-200 flex flex-col items-center space-y-4">
-    {/* Title centered at the top */}
-    <h1 className="font-bold text-1xl -mt-3 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
-  More about
-</h1>
-    
-    {/* Main content */}
-    <div className="flex space-x-4 w-full">
+        {expanded && searchResults && searchResults !== "not_found" && (
+  <div className="w-full sm:w-3/4 md:w-1/2 p-4 bg-white rounded-md shadow-md border border-gray-200 flex flex-col items-center space-y-4 mx-auto sm:ml-0 mt-4">
+    <h1 className="font-bold text-lg sm:text-1xl -mt-3 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      More about
+    </h1>
+    <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full">
       <img
         src={searchResults.image}
         alt={searchResults.name}
-        className="w-1/2 h-auto object-cover rounded-md"
+        className="w-full sm:w-1/2 h-auto object-cover rounded-md"
       />
-      <div className="w-1/2 pl-4 text-left">
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <div className="w-full sm:w-1/2 pl-0 sm:pl-4 text-center sm:text-left">
+        <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
           {searchResults.name}
         </h2>
-        <p className="text-gray-600 mt-2" style={{ fontSize: '13px' }}>
+        <p className="text-gray-600 mt-2 text-sm sm:text-base">
           {searchResults.description}
         </p>
-        <p className="text-gray-700 mt-2 font-semibold">
+        <p className="text-gray-700 mt-2 font-semibold text-sm sm:text-base">
           Location: {searchResults.address}
         </p>
-        <p className="text-gray-700 font-semibold">
+        <p className="text-gray-700 font-semibold text-sm sm:text-base">
           Price Range: {searchResults.priceRange}
         </p>
-        <p className="text-gray-700 font-semibold">
+        <p className="text-gray-700 font-semibold text-sm sm:text-base">
           Rating: {searchResults.rating} ⭐
         </p>
         <hr className="my-3 border-gray-200" />
         <div className="text-center">
           <button
-            onClick={() => setExpanded(!expanded)}
-            className="text-1xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+            onClick={handleBookNow}
+            className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
           >
             Book now
           </button>
@@ -140,6 +157,7 @@ const FirstBook = () => {
     </div>
   </div>
 )}
+
       </div>
     </motion.div>
   );

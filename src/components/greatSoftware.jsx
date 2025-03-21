@@ -41,12 +41,9 @@ const AiSolutions = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-center text-3xl font-semibold mb-2 text-gray-800">
-        Transforming Business with
+      <h2 className="text-gray-700 text-3xl ml-50 font-bold text-center mb-6 max-w-2xl">
+      Transforming Business <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">with AI-Powered Solutions</span>
       </h2>
-      <h3 className="text-center text-3xl font-semibold mb-6 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
-        AI-Powered Solutions
-      </h3>
       <div className="space-y-10">
         {aiFeatures.map((feature, index) => (
           <motion.div

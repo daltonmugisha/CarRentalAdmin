@@ -16,7 +16,7 @@ const AboutUs = () => {
                         className="max-w-3xl"
                     >
                         <div className="bg-gradient-to-r from-[#57007B] to-[#F76680] inline-block text-transparent bg-clip-text">
-                            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold capitalize leading-tight">
+                            <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold capitalize leading-tight">
                                 AI-Powered Business Automation & Optimization
                             </h1>
                         </div>
@@ -25,6 +25,24 @@ const AboutUs = () => {
                         </p>
                     </motion.div>
                 </div>
+                {/* Animated Circles */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, index) => (
+          <motion.div
+            key={index}
+            initial={{ scale: 0, y: 100, rotate: 0, opacity: 0 }}
+            animate={{ scale: 1.3, y: -window.innerHeight, rotate: 360, opacity: 1 }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: index * 0.3 }}
+            className="absolute w-8 h-8 border-2 border-transparent rounded-full"
+            style={{
+              borderImage: "linear-gradient(to right, #57007B, #F76680) 1",
+              top: "100%",
+              left: `${(index % 10) * 10 + 5}%`,
+              background: "transparent",
+            }}
+          />
+        ))}
+      </div>
             </div>
 
             {/* Content Section */}

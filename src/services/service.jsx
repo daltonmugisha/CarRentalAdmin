@@ -40,7 +40,7 @@ function ServicesPage() {
 
   return (
     <div className="w-full flex flex-col items-center p-10 min-h-[600px]">
-      <h2 className="text-black text-3xl font-bold text-center mb-8">
+      <h2 className="text-gray-700 text-3xl font-bold text-center mb-8">
         Comprehensive <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Services</span>
       </h2>
 

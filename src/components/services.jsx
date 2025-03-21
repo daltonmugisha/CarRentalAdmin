@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Hotel, Plane, Briefcase, Users } from "lucide-react";
+import { FaHotel, FaBriefcase, FaHandshake, FaUsers } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 const GradientIcon = ({ Icon }) => (
@@ -16,25 +16,25 @@ const GradientIcon = ({ Icon }) => (
 
 const services = [
   { 
-    icon: <GradientIcon Icon={Hotel} />, 
+    icon: <FaHotel size={24} color="#57007B" />, 
     title: "Travel & Hospitality", 
     description: "We offer comprehensive travel and hospitality services, including hotel booking, airport transfers, car rentals, and guided tours.",
     details: "Whether for business or leisure, we ensure a seamless experience from arrival to departure."
   },
   { 
-    icon: <GradientIcon Icon={Plane} />, 
+    icon: <FaHandshake size={24} color="#57007B" />, 
     title: "Investment & Business Setup", 
     description: "Our experts assist with business registration, licensing, and advisory services.",
     details: "We provide in-depth market analysis and strategic planning to help you establish and grow your business effectively."
   },
   { 
-    icon: <GradientIcon Icon={Briefcase} />, 
+    icon: <FaBriefcase size={24} color="#57007B" />, 
     title: "Business Consulting", 
     description: "We provide professional business consulting services, including business plan development, project planning, and financial audits.",
     details: "Our goal is to help businesses optimize operations and drive growth."
   },
   { 
-    icon: <GradientIcon Icon={Users} />, 
+    icon: <FaUsers size={24} color="#57007B" />, 
     title: "HR & Administrative Support", 
     description: "We offer recruitment services, HR policy development, and employee training programs.",
     details: "Our HR solutions are designed to enhance workforce efficiency and compliance with industry standards."
@@ -48,7 +48,7 @@ function Services() {
   return (
     <div className="w-full flex flex-col items-center p-8 min-h-[500px]">
       <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5" />
-      <h2 className="text-black text-3xl font-semibold text-center mb-6">
+      <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
         Services <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">we offer</span>
       </h2>
 

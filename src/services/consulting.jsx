@@ -2,6 +2,10 @@ import React from "react";
 import { FaUsers, FaHandshake } from "react-icons/fa";
 
 export default function Consulting() {
+  const handleBookNow = (e) => {
+    e.preventDefault();
+    window.location.href = "/bookNow";
+  };
   return (
     <div className="p-8">
       {/* Title */}
@@ -31,21 +35,31 @@ export default function Consulting() {
         {/* Right Section - Compact Pricing Plans */}
         <div className="flex-1 mt-10">
           <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">
-            <span className="text-gray-700">Pricing</span> Plan
+            Your Details
           </h2>
-          <div className="space-y-4">
-            {["Basic", "Pro", "Enterprise"].map((plan, index) => (
-              <div
-                key={index}
-                className="p-4 rounded-xl text-white text-sm font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] shadow-md"
-              >
-                <h3 className="mb-1">{plan} Plan</h3>
-                <button className="mt-2 bg-white text-black py-1 px-3 rounded-md font-semibold text-xs">
-                  Choose Plan
-                </button>
-              </div>
-            ))}
-          </div>
+          <form className="space-y-4" onSubmit={handleBookNow}>
+            <input
+              type="text"
+              placeholder="Full Names"
+              className="w-full p-3 border border-gray-300 rounded-md placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-[#57007B]"
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              className="w-full p-3 border border-gray-300 rounded-md placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-[#57007B]"
+            />
+            <input
+              type="text"
+              placeholder="Address"
+              className="w-full p-3 border border-gray-300 rounded-md placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-[#57007B]"
+            />
+            <button
+              type="submit"
+              className="w-full p-3 text-white font-bold rounded-md bg-gradient-to-r from-[#57007B] to-[#F76680]"
+            >
+              Book Now
+            </button>
+          </form>
         </div>
       </div>
     </div>

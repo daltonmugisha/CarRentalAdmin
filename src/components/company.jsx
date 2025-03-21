@@ -14,7 +14,7 @@ const TrustedCompanies = () => {
       <div className="text-center md:text-left">
         <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto md:mx-0 mt-2 mb-5"></div>
 
-        <h2 className="text-3xl font-semibold mb-4 text-black">
+        <h2 className="text-gray-700 text-3xl font-bold mb-6">
           Businesses trust us <br />
           <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
             to streamline operations with AI
