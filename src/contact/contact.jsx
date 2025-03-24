@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -101,35 +102,54 @@ const ContactUs = () => {
       </div>
 
       {/* Right Side - Contact Info */}
+      
       <div className="w-full lg:w-1/2 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-12 mt-8 lg:mt-0">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
-          <span className="text-gray-700">Get in To</span>uch with Us
-        </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
-          We value your feedback and inquiries. Please fill out the form, and we'll respond to you as soon as possible.
-        </p>
-        <button
-  onClick={() => window.open("https://wa.me/250794377409", "_blank")}
-  className="mt-6 flex items-center gap-3 border border-green-500 text-green-500 bg-white px-5 py-3 rounded-md shadow-md text-sm font-semibold transition-all duration-300 hover:bg-green-500 hover:text-white group"
-  style={{ borderRadius: "30px" }}
->
-  <div className="w-8 h-8 flex items-center justify-center overflow-hidden transition-all duration-300">
-    {/* Default Image */}
-    <img
-      src="../assets/images/whatsapp.png"
-      alt="Chat Icon"
-      className="w-6 h-6 transition-all duration-300 group-hover:opacity-0"
-    />
-    {/* Hover Image */}
-    <img
-      src="../assets/images/white.png"
-      alt="Chat Icon Hover"
-      className="w-6 h-6 transition-all duration-300 absolute opacity-0 group-hover:opacity-100"
-    />
+  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
+    <span className="text-gray-700">Get in To</span>uch with Us
+  </h1>
+  <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
+    We value your feedback and inquiries. Please fill out the form, and we'll respond to you as soon as possible.
+  </p>
+  <button
+    onClick={() => window.open("https://wa.me/250794377409", "_blank")}
+    className="mt-6 flex items-center gap-3 border border-green-500 text-green-500 bg-white px-5 py-3 rounded-md shadow-md text-sm font-semibold transition-all duration-300 hover:bg-green-500 hover:text-white group"
+    style={{ borderRadius: "30px" }}
+  >
+    <div className="w-8 h-8 flex items-center justify-center overflow-hidden transition-all duration-300 relative">
+      <img
+        src="../assets/images/whatsapp.png"
+        alt="Chat Icon"
+        className="w-6 h-6 transition-all duration-300 group-hover:opacity-0"
+      />
+      <img
+        src="../assets/images/white.png"
+        alt="Chat Icon Hover"
+        className="w-6 h-6 transition-all duration-300 absolute opacity-0 group-hover:opacity-100"
+      />
+    </div>
+    <h1 className="font-bold text-sm">Chat with Us</h1>
+  </button>
+
+  {/* Contact Info */}
+  import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+
+<div className="mt-4 flex flex-col items-start text-gray-700 text-sm space-y-2">
+  <div className="flex items-center gap-2">
+    <FaPhoneAlt className="w-5 h-5 text-[#57007B]" />
+    <span> Call/WhatsApp: <a href="tel:+250XXXXXX" className="font-semibold">+250 XXXX XXXX</a></span>
   </div>
-  <h1 className="font-bold" style={{ fontSize: '14px' }}>Chat with Us</h1>
-</button>
-      </div>
+
+  <div className="flex items-center gap-2">
+    <FaEnvelope className="w-5 h-5 text-[#57007B]" />
+    <span>Email: <a href="mailto:info@bonetElite.com" className="font-semibold">info@bonetElite.com</a></span>
+  </div>
+
+  <div className="flex items-center gap-2">
+    <FaMapMarkerAlt className="w-5 h-5 text-[#57007B]" />
+    <span>Location: Kigali, Rwanda</span>
+  </div>
+</div>
+</div>
     </motion.div>
   );
 };

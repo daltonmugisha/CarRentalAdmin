@@ -25,7 +25,7 @@ const TrustedCompanies = () => {
           <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
             booking, scheduling, and customer interactions
           </span>
-          . Bonet Concierge Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
+          . Bonet Elite Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
         </p>
         <a
           href="#"

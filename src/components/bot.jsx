@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { FaTelegramPlane } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import KnowledgeBase from "./knowledge";
-// import ConciergePopup from "./voice";
+// import ElitePopup from "./voice";
 import { AiFillMessage } from "react-icons/ai";
 import { FaMicrophone } from "react-icons/fa";
-import ConciergePopup from "./voice";
+import ElitePopup from "./voice";
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -88,10 +88,10 @@ const ChatBot = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Concierge Service</h2>
-            <p className="text-gray-700 mt-2">You are about to open an AI customer support chatbot designed specifically for Bonet Concierge Service.
+            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
+            <p className="text-gray-700 mt-2">You are about to open an AI customer support chatbot designed specifically for Bonet Elite Service.
               This chatbot is here to guide you and provide assistance solely related to this service.
-              It does not respond to inquiries unrelated to Bonet Concierge Service.</p>
+              It does not respond to inquiries unrelated to Bonet Elite Service.</p>
             <div className="flex items-center mt-4">
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
@@ -105,10 +105,10 @@ const ChatBot = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setvoiceOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setvoiceOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Concierge Service</h2>
+            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">Our voice assistant allows you to chat with an agent seamlessly. You can get
               instant support, navigate services hands-free, and receive quick responses to
-              your inquiries. Enjoy a smooth and efficient concierge experience at your fingertips.</p>
+              your inquiries. Enjoy a smooth and efficient Elite experience at your fingertips.</p>
             <div className="flex items-center mt-4">
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
@@ -120,7 +120,7 @@ const ChatBot = () => {
 
 {/* {voiceChat && (
   <div key={voiceChat ? "open" : "closed"}>
-    <ConciergePopup />
+    <ElitePopup />
   </div>
 )} */}
 
@@ -145,7 +145,7 @@ const ChatBot = () => {
               </div>
               <div>
                 <p className="text-sm">Chat with customer support</p>
-                <p className="font-bold">Bonet Concierge Service Chatbot</p>
+                <p className="font-bold">Bonet Elite Service Chatbot</p>
               </div>
             </div>
             <button onClick={() => setShowChat(false)} className="text-white text-2xl font-bold cursor-pointer">&times;</button>
@@ -206,7 +206,7 @@ const ChatBot = () => {
            </div>
            <div>
              <p className="text-sm">Chat with customer support</p>
-             <p className="font-bold">Bonet Concierge Service Chatbot</p>
+             <p className="font-bold">Bonet Elite Service Chatbot</p>
            </div>
          </div>
          <button onClick={() => setshowVoice(false)} className="text-white text-2xl font-bold">&times;</button>

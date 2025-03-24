@@ -21,18 +21,18 @@ const HowDevelopmentWorks = () => {
       description:
         "By analyzing user behavior, our AI provides tailored suggestions to enhance engagement and satisfaction.",
     },
-    {
-      id: "#4",
-      title: "AI Document Assistance",
-      description:
-        "From business setup paperwork to contract generation, AI streamlines document handling for accuracy and efficiency.",
-    },
-    {
-      id: "#5",
-      title: "Business Insights & Reports",
-      description:
-        "AI-driven analytics provide deep insights, helping businesses make data-backed decisions with confidence.",
-    },
+    // {
+    //   id: "#4",
+    //   title: "AI Document Assistance",
+    //   description:
+    //     "From business setup paperwork to contract generation, AI streamlines document handling for accuracy and efficiency.",
+    // },
+    // {
+    //   id: "#5",
+    //   title: "Business Insights & Reports",
+    //   description:
+    //     "AI-driven analytics provide deep insights, helping businesses make data-backed decisions with confidence.",
+    // },
     {
       id: "#6",
       title: "Voice Assistant Integration",

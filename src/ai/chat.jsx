@@ -58,13 +58,13 @@ const ChatAi = () => {
               &times;
             </button>
             <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent text-center">
-              Bonet Concierge Service
+              Bonet Elite Service
             </h2>
             <p className="text-gray-700 mt-2 text-center">
             You are about to interact with an AI chatbot designed for 
-            Bonet Concierge Service. This chatbot is here to assist you
+            Bonet Elite Service. This chatbot is here to assist you
              with anything you need, including inquiries related to Bonet
-              Concierge Service as well as general topics
+              Elite Service as well as general topics
             </p>
             <div className="flex items-center mt-4">
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
@@ -99,7 +99,7 @@ const ChatAi = () => {
         <div className="flex items-center gap-2 w-full justify-center">
           <div className="text-center">
             <p className="text-sm">Chat With</p>
-            <p className="font-bold">Bonet Concierge Service Agent</p>
+            <p className="font-bold">Bonet Elite Service Agent</p>
           </div>
         </div>
         <button onClick={() => setShowChat(false)} className="text-white text-2xl font-bold cursor-pointer">
@@ -156,7 +156,7 @@ const ChatAi = () => {
       
       {/* Footer Text */}
       <div className="text-center py-2">
-        <h1 className="text-gray-500 text-xs sm:text-sm font-sans">Bonet Concierge Service Agent Chatbot</h1>
+        <h1 className="text-gray-500 text-xs sm:text-sm font-sans">Bonet Elite Service Agent Chatbot</h1>
       </div>
     </div>
   </div>

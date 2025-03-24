@@ -17,9 +17,9 @@ const FirstContact = () => {
           Contact us
         </h1>
         {/* Subtitle */}
-        {/* <p className="text-lg sm:text-xl lg:text-2xl text-white mt-4 max-w-2xl">
-          Streamline your booking process with AI automation. Manage hotel reservations, transport, and tour bookings seamlessly while enhancing customer convenience and efficiency.
-        </p> */}
+        <p className="text-lg text-gray-200 mt-4 max-w-2xl">
+          Contact us now to book your service or schedule a consultation. Our team is ready to assist you with expert solutions tailored to your needs.
+        </p>
       </motion.div>
     </div>
   );

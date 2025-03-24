@@ -24,14 +24,14 @@ const caseStudies = [
     buttonText: "Book Now",
     navigateTO: "/bookNow", // Updated path to match React Router convention
   },
-  {
-    image: "../assets/images/chat2.webp",
-    title: "AI-Powered Business Insights & Document Assistance",
-    description:
-      "This AI-driven solution offers automated document assistance for business setup and provides deep business insights. It analyzes customer behavior, financial trends, and generates predictive reports to help businesses make data-driven decisions.",
-    bgColor: "bg-pink-100",
-    buttonText: "Open Now",
-  },
+  // {
+  //   image: "../assets/images/chat2.webp",
+  //   title: "AI-Powered Business Insights & Document Assistance",
+  //   description:
+  //     "This AI-driven solution offers automated document assistance for business setup and provides deep business insights. It analyzes customer behavior, financial trends, and generates predictive reports to help businesses make data-driven decisions.",
+  //   bgColor: "bg-pink-100",
+  //   buttonText: "Open Now",
+  // },
 ];
 
 const CaseStudies = () => {

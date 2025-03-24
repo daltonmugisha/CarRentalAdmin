@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { FaMicrophone } from "react-icons/fa";
 import KnowledgeBase from "./knowledge";
 
-const ConciergePopup = () => {
+const ElitePopup = () => {
   const [isOpen, setIsOpen] = useState(true);
   const [showChat, setShowChat] = useState(false);
   const [agreed, setAgreed] = useState(false);
@@ -29,11 +29,11 @@ const ConciergePopup = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Concierge Service</h2>
+            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">
               Our voice assistant allows you to chat with an agent seamlessly. You can get
               instant support, navigate services hands-free, and receive quick responses to
-              your inquiries. Enjoy a smooth and efficient concierge experience at your fingertips.
+              your inquiries. Enjoy a smooth and efficient Elite experience at your fingertips.
             </p>
             <div className="flex items-center mt-4">
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
@@ -57,7 +57,7 @@ const ConciergePopup = () => {
                 </div>
                 <div>
                   <p className="text-sm">Chat with customer support</p>
-                  <p className="font-bold">Bonet Concierge Service Chatbot</p>
+                  <p className="font-bold">Bonet Elite Service Chatbot</p>
                 </div>
               </div>
               <button onClick={() => setShowChat(false)} className="text-white text-2xl font-bold">&times;</button>
@@ -99,4 +99,4 @@ const ConciergePopup = () => {
   );
 };
 
-export default ConciergePopup;
+export default ElitePopup;

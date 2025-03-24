@@ -13,19 +13,19 @@ const Home = () => {
         transition={{ duration: 0.8, ease: "easeOut" }} // Adjust duration for smoother fade
         className="w-full lg:w-1/2 space-y-5 text-left"
       >
-        <h1 className="text-4xl sm:text-5xl text-gray-700 font-bold ml-0 lg:ml-12">
-          Bonet
+        <h1 className="text-2xl -mt-10 sm:text-4xl text-gray-700 font-bold ml-0 lg:ml-12">
+          Welcome To Bonet <br />
           <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-bold">
-            Concierge
-          </span>
-          <br />
-          <span className="font-bold">Services</span>
+          Elite Services</span>
         </h1>
 
-        <p className="text-gray-600 text-lg max-w-[500px] ml-0 lg:ml-12">
-        Seamless Travel, Business & Investment Support in Rwanda
+        <p className="text-gray-600 max-w-[500px] ml-0 lg:ml-12"style={{fontSize:'14px'}}>
+        Your Trusted Partner for Travel, Business & Investment in Rwanda
         </p>
-
+        <p className="text-gray-700 lg:ml-12 max-w-130">At Bonet Elite Services,
+         we simplify your experience in Rwanda by offering tailored travel, business,
+          and investment support. Whether you are a tourist, an entrepreneur, or a foreign 
+          investor, we ensure a smooth and hassle-free journey from arrival to establishment</p>
         <motion.button 
   initial={{ opacity: 0, y: -50 }}
   animate={{

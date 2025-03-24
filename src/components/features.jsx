@@ -5,7 +5,7 @@ import { RiRobot2Line } from "react-icons/ri";
 import { MdSupportAgent, MdInsights } from "react-icons/md";
 import { FaHotel, FaMicrophoneAlt } from "react-icons/fa";
 import { AiOutlineFileSearch } from "react-icons/ai";
-import ConciergePopup from "./voice";
+import ElitePopup from "./voice";
 import Bot from "./Bigbot";
 
 
@@ -34,43 +34,43 @@ const features = [
     iconBg: "bg-purple-500",
     action: "/bookNow",
   },
-  {
-    title: "AI-Driven Document Assistance",
-    description:
-      "Our AI tools help users generate, review, and manage business setup documents, simplifying administrative tasks.",
-    icon: <AiOutlineFileSearch className="w-6 h-6 text-white" />,
-    iconBg: "bg-yellow-500",
-    action: "/document",
-  },
-  {
-    title: "Business Insights & Reports",
-    description:
-      "AI gathers and processes data to generate actionable business insights and detailed reports for strategic decision-making.",
-    icon: <MdInsights className="w-6 h-6 text-white" />,
-    iconBg: "bg-pink-500",
-    action: "/document",
-  },
+  // {
+  //   title: "AI-Driven Document Assistance",
+  //   description:
+  //     "Our AI tools help users generate, review, and manage business setup documents, simplifying administrative tasks.",
+  //   icon: <AiOutlineFileSearch className="w-6 h-6 text-white" />,
+  //   iconBg: "bg-yellow-500",
+  //   action: "/document",
+  // },
+  // {
+  //   title: "Business Insights & Reports",
+  //   description:
+  //     "AI gathers and processes data to generate actionable business insights and detailed reports for strategic decision-making.",
+  //   icon: <MdInsights className="w-6 h-6 text-white" />,
+  //   iconBg: "bg-pink-500",
+  //   action: "/document",
+  // },
   {
     title: "Voice Assistant Integration",
     description:
       "Enable hands-free customer interaction with an AI-powered voice assistant for answering queries and assisting users.",
     icon: <FaMicrophoneAlt className="w-6 h-6 text-white" />,
     iconBg: "bg-red-500",
-    action: "openConciergePopup",
+    action: "openElitePopup",
   },
 ];
 
 const AIFeatures = () => {
   const navigate = useNavigate();
   const [showBot, setShowBot] = useState(false);
-  const [showConcierge, setShowConcierge] = useState(false);
+  const [showElite, setShowElite] = useState(false);
 
   const handleClick = (action) => {
     if (action === "openBot") {
       setShowBot(true);
-      // setShowConcierge(false); // Close ConciergePopup if open
-    } else if (action === "openConciergePopup") {
-      setShowConcierge(true);
+      // setShowElite(false); // Close ElitePopup if open
+    } else if (action === "openElitePopup") {
+      setShowElite(true);
       // setShowBot(false); // Close Bot if open
     } else if (action !== "#") {
       navigate(action);
@@ -92,10 +92,10 @@ const AIFeatures = () => {
         // </div>
       )}
 
-      {/* Display ConciergePopup if showConcierge is true */}
-      {showConcierge && (
+      {/* Display ElitePopup if showElite is true */}
+      {showElite && (
         // <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90 z-50 p-6">
-          <ConciergePopup/>
+          <ElitePopup/>
         // </div>
       )}
 

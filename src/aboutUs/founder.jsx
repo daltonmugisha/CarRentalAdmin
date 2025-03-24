@@ -19,7 +19,7 @@ const MeetOurFounder = () => {
           {/* Right Side - Description */}
           <div className="w-full text-left md:text-justify -mt-15"style={{maxWidth:'700px'}}>
             <p className="text-gray-700 leading-relaxed">
-              John Doe is the visionary behind Bonet Concierge Service, dedicated to redefining luxury and convenience. 
+              John Doe is the visionary behind Bonet Elite Service, dedicated to redefining luxury and convenience. 
               With a passion for excellence, he has built a platform that seamlessly connects clients with premium 
               lifestyle solutions. His leadership and innovative mindset continue to drive the company's success, 
               ensuring an unparalleled experience for all users.

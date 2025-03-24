@@ -26,7 +26,7 @@ const SuperFooter = () => {
         <div className="flex flex-col items-center md:items-start">
           <img src="../assets/images/logo.png" alt="Logo" className="h-15 w-15" />
           <p className="mt-4 text-gray-500 max-w-xs">
-          At Bonet Concierge Services, we make travel, business, and investment easy so you can focus on what truly matters. Let’s make your experience in Rwanda seamless and successful!
+          At Bonet Elite Services, we make travel, business, and investment easy so you can focus on what truly matters. Let’s make your experience in Rwanda seamless and successful!
           </p>
         </div>
 
@@ -54,7 +54,7 @@ const SuperFooter = () => {
             <span className="">WhatsApp/Call:</span> +XXXX XXX XXX
           </p>
           <p className="text-gray-500 font-medium">
-            <span className="">Email:</span> info@bonetconcierge.com
+            <span className="">Email:</span> info@bonetElite.com
           </p>
           <p className="text-gray-500 font-medium">
             <span className="">Location:</span> Kigali, Rwanda
@@ -79,7 +79,7 @@ const SuperFooter = () => {
 
       {/* Bottom Section */}
       <div className="text-center py-4 text-gray-500">
-        &copy; {new Date().getFullYear()} BonetConciergeServices All rights reserved.
+        &copy; {new Date().getFullYear()} Bonet Elite Services All rights reserved.
       </div>
     </motion.footer>
   );
