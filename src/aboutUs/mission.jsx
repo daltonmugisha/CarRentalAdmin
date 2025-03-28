@@ -3,9 +3,9 @@ import React from 'react';
 const AIEnhancedBusinessComponent = () => {
   return (
     <div className="text-center py-12 px-4">
-      <h1 className="text-4xl font-bold text-gray-700 mb-8">
+      {/* <h1 className="text-4xl font-bold text-gray-700 mb-8">
         Mission & Vision for <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Services</span>
-      </h1>
+      </h1> */}
       
       <div className="flex flex-col md:flex-row justify-center items-center gap-6">
         {/* Mission Card */}

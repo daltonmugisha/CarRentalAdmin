@@ -32,8 +32,8 @@ export default function HotelHospitality() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   
   return (
-    <div className="p-6  max-w-screen-xl mx-auto">
-      <div className="text-center mb-8 ">
+    <div className="p-6 max-w-screen-xl mx-auto">
+      <div className="text-center mb-8">
         <h1 className="text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
           Hotel & Hospitality
         </h1>
@@ -57,24 +57,24 @@ export default function HotelHospitality() {
         ))}
       </div>
       <div className="text-center mt-10">
-    <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-    <button
-      onClick={() => setIsPopupOpen(true)}
-      className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
-    >
-      <FaPhoneAlt /> Need seamless travel arrangements? Contact us now!
-    </button>
-    <a
-      href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
-    >
-      <img src="../assets/images/white.png" alt="WhatsApp" className="h-6 w-6 mr-2" /> 
-    Quick Contact
-    </a>
-  </div>
-</div>
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <button
+            onClick={() => setIsPopupOpen(true)}
+            className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+          >
+            <FaPhoneAlt /> Need seamless travel arrangements? Contact us now!
+          </button>
+          <a
+            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
+          >
+            <img src="../assets/images/white.png" alt="WhatsApp" className="h-6 w-6 mr-2" /> 
+            Quick Contact
+          </a>
+        </div>
+      </div>
 
       {isPopupOpen && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4">
@@ -83,7 +83,7 @@ export default function HotelHospitality() {
               <FaTimes className="w-6 h-6" />
             </button>
             <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">Travel & Hospitality</h2>
-            <p className="text-xl">fill out this form we will reach you out in no time</p>
+            <p className="text-xl">Fill out this form, and we will reach out to you in no time</p>
             <input type="text" placeholder="Full Names" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
             <input type="email" placeholder="Email" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
             <input type="text" placeholder="Contact Number" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />

@@ -2,27 +2,54 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const FirstService = () => {
+  // Define the marquee animation using inline styles
+  const marqueeStyle = {
+    display: "inline-block",
+    whiteSpace: "nowrap",
+    animation: "marquee 10s linear infinite",
+  };
+
+  // Define the keyframes in a style tag for the marquee
+  const keyframes = `
+    @keyframes marquee {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+  `;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="relative w-full h-screen bg-cover bg-center overflow-hidden"
+      className="relative w-full h-[70vh] bg-cover bg-center overflow-hidden"
       style={{ backgroundImage: "url('/your-image.jpg')" }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
         {/* Title */}
-        <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
-          AI-Powered Business Automation
+
+        {/* Inject the keyframes */}
+      <style>{keyframes}</style>
+
+        {/* Title with marquee animation */}
+        <h1
+          className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block"
+          style={marqueeStyle}
+        >
+          Welcome To Bonet Elite Services
         </h1>
         {/* Subtitle */}
         <p className="text-lg text-gray-200 mt-4 max-w-2xl">
-          Enhance automation, improve customer experience, and streamline operations with AI-driven tools including chatbots, booking systems, personalized recommendations, and business insights.
+          “Your Trusted Partner for Travel, Business & Investment in Rwanda”
         </p>
       </div>
-      
+
       {/* Animated Circles */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, index) => (

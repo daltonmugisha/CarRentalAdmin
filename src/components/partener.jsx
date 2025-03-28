@@ -1,27 +1,32 @@
 import React from "react";
 
 const partners = [
-  "../assets/images/p1.png",
-  "../assets/images/p2.png",
-  "../assets/images/p3.png",
-  "../assets/images/p4.png",
-  "../assets/images/p5.png",
+  { src: "../assets/images/part1.jpg", name: "Serena Hotel" },
+  { src: "../assets/images/part3.jpg", name: " Radisson Blu Hotel" },
+  { src: "../assets/images/part2.jpg", name: "Marriot Hotel" },
+  { src: "../assets/images/part5.jpg", name: "Four Points" },
+  { src: "../assets/images/part4.jpg", name: "Five To Five" },
+  { src: "../assets/images/part6.jpg", name: "Hotel Des Mille Collines" },
 ];
 
 const PartnerLogos = () => {
   return (
-    <div className=" py-6 " style={{backgroundColor:'#F7F7FA',borderWidth:'1PX',borderColor:'#E7DAED'}}>
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-        <h1 className="text-gray-700 text-3xl mb-7 font-bold">Our Trus<span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ted Partners</span></h1>
+    <div className="py-6 text-center" style={{ backgroundColor: '#F7F7FA', borderWidth: '1PX', borderColor: '#E7DAED' }}>
+      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <h1 className="text-gray-700 text-3xl mb-7 font-bold">
+        Our Trus<span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ted Partners</span>
+      </h1>
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex justify-center items-center gap-8 flex-wrap">
-          {partners.map((logo, index) => (
-            <img
-              key={index}
-              src={logo}
-              alt={`Partner ${index + 1}`}
-              className="h-12 md:h-16 object-contain"
-            />
+          {partners.map((partner, index) => (
+            <div key={index} className="flex flex-col items-center space-y-2">
+              <img
+                src={partner.src}
+                alt={partner.name}
+                className="h-20 w-20 md:h-24 md:w-24 rounded-full object-cover border-2 border-gray-300"
+              />
+              <span className="text-gray-700 font-medium">{partner.name}</span>
+            </div>
           ))}
         </div>
       </div>

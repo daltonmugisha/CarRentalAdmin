@@ -29,7 +29,7 @@ const hrServices = [
 
 export default function HRAdminSupport() {
   return (
-    <div className="min-h-screen px-4 sm:px-6 md:px-16 py-10 bg-gray-100 flex flex-col items-center w-full">
+    <div className="min-h-screen px-4 sm:px-6 md:px-16 py-10 bg-white flex flex-col items-center w-full">
       <h1 className="text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-8 text-center w-full">
         HR & Administrative Support
       </h1>

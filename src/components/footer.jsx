@@ -6,25 +6,39 @@ import "aos/dist/aos.css";
 
 const faqs = [
   {
-    question: "How can AI improve customer support on my website?",
-    answer: "AI-powered chatbots can handle FAQs, assist with bookings, and guide users through business registration, providing instant and accurate support."
+    question: "What is Bonet Elite Services?",
+    answer: "Bonet Elite Services is a premium business, travel, and investment solutions provider in Rwanda. We help entrepreneurs, investors, and travelers navigate Rwanda with ease by offering company registration, licensing, executive travel, and luxury accommodations."
   },
   {
-    question: "What AI features can enhance automation?",
-    answer: "AI can streamline operations with automated booking systems, personalized recommendations, AI-driven document assistance, and business insights."
+    question: "What makes Bonet Elite Services different?",
+    answer: "We offer a one-stop solution for business setup, investment consulting, executive travel, and serviced apartments. With our strong local expertise and connections, we ensure fast and hassle-free services for our clients."
   },
   {
-    question: "How does the AI-powered booking system work?",
-    answer: "The AI booking system can manage hotel, transport, and tour reservations, optimizing availability and providing real-time updates."
+    question: "How long does it take to register a business in Rwanda?",
+    answer: "Business registration with the Rwanda Development Board (RDB) can take as little as 24 hours, but the complete process, including licensing and tax registration, may take 2-5 days, depending on the business type."
   },
   {
-    question: "Can AI generate business insights and reports?",
-    answer: "Yes, AI can analyze data trends and generate reports, helping businesses make informed decisions based on user behavior and market analysis."
+    "question": "What documents are required for company registration?",
+    "answer": [
+      "•Valid passport or national ID",
+      "•Company name and structure",
+      "•Business objectives and address",
+      "•Shareholder and director details"
+    ]
+  },
+  
+  {
+    question: "Can you help obtain an investment certificate?",
+    answer: "Yes! We assist investors in securing an investment certificate from RDB, which provides tax incentives, work permits, and other benefits."
   },
   {
-    question: "What AI tools can be integrated for voice assistance?",
-    answer: "Tools like Google Dialogflow, Amazon Lex, or OpenAI's Whisper can enable voice assistants to handle customer queries efficiently."
-  }
+    question: "Do you offer airport pickup and private transport?",
+    answer: "Yes, we provide VIP airport transfers, private chauffeur services, and luxury car rentals for business travelers and tourists."
+  },
+  {
+    question: ": Can I book a full travel package through you?",
+    answer: "Absolutely! We offer tailored travel experiences, including hotel bookings, guided tours, and business trip planning"
+  },
 ];
 
 export default function FAQ() {

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 const aiFeatures = [
   {
     image: "../assets/images/rdb3.jfif",
-    profile: "../assets/images/expert1.png",
+    profile: "../assets/images/jean.webp",
     name: "Jean-Claude Habimana",
     title: "How to Start a Business in Rwanda as a Foreigner",
     description:
@@ -15,7 +15,7 @@ const aiFeatures = [
   },
   {
     image: "../assets/images/trav.jpg",
-    profile: "../assets/images/expert2.png",
+    profile: "../assets/images/alice.webp",
     name: "Alice Uwimana",
     title: "Travel Tips for First-Time Visitors to Rwanda",
     description:
@@ -26,7 +26,7 @@ const aiFeatures = [
   },
   {
     image: "../assets/images/esteta.jfif",
-    profile: "../assets/images/expert3.png",
+    profile: "../assets/images/david.jpg",
     name: "David Nkurunziza",
     title: "Top Investment Opportunities in Rwanda",
     description:

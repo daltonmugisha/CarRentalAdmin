@@ -2,9 +2,9 @@ import { FaPhoneAlt } from "react-icons/fa";
 
 export default function ExecutiveApartments() {
   return (
-    <div className="flex flex-col mb-10 w-310 md:flex-row max-w-auto bg-white shadow-lg rounded-2xl overflow-hidden p-6">
+    <div className="flex flex-col md:flex-row mb-10 max-w-screen-xl mx-auto bg-white shadow-lg rounded-2xl overflow-hidden p-6">
       {/* Left Side - Image */}
-      <div className="md:w-1/2">
+      <div className="md:w-1/2 w-full">
         <img
           src="../assets/images/apa.jpg"
           alt="Executive Apartments"
@@ -13,7 +13,7 @@ export default function ExecutiveApartments() {
       </div>
       
       {/* Right Side - Content */}
-      <div className="md:w-1/2 flex flex-col justify-center p-6">
+      <div className="md:w-1/2 w-full flex flex-col justify-center p-6">
         <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
           Executive Serviced Apartments
         </h2>
@@ -26,7 +26,7 @@ export default function ExecutiveApartments() {
           <li className="flex items-center"><span className="text-lg mr-2">•</span> Short & Long-Term Stays – Flexible rental options.</li>
         </ul>
         <div className="mt-6 flex justify-center">
-          <button className="flex items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-3 py-3 rounded-lg shadow-md hover:opacity-90 transition w-fit">
+          <button className="flex items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-90 transition">
             <FaPhoneAlt className="mr-2" /> Book Your Stay Today!
           </button>
         </div>

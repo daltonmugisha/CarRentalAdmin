@@ -1,17 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { HotelProvider } from "./context/HotelContext";
-import Home from "./components/home";
+import FirstHome from "./components/firsthome";
 import Navbar from "./components/navbar";
 import Testimonials from "./components/reviews";
-// import Reviews from "./components/reviews";
 import Services from "./components/services";
 import TrustedCompanies from "./components/company";
 import PartnerLogos from "./components/partener";
-// import CustomerReviews from "./components/customer";
 import CaseStudies from "./components/caseStudy";
 import GreatSoftware from "./components/greatSoftware";
 import DesignDevelopmentApproach from "./components/features";
-// import TechStack from "./components/techStack";
 import HowDevelopmentWorks from "./components/howDev";
 import FeaturedResources from "./components/resources";
 import SuperFooter from "./components/Superfooter";
@@ -20,26 +16,15 @@ import MissionVisionComponent from "./aboutUs/mission";
 import ExperienceComponent from "./aboutUs/experience";
 import AboutUs from "./aboutUs/about";
 import ServicesPage from "./services/service";
-// import Pricing from "./pricing/price";
-import BookNow from "./bookNow/book";
-// import FirstPrice from "./pricing/firstprice";
 import FirstService from "./services/firstservice";
-import FirstBook from "./bookNow/firstbook";
 import FirstContact from "./contact/firstcontact";
 import ContactUs from "./contact/contact";
 import ChatBot from "./components/bot";
 import MeetOurFounder from "./aboutUs/founder";
-// import HRSupport from "./services/hr-support";
-// import TravelHospitality from "./services/travel";
-// import BusinessSetup from "./services/investment";
-// import Consulting from "./services/consulting";
 import GoogleMapEmbed from "./contact/map";
-import BookingSelection from "./bookNow/bookingdisplay";
 import FirstBot from "./chatbot/firstbot";
 import Customer from "./chatbot/customer";
-import Booking from "./chatbot/booking";
 import Busines from "./chatbot/business";
-// import Voice from "./components/voice";
 import FirstResource from "./resources/firstresource";
 import LevelAging from "./resources/Leveraging";
 import Recommendation from "./resources/Recommendations";
@@ -57,22 +42,25 @@ import FirstInvestment from "./blogs/firstinvestment";
 import FirstTravelTips from "./blogs/firsttrip";
 import FirstBusinessStartup from "./blogs/firstbussiness";
 import HotelNavigation from "./navigation/firstmap";
-// import BusinessLicensingSteps from "./services/busreg";
-// import BLsteps from "./services/licensing";
-// import AdvisoryServices from "./services/advisory";
 import HotelHospitality from "./services/hotel";
 import ExecutiveApartments from "./services/apartments";
 import InvestmentBusinessSetup from "./services/setup";
 import BusinessConsulting from "./services/consult";
 import HRAdminSupport from "./services/hr";
 import WhyChooseBonet from "./services/whychoose";
+import Gallery from "./components/visitrwanda";
+import ContainerWithButtons from "./book/container"
 
 
+
+//contxt
+// import { HotelProvider } from './context/HotelContext'; // Import provider
+// import HotelCard from './book/HotelCard'; // Import component
 
 
 function App() {
   return (
-    <HotelProvider>
+    
       <Router>
         <div className="bg-white min-h-screen text-center text-white">
           <Navbar />
@@ -80,19 +68,19 @@ function App() {
             <Route path="/" element={
               <>
                 <ChatBot />
-                {/* <Voice/> */}
-                <Home /><Services />
-                {/* <TrustedCompanies /> */}
-                <PartnerLogos /><Testimonials /><CTASection/><CaseStudies />
-                <GreatSoftware /><DesignDevelopmentApproach />
-                {/* <HowDevelopmentWorks /> */}
+                <FirstHome /><Services />
+                <PartnerLogos /><Testimonials /><CTASection/>
+                <Gallery/>
+                <GreatSoftware />
+                {/* <DesignDevelopmentApproach /> */}
                 <FeaturedResources />
                 <FAQ /><SuperFooter />
+          
               </>
             } />
             <Route path="/about-us" element={
               <>
-                <AboutUs /><ExperienceComponent /><MissionVisionComponent /><MeetOurFounder />
+                <FirstService /><MissionVisionComponent /><WhyChooseBonet/><ExperienceComponent /><MeetOurFounder />
                 <Testimonials /><SuperFooter /><ChatBot />
               </>
             } />
@@ -103,22 +91,21 @@ function App() {
             } />
             <Route path="/bookNow" element={
               <>
-            <FirstBook /><BookNow /><SuperFooter /><ChatBot />
+            <FirstService />
+            <ContainerWithButtons/>
+            <SuperFooter /><ChatBot />
               </>
             } />
-            {/* <Route path="/pricing" element={
+            <Route path="/booking" element={
               <>
-            <FirstPrice /><Pricing /><SuperFooter /><ChatBot />
-              </>
-            } /> */}
-            <Route path="/document" element={
-              <>
-            <FirstDocument/><DocumentSetupCard/><BusinessInsights/><SuperFooter /><ChatBot />
+            <FirstService />
+            <ContainerWithButtons/>
+            <SuperFooter /><ChatBot />
               </>
             } />
             <Route path="/contact" element={
               <>
-            <FirstContact /><ContactUs /><GoogleMapEmbed /><SuperFooter /><ChatBot />
+            <FirstService /><ContactUs /><GoogleMapEmbed /><SuperFooter /><ChatBot />
               </>
             } />
             <Route path="/travel" element={
@@ -142,82 +129,69 @@ function App() {
             <FirstService /><HRAdminSupport/><SuperFooter /><ChatBot />
               </>
             } />
-            <Route path="/booking-selection" element={
-              <>
-            <FirstBook /><BookingSelection /><SuperFooter /><ChatBot />
-              </>
-            } />
-
             <Route path="/customer" element={
               <>
-            <FirstBot /><Customer/><SuperFooter /><ChatBot />
-              </>
-            } />
-
-            <Route path="/bookings" element={
-              <>
-            <FirstBot /><Booking/><SuperFooter /><ChatBot />
+            <FirstService /><Customer/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/business" element={
               <>
-            <FirstBot /><Busines/><SuperFooter /><ChatBot />
+            <FirstService /><Busines/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/res-booking" element={
               <>
-            <FirstResource/><System/><SuperFooter /><ChatBot />
+            <FirstService /><System/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/res-business" element={
               <>
-            <FirstResource/><Business/><SuperFooter /><ChatBot />
+            <FirstService /><Business/><SuperFooter /><ChatBot />
               </>
             } />
            
            <Route path="/res-leveraging" element={
               <>
-            <FirstResource/><LevelAging/><SuperFooter /><ChatBot />
+            <FirstService /><LevelAging/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/res-recomm" element={
               <>
-            <FirstResource/><Recommendation/><SuperFooter /><ChatBot />
+            <FirstService /><Recommendation/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/blog-investment" element={
               <>
-            <FirstInvestment/><InvestmentOpportunities/><SuperFooter /><ChatBot />
+            <FirstService /><InvestmentOpportunities/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/blog-travel-tips" element={
               <>
-            <FirstTravelTips/><TravelTips/><SuperFooter /><ChatBot />
+            <FirstService /><TravelTips/><SuperFooter /><ChatBot />
               </>
             } />
             
             <Route path="/blog-business" element={
               <>
-            <FirstBusinessStartup/><InvestingInRwanda/><SuperFooter /><ChatBot />
+            <FirstService /><InvestingInRwanda/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/map" element={
               <>
-            <HotelNavigation/><MapComponent/><SuperFooter /><ChatBot />
+            <FirstService /><MapComponent/><SuperFooter /><ChatBot />
               </>
             } />
 
           </Routes>
         </div>
       </Router>
-    </HotelProvider>
   );
 }
 
