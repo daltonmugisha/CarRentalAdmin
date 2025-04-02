@@ -36,6 +36,9 @@ const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
 
+  const closeDropdown = () => {
+    setServicesDropdownOpen(false);
+  };
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-in-out", once: true });
 
@@ -79,19 +82,19 @@ const Navbar = () => {
           </Link>
           {servicesDropdownOpen && (
           <div className="absolute left-0 w-56 bg-white border border-gray-500 shadow-lg rounded-md">
-          <Link to="/travel" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+          <Link to="/travel" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100" onClick={closeDropdown}>
           <FaHotel className="mr-2 w-5 h-5"color="#57007B"/>
           Travel & Hospitality
           </Link>
-          <Link to="/investment" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+          <Link to="/investment" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100"onClick={closeDropdown}>
           <FaBriefcase className="mr-2 w-5 h-5"color="#57007B"/>
           Investment & Business Setup
           </Link>
-          <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+          <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100"onClick={closeDropdown}>
           <FaHandshake className="mr-2 w-5 h-5"color="#57007B"/>
           Business Consulting
           </Link>
-          <Link to="/hr-support" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+          <Link to="/hr-support" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100"onClick={closeDropdown}>
           <FaUsers className="mr-2 w-5 h-5"color="#57007B"/>
           HR & Administrative Support
           </Link>

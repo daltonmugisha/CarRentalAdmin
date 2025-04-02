@@ -69,7 +69,8 @@ function App() {
               <>
                 <ChatBot />
                 <FirstHome /><Services />
-                <PartnerLogos /><Testimonials /><CTASection/>
+                <PartnerLogos /><Testimonials />
+                {/* <CTASection/> */}
                 <Gallery/>
                 <GreatSoftware />
                 {/* <DesignDevelopmentApproach /> */}
@@ -81,18 +82,23 @@ function App() {
             <Route path="/about-us" element={
               <>
                 <FirstService /><MissionVisionComponent /><WhyChooseBonet/><ExperienceComponent /><MeetOurFounder />
-                <Testimonials /><SuperFooter /><ChatBot />
+                <Testimonials />
+                <Gallery/>
+                <SuperFooter /><ChatBot />
               </>
             } />
             <Route path="/services" element={
               <>
-                <FirstService /><ServicesPage /><WhyChooseBonet/><FAQ /><SuperFooter /><ChatBot />
+                <FirstService /><ServicesPage /><WhyChooseBonet/><FAQ />
+                <Gallery/>
+                <SuperFooter /><ChatBot />
               </>
             } />
             <Route path="/bookNow" element={
               <>
             <FirstService />
             <ContainerWithButtons/>
+            <Gallery/>
             <SuperFooter /><ChatBot />
               </>
             } />
@@ -100,6 +106,7 @@ function App() {
               <>
             <FirstService />
             <ContainerWithButtons/>
+            <Gallery/>
             <SuperFooter /><ChatBot />
               </>
             } />

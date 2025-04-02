@@ -22,22 +22,23 @@ const ApartmentCard = ({ bookApartment }) => {
               <img
                 src={apartment.image}
                 alt={apartment.name}
-                className="w-[120px] h-[120px] mx-auto sm:mx-3 sm:w-[150px] sm:h-[150px] object-cover rounded-lg mt-4 sm:mt-0"
+                className="w-full sm:w-1/3 sm:h-full object-cover rounded-t-lg sm:rounded-l-lg"
+                style={{ maxWidth: '100%', height: 'auto' }}
               />
 
-              {/* Middle: Name & Rating */}
-              <div className="w-full sm:w-1/3 px-4 text-center sm:text-left">
-                <h2 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
-                  {apartment.name}
-                </h2>
-                <div className="flex justify-center items-center space-x-2 mt-2">
-                  <span className="text-yellow-400 text-lg">{apartment.rating}</span>
-                  <span className="text-yellow-400 text-lg">★★★★</span>
+                {/* Middle: Name & Rating */}
+                <div className="w-full sm:w-1/3 px-4 text-center sm:text-left">
+                  <h2 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                    {apartment.name}
+                  </h2>
+                  <div className="flex justify-center items-center space-x-2 mt-2">
+                    <span className="text-yellow-400 text-lg">{apartment.rating}</span>
+                    <span className="text-yellow-400 text-lg">★★★★</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Right: Address, Price & Button */}
-              <div className="w-full sm:w-1/3 p-4 sm:text-right">
+                {/* Right: Address, Price & Button */}
+                <div className="w-full sm:w-1/3 p-4 sm:text-right">
                 <p className="text-sm text-gray-600">{apartment.address}</p>
                 <p className="mt-1 text-sm text-gray-600">{apartment.priceRange}</p>
                 <button

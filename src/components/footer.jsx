@@ -1,8 +1,9 @@
-import { useState,useEffect } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, ChevronUp, PhoneCall } from "lucide-react";
 import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useNavigate } from "react-router-dom";
 
 const faqs = [
   {
@@ -18,15 +19,14 @@ const faqs = [
     answer: "Business registration with the Rwanda Development Board (RDB) can take as little as 24 hours, but the complete process, including licensing and tax registration, may take 2-5 days, depending on the business type."
   },
   {
-    "question": "What documents are required for company registration?",
-    "answer": [
-      "•Valid passport or national ID",
-      "•Company name and structure",
-      "•Business objectives and address",
-      "•Shareholder and director details"
-    ]
+    question: "What documents are required for company registration?",
+    answer: [
+      "• Valid passport or national ID",
+      "• Company name and structure",
+      "• Business objectives and address",
+      "• Shareholder and director details"
+    ].join("\n")
   },
-  
   {
     question: "Can you help obtain an investment certificate?",
     answer: "Yes! We assist investors in securing an investment certificate from RDB, which provides tax incentives, work permits, and other benefits."
@@ -36,13 +36,14 @@ const faqs = [
     answer: "Yes, we provide VIP airport transfers, private chauffeur services, and luxury car rentals for business travelers and tourists."
   },
   {
-    question: ": Can I book a full travel package through you?",
-    answer: "Absolutely! We offer tailored travel experiences, including hotel bookings, guided tours, and business trip planning"
-  },
+    question: "Can I book a full travel package through you?",
+    answer: "Absolutely! We offer tailored travel experiences, including hotel bookings, guided tours, and business trip planning."
+  }
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
+  const navigate = useNavigate();
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -79,6 +80,23 @@ export default function FAQ() {
           </div>
         ))}
       </div>
+      
+      {/* Contact Section */}
+      <div className="text-center mt-10" data-aos="fade-up">
+  <div className="flex flex-col items-center gap-4">
+    <p className="text-lg font-semibold text-gray-700">
+      Still Have Questions? Contact Us for Personalized Assistance!
+    </p>
+    <button 
+      onClick={() => navigate('/contact')} 
+      className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-gradient-to-r from-[#57007B] to-[#F76680] shadow-md hover:scale-105 transition transform duration-300"
+    >
+      <PhoneCall className="text-white" size={20} />
+      Get in Touch
+    </button>
+  </div>
+</div>
+
     </motion.div>
   );
 }

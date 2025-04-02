@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaSearch } from "react-icons/fa";
 import HotelCard from "./hotelcard";
 import HotelMore from "./hotelmore";
 import ApartmentCard from "./apartments/apartmentcard";
@@ -13,10 +14,7 @@ const ContainerWithButtons = () => {
   const [bookedTransport, setBookedTransport] = useState(null);
 
   const handleClick = (component) => {
-    // Reset the booked state when switching to a different component
     setActiveComponent(component);
-
-    // Reset all booked states when switching between components
     if (component !== "hotel") setBookedHotel(null);
     if (component !== "apartments") setBookedApartment(null);
     if (component !== "transport") setBookedTransport(null);
@@ -34,14 +32,10 @@ const ContainerWithButtons = () => {
     setBookedTransport(transportItem);
   };
 
-  // Check if any data has been passed
-  const isDataPassed = bookedHotel || bookedApartment || bookedTransport;
-
   return (
     <div className="flex flex-col sm:flex-row">
-      {/* Main Content Section */}
       <div className="relative p-6 mt-5 ml-5 max-w-full sm:max-w-[700px] sm:max-h-[500px] border-r border-gray-700 flex-grow overflow-y-auto">
-        {/* Navigation Buttons */}
+        {/* Buttons */}
         <div className="absolute top-0 left-0 space-x-4 sm:space-x-6">
           {["hotel", "apartments", "transport"].map((type) => (
             <button
@@ -59,17 +53,26 @@ const ContainerWithButtons = () => {
           ))}
         </div>
 
-        {/* Dynamic Content (only shown if no data is passed) */}
-        {!isDataPassed && (
-          <div className="mt-10 -ml-5 space-y-6 w-full">
-            {activeComponent === "hotel" && <HotelCard bookHotel={bookHotel} />}
-            {activeComponent === "apartments" && <ApartmentCard bookApartment={bookApartment} />}
-            {activeComponent === "transport" && <TransportCard bookTransport={bookTransport} />}
-          </div>
-        )}
+        {/* Search Bar */}
+        <div className="mt-16 -ml-6 flex items-center border border-gray-700 shadow-md rounded-lg p-2 w-full sm:w-[600px] bg-white">
+        <FaSearch className="text-gray-300 mr-3" />
+        <input
+        type="text"
+       placeholder="Search anything"
+       className="w-full text-gray-700 outline-none bg-transparent"
+       />
+       </div>
+
+
+        {/* Keep listing items visible */}
+        <div className="mt-10 -ml-5 space-y-6 w-full">
+          {activeComponent === "hotel" && <HotelCard bookHotel={bookHotel} />}
+          {activeComponent === "apartments" && <ApartmentCard bookApartment={bookApartment} />}
+          {activeComponent === "transport" && <TransportCard bookTransport={bookTransport} />}
+        </div>
       </div>
 
-      {/* Right Side Content (Always Visible) */}
+      {/* Right Section for Detailed View */}
       <div className="bg-white p-4 mb-5 mt-6 sm:mt-25 ml-4 rounded w-full sm:w-[600px] max-h-[430px] overflow-y-auto">
         {activeComponent === "hotel" && bookedHotel && <HotelMore bookedHotel={bookedHotel} />}
         {activeComponent === "apartments" && bookedApartment && <ApartmentMore bookedApartment={bookedApartment} />}

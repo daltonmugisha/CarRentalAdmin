@@ -17,11 +17,11 @@ const TransportCard = ({ bookTransport }) => {
       <div className="flex flex-col items-center space-y-4 w-full">
         {transport.map((transportItem, index) => (
           <div key={index} className="w-full">
-            <div className="w-full bg-white border border-gray-500 rounded-lg shadow-lg flex flex-col sm:flex-row items-center sm:items-start h-auto sm:h-40">
+            <div className="w-full bg-white border border-gray-700 rounded-lg shadow-lg flex flex-col sm:flex-row sm:h-40">
               {/* Left: Image */}
               <img
                 src={transportItem.image}
-                alt={transportItem.companyName}
+                alt={transportItem.name}
                 className="w-full sm:w-1/3 sm:h-full object-cover rounded-t-lg sm:rounded-l-lg"
                 style={{ maxWidth: '100%', height: 'auto' }}
               />

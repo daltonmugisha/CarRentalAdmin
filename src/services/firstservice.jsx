@@ -1,63 +1,60 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const FirstService = () => {
-  // Define the marquee animation using inline styles
-  const marqueeStyle = {
-    display: "inline-block",
-    whiteSpace: "nowrap",
-    animation: "marquee 10s linear infinite",
-  };
+  const fullText = "Welcome To Bonet Elite Services";
+  const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [index, setIndex] = useState(0);
 
-  // Define the keyframes in a style tag for the marquee
-  const keyframes = `
-    @keyframes marquee {
-      0% {
-        transform: translateX(-100%);
-      }
-      100% {
-        transform: translateX(100%);
-      }
+  useEffect(() => {
+    const typingSpeed = 150;
+    const deletingSpeed = 100;
+    let timer;
+
+    if (!isDeleting && index < fullText.length) {
+      timer = setTimeout(() => {
+        setText((prev) => prev + fullText[index]);
+        setIndex((prev) => prev + 1);
+      }, typingSpeed);
+    } else if (isDeleting && index > 0) {
+      timer = setTimeout(() => {
+        setText((prev) => prev.slice(0, -1));
+        setIndex((prev) => prev - 1);
+      }, deletingSpeed);
+    } else if (!isDeleting && index === fullText.length) {
+      setTimeout(() => setIsDeleting(true), 1500);
+    } else if (isDeleting && index === 0) {
+      setTimeout(() => setIsDeleting(false), 1000);
     }
-  `;
+
+    return () => clearTimeout(timer);
+  }, [index, isDeleting]);
 
   return (
     <motion.div
       initial={{ opacity: 0, y: -50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 1 }}
       viewport={{ once: true }}
       className="relative w-full h-[70vh] bg-cover bg-center overflow-hidden"
       style={{ backgroundImage: "url('/your-image.jpg')" }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
-        {/* Title */}
-
-        {/* Inject the keyframes */}
-      <style>{keyframes}</style>
-
-        {/* Title with marquee animation */}
-        <h1
-          className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block"
-          style={marqueeStyle}
-        >
-          Welcome To Bonet Elite Services
+        <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          {text}
         </h1>
-        {/* Subtitle */}
         <p className="text-lg text-gray-200 mt-4 max-w-2xl">
-          “Your Trusted Partner for Travel, Business & Investment in Rwanda”
+          Your Trusted Partner for Travel, Business & Investment in Rwanda
         </p>
       </div>
-
-      {/* Animated Circles */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, index) => (
           <motion.div
             key={index}
             initial={{ scale: 0, y: 100, rotate: 0, opacity: 0 }}
             animate={{ scale: 1.3, y: -window.innerHeight, rotate: 360, opacity: 1 }}
-            transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: index * 0.3 }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
             className="absolute w-8 h-8 border-2 border-transparent rounded-full"
             style={{
               borderImage: "linear-gradient(to right, #57007B, #F76680) 1",

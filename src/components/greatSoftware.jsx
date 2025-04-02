@@ -1,17 +1,16 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const aiFeatures = [
   {
     image: "../assets/images/rdb3.jfif",
-    profile: "../assets/images/jean.webp",
-    name: "Jean-Claude Habimana",
     title: "How to Start a Business in Rwanda as a Foreigner",
     description:
       "Discover the step-by-step process of setting up a business in Rwanda, from registration with RDB to understanding tax regulations and investment incentives.",
     highlight:
       "Rwanda offers a streamlined business registration process, allowing entrepreneurs to start operations within 24 hours.",
-    link: "#",
+    link: "/blog-business",
   },
   {
     image: "../assets/images/trav.jpg",
@@ -22,7 +21,7 @@ const aiFeatures = [
       "Explore essential travel tips, from visa requirements to cultural etiquette, must-visit destinations, and the best times to visit Rwanda.",
     highlight:
       "Rwanda is one of the safest travel destinations in Africa, offering breathtaking landscapes and a welcoming culture.",
-    link: "#",
+    link: "/blog-travel-tips",
   },
   {
     image: "../assets/images/esteta.jfif",
@@ -33,7 +32,7 @@ const aiFeatures = [
       "Uncover Rwanda’s most promising investment sectors, including real estate, agriculture, ICT, and tourism, with insights on potential returns and government support.",
     highlight:
       "Rwanda's economic growth and investor-friendly policies make it a top choice for foreign investments in Africa.",
-    link: "#",
+    link: "/blog-investment",
   },
 ];
 
@@ -76,16 +75,9 @@ const AiSolutions = () => {
                   "{feature.highlight}"
                 </p>
               </div>
-              <a href={feature.link} className="bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
+              <Link to={feature.link} className="bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
                 Learn more →
-              </a>
-              <div className="mt-4 flex items-center gap-3">
-                <img src={feature.profile} alt={feature.name} className="w-10 h-10 rounded-full object-cover" />
-                <div>
-                  <p className="text-gray-700 font-medium">{feature.name}</p>
-                  <span className="text-gray-500 text-sm">Rwanda Expert</span>
-                </div>
-              </div>
+              </Link>
             </div>
           </motion.div>
         ))}
