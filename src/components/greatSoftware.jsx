@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const aiFeatures = [
   {
     image: "../assets/images/rdb3.jfif",
-    title: "How to Start a Business in Rwanda as a Foreigner",
+    title: "Business Setup in Rwanda",
     description:
       "Discover the step-by-step process of setting up a business in Rwanda, from registration with RDB to understanding tax regulations and investment incentives.",
     highlight:
@@ -13,10 +13,10 @@ const aiFeatures = [
     link: "/blog-business",
   },
   {
-    image: "../assets/images/trav.jpg",
-    profile: "../assets/images/alice.webp",
+    image: "../assets/images/luxury.jpg",
+    profile: "../assets/images/luxury.jpg",
     name: "Alice Uwimana",
-    title: "Travel Tips for First-Time Visitors to Rwanda",
+    title: "Luxury Services in Kigali.",
     description:
       "Explore essential travel tips, from visa requirements to cultural etiquette, must-visit destinations, and the best times to visit Rwanda.",
     highlight:
@@ -24,10 +24,10 @@ const aiFeatures = [
     link: "/blog-travel-tips",
   },
   {
-    image: "../assets/images/esteta.jfif",
+    image: "../assets/images/vision.jpg",
     profile: "../assets/images/david.jpg",
     name: "David Nkurunziza",
-    title: "Top Investment Opportunities in Rwanda",
+    title: "Investment in Rwanda",
     description:
       "Uncover Rwanda’s most promising investment sectors, including real estate, agriculture, ICT, and tourism, with insights on potential returns and government support.",
     highlight:

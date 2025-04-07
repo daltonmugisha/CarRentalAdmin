@@ -5,40 +5,68 @@ import { motion } from "framer-motion";
 const testimonials = [
   { 
     "id": 1, 
-    "name": "Kwame Osei", 
+    "name": "Jeanne Uwase", 
     "job": "Software Developer", 
-    "image": "/assets/images/rev1.jfif", 
-    "review": "This booking system has saved me so much time! Clients can schedule meetings easily, and I get automatic notifications. It reduces no-shows and makes my work more organized. Highly recommended for businesses that rely on appointments." 
+    "image": "/assets/images/alice.webp", 
+    "review": "This booking system has helped me manage my appointments more efficiently. I no longer miss client meetings, and the reminders are so helpful. It’s a game-changer for my work!" 
   },
   { 
     "id": 2, 
-    "name": "Aisha Njoroge", 
+    "name": "Patricia Mukamurigo", 
     "job": "Founder, Beauty Glow", 
-    "image": "/assets/images/rev2.jfif", 
-    "review": "Before using this system, managing client appointments was a nightmare. Now, bookings are automated, reminders are sent on time, and my customers love the convenience. It has helped me grow my business and improve customer satisfaction." 
+    "image": "/assets/images/rev4.webp", 
+    "review": "The booking system has made managing client appointments so much easier. It's streamlined my scheduling and made it much more convenient for clients. I can’t imagine running my business without it!" 
   },
   { 
     "id": 3, 
-    "name": "Fatima Diallo", 
+    "name": "Eric Niyonzima", 
     "job": "CTO", 
-    "image": "/assets/images/rev4.webp", 
-    "review": "This system has changed how we handle bookings in our company. Clients can book appointments anytime, and our team gets real-time updates. The automation reduces mistakes, and we can focus more on delivering quality services instead of managing schedules." 
+    "image": "/assets/images/david.jpg", 
+    "review": "This system has transformed the way we manage bookings in our company. It’s automated, reliable, and keeps everyone on track. It’s made a huge difference for our productivity." 
   },
   { 
     "id": 4, 
-    "name": "Zainab Kamara", 
+    "name": "Amina Nyiransengimana", 
     "job": "Marketing Manager", 
     "image": "/assets/images/rev5.webp", 
-    "review": "Since we started using this booking platform, our customer engagement has improved a lot. The automated confirmations and reminders keep our clients informed, and we no longer have to deal with double bookings. It's a game changer for any business!" 
+    "review": "Since implementing this booking system, our customer engagement has skyrocketed. Automated reminders and easy scheduling have made our business operations smoother and our clients happier!" 
   },
   { 
     "id": 5, 
-    "name": "Daniel Okafor", 
+    "name": "Jean-Claude Habimana", 
     "job": "Entrepreneur", 
+    "image": "/assets/images/jean.webp", 
+    "review": "This booking platform has been a game-changer for my business. Customers can book their appointments at their convenience, and I can manage them all in one place. It’s saved me so much time!" 
+  },
+  { 
+    "id": 6, 
+    "name": "Samuel Nkurunziza", 
+    "job": "Entrepreneur", 
+    "image": "/assets/images/1.jpg", 
+    "review": "I used to struggle with manual appointment scheduling, but this system has made everything seamless. Clients love the ease of booking, and I can focus on delivering great service." 
+  },
+  { 
+    "id": 7, 
+    "name": "Diane Uwimana", 
+    "job": "Project Manager", 
+    "image": "/assets/images/diana1.webp", 
+    "review": "This system has taken my business to the next level. Clients love the easy booking process, and I’ve been able to save a lot of time. The automatic reminders are particularly useful!" 
+  },
+  { 
+    "id": 8, 
+    "name": "Moses Mugenzi", 
+    "job": "Operations Manager", 
     "image": "/assets/images/rev6.jpg", 
-    "review": "This system has made appointment scheduling effortless. Customers can book without calling, and I can see all my bookings in one place. It saves me time, reduces errors, and gives my business a more professional image." 
+    "review": "I can’t believe how much easier my job has become with this system. Clients can book online, and everything is automatically updated. It’s an essential tool for any business." 
+  },
+  { 
+    "id": 9, 
+    "name": "Solange Ingabire", 
+    "job": "Customer Relations", 
+    "image": "/assets/images/solange.jpg", 
+    "review": "The booking system has made my work so much easier. Clients can book and reschedule with ease, and I can focus on delivering great customer service without worrying about missed appointments." 
   }
-  ];
+];
 
 function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -107,7 +135,6 @@ function Testimonials() {
                 ))}
               </div>
               <h3 className="bg-gradient-to-r from-[#57007B] to-[#57007B] bg-clip-text text-transparent font-semibold mt-2">{person.name}</h3>
-              <p className="text-gray-600 text-sm">{person.job}</p>
             </motion.div>
           ))}
         </div>

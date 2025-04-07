@@ -6,7 +6,7 @@ const InvestingInRwanda = () => {
           <h1 className="mt-20 text-gray-700 mb-5 text-3xl font-bold">How to Start a Business<span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"> in Rwanda as a Foreigner </span></h1>
     <div className="max-w-screen-lg mx-auto p-6 bg-white shadow-lg rounded-lg">
       {/* Full Screen Why Invest in Rwanda */}
-      <div className="bg-gray-100 p-8 rounded-lg shadow mb-6">
+      <div className=" p-8  mb-6">
         <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent text-center">Why Invest in Rwanda?</h2>
         <p className="text-gray-600 mt-4 text-center">
           Rwanda ranks <strong>38th globally</strong> and <strong>2nd in Africa</strong> for ease of doing business. With an online registration

@@ -50,6 +50,10 @@ import HRAdminSupport from "./services/hr";
 import WhyChooseBonet from "./services/whychoose";
 import Gallery from "./components/visitrwanda";
 import ContainerWithButtons from "./book/container"
+import NewExperience from "./aboutUs/newexperience";
+import VisitRwanda from "./visit/visit";
+import WhyInvest from "./visit/why";
+import BusinessRegistration from "./blogs/busreg";
 
 
 
@@ -70,6 +74,7 @@ function App() {
                 <ChatBot />
                 <FirstHome /><Services />
                 <PartnerLogos /><Testimonials />
+                <NewExperience/>
                 {/* <CTASection/> */}
                 <Gallery/>
                 <GreatSoftware />
@@ -81,7 +86,10 @@ function App() {
             } />
             <Route path="/about-us" element={
               <>
-                <FirstService /><MissionVisionComponent /><WhyChooseBonet/><ExperienceComponent /><MeetOurFounder />
+                <FirstService /><MissionVisionComponent /><WhyChooseBonet/>
+                {/* <ExperienceComponent /> */}
+                <NewExperience/>
+                <MeetOurFounder />
                 <Testimonials />
                 <Gallery/>
                 <SuperFooter /><ChatBot />
@@ -112,7 +120,7 @@ function App() {
             } />
             <Route path="/contact" element={
               <>
-            <FirstService /><ContactUs /><GoogleMapEmbed /><SuperFooter /><ChatBot />
+            <FirstService /><ContactUs /><GoogleMapEmbed /><MapComponent/><SuperFooter /><ChatBot />
               </>
             } />
             <Route path="/travel" element={
@@ -186,13 +194,23 @@ function App() {
             
             <Route path="/blog-business" element={
               <>
-            <FirstService /><InvestingInRwanda/><SuperFooter /><ChatBot />
+            <FirstService /><InvestingInRwanda/><BusinessRegistration/><SuperFooter /><ChatBot />
               </>
             } />
 
             <Route path="/map" element={
               <>
             <FirstService /><MapComponent/><SuperFooter /><ChatBot />
+              </>
+            } />
+
+            <Route path="/visitrwanda" element={
+              <>
+            <FirstService />
+            <VisitRwanda/>
+            <WhyInvest/>
+            <SuperFooter />
+            <ChatBot />
               </>
             } />
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const images = [
   { src: "../assets/images/conv.jpg", caption: "Convetion center" },
@@ -16,13 +17,15 @@ const images = [
 ];
 
 const Gallery = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="max-w-6xl mx-auto p-5 overflow-auto">
       {/* Title with Gradient */}
       <h1 className="text-4xl font-bold text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-6">
         <span className="text-gray-700">Visit</span> Rwanda
       </h1>
-      
+
       {/* Gallery Layout */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {images.map((image, index) => (
@@ -33,6 +36,16 @@ const Gallery = () => {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Visit Rwanda Button */}
+      <div className="mt-8 flex justify-center">
+        <button
+          onClick={() => navigate("/visitrwanda")}
+          style={{borderRadius:'10px'}}className="w-50 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white font-semibold px-6 py-3  shadow-md hover:shadow-lg transition duration-300"
+        >
+          Visit Rwanda
+        </button>
       </div>
     </div>
   );

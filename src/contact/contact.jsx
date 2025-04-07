@@ -29,76 +29,117 @@ const ContactUs = () => {
     >
       {/* Left Side - Contact Form */}
       <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
-        {/* Custom Header Shape */}
-        <div
-          className="absolute top-0 z-10 w-full max-w-md flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-5 pt-12 border-b border-gray-200"
-          style={{
-            clipPath: "polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%)",
-            borderRadius: "12px 12px 0 0",
-          }}
-        >
-          <h3 className="text-lg sm:text-xl font-bold">Contact Us</h3>
-        </div>
-
         {/* Contact Form */}
         <form
-          className="bg-white p-6 sm:p-8 border border-gray-200 shadow-lg rounded-lg w-full max-w-md relative z-0 mt-16"
-          onSubmit={handleSubmit}
-        >
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            />
-          </div>
+  className="bg-white p-6 sm:p-8 border border-gray-200 shadow-lg rounded-lg w-full max-w-4xl relative z-0"
+  onSubmit={handleSubmit}
+>
+<h3 className="text-lg sm:text-xl mb-10 font-bold text-gray-700">Contact Us</h3>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+    <div>
+      <input
+        type="text"
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        placeholder="Full name"
+        style={{ fontSize: '15px' }}
+        className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
+        required
+      />
+    </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            />
-          </div>
+    <div>
+      <input
+        type="email"
+        name="email"
+        value={formData.email}
+        onChange={handleChange}
+        placeholder="Email"
+        style={{ fontSize: '15px' }}
+        className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
+        required
+      />
+    </div>
+  </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Phone Number</label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            />
-          </div>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+    <div>
+      <input
+        type="tel"
+        name="phone"
+        value={formData.phone}
+        onChange={handleChange}
+        placeholder="Phone number"
+        style={{ fontSize: '15px' }}
+        className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
+        required
+      />
+    </div>
 
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-medium">Message</label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md text-gray-700 text-sm focus:ring focus:ring-purple-200"
-              required
-            ></textarea>
-          </div>
+    <div>
+      <input
+        type="tel"
+        name="whatsapp"
+        value={formData.whatsapp}
+        onChange={handleChange}
+        placeholder="WhatsApp number"
+        style={{ fontSize: '15px' }}
+        className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
+      />
+    </div>
+  </div>
 
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
-          >
-            Send Message
-          </button>
-        </form>
+  <div className="mb-4">
+    <label className="block text-gray-400 mb-1">Inquiry Type</label>
+    <select
+      name="inquiryType"
+      value={formData.inquiryType}
+      onChange={handleChange}
+      className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-600"
+      style={{ fontSize: '15px' }}
+      required
+    >
+      <option value="" disabled className="text-gray-600">
+        Select inquiry type
+      </option>
+      <option value="hotel" className="text-gray-600">
+        Hotel
+      </option>
+      <option value="department" className="text-gray-600">
+        Department
+      </option>
+      <option value="transport" className="text-gray-600">
+        Transport
+      </option>
+      <option value="businessSetup" className="text-gray-600">
+        Business Setup
+      </option>
+    </select>
+  </div>
+
+  <div className="mb-4">
+    <textarea
+      name="message"
+      value={formData.message}
+      onChange={handleChange}
+      placeholder="Your message"
+      style={{ fontSize: '15px' }}
+      className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
+      required
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
+  >
+    Send Message
+  </button>
+</form>
+
+
+
       </div>
 
       {/* Right Side - Contact Info */}
