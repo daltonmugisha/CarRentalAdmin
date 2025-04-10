@@ -8,6 +8,17 @@ const AIEnhancedBusinessComponent = () => {
       </h1> */}
       
       <div className="flex flex-col md:flex-row justify-center items-center gap-6">
+
+
+      <div 
+          className="bg-white border border-gray-200 shadow-lg rounded-lg p-8 w-full md:w-3/5 cursor-pointer transition-all duration-300 hover:bg-gray-100"
+        >
+          <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4 text-center">Vision Statement</h2>
+          <p className="text-gray-600 text-center">
+            To be the leading Elite service provider in Rwanda, offering seamless and professional solutions in travel, 
+            investment, and business support to individuals and companies worldwide.
+          </p>
+        </div>
         {/* Mission Card */}
         <div 
           className="bg-white border border-gray-200 shadow-lg rounded-lg p-8 w-full md:w-3/5 cursor-pointer transition-all duration-300 hover:bg-gray-100"
@@ -21,15 +32,7 @@ const AIEnhancedBusinessComponent = () => {
         </div>
         
         {/* Vision Card */}
-        <div 
-          className="bg-white border border-gray-200 shadow-lg rounded-lg p-8 w-full md:w-3/5 cursor-pointer transition-all duration-300 hover:bg-gray-100"
-        >
-          <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4 text-center">Vision Statement</h2>
-          <p className="text-gray-600 text-center">
-            To be the leading Elite service provider in Rwanda, offering seamless and professional solutions in travel, 
-            investment, and business support to individuals and companies worldwide.
-          </p>
-        </div>
+        
       </div>
     </div>
   );

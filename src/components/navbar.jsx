@@ -39,6 +39,9 @@ const Navbar = () => {
   const closeDropdown = () => {
     setServicesDropdownOpen(false);
   };
+  const closeLanguageDropdown = () => {
+    setDropdownOpen(false);
+  };
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-in-out", once: true });
 
@@ -124,11 +127,11 @@ const Navbar = () => {
             </button>
             {dropdownOpen && (
               <div style={{borderRadius:'5px'}} className="absolute left-10 mt-2 w-32 bg-white border border-gray-300 shadow-lg text-[12px] text-gray-700">
-                <button onClick={() => setLanguage("en")} className="flex w-full items-center px-3 py-2 hover:bg-gray-200">
+                <button onClick={() => {setLanguage("en");setDropdownOpen(false); }} className="flex w-full items-center px-3 py-2 hover:bg-gray-200">
                   <img src="../assets/images/usa.png" alt="US Flag" className="w-5 h-5 max-w-5 max-h-5 object-contain mr-2" />
                   English
                 </button>
-                <button onClick={() => setLanguage("fr")} className="flex w-full items-center px-3 py-2 hover:bg-gray-200">
+                <button onClick={() => {setLanguage("fr");setDropdownOpen(false); }} className="flex w-full items-center px-3 py-2 hover:bg-gray-200">
                   <img src="../assets/images/fench.png" alt="French Flag" className="w-5 h-5 max-w-5 max-h-5 object-contain mr-2" />
                   Français
                 </button>

@@ -71,7 +71,7 @@ function App() {
           <Routes>
             <Route path="/" element={
               <>
-                <ChatBot />
+                {/* <ChatBot /> */}
                 <FirstHome /><Services />
                 <PartnerLogos /><Testimonials />
                 <NewExperience/>
