@@ -14,7 +14,7 @@ const Business = () => {
       
       {/* Right Side - Text */}
       <div className="w-full md:w-1/2 flex flex-col justify-center">
-        <h2 style={{fontSize:'25px'}}className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <h2 style={{fontSize:'25px'}}className="font-bold bg-[#188bff] bg-clip-text text-transparent">
           AI-Driven Business Insights: Making Data-Backed Decisions
         </h2>
         <p style={{fontSize:'17px'}}className="md:text-xl text-gray-700 mt-4 leading-relaxed">

@@ -28,7 +28,7 @@ const ApartmentCard = ({ bookApartment }) => {
 
                 {/* Middle: Name & Rating */}
                 <div className="w-full sm:w-1/3 px-4 text-center sm:text-left">
-                  <h2 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                  <h2 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
                     {apartment.name}
                   </h2>
                   <div className="flex justify-center items-center space-x-2 mt-2">
@@ -42,7 +42,7 @@ const ApartmentCard = ({ bookApartment }) => {
                 <p className="text-sm text-gray-600">{apartment.address}</p>
                 <p className="mt-1 text-sm text-gray-600">{apartment.priceRange}</p>
                 <button
-                  className="mt-2 px-4 py-2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-lg"
+                  className="mt-2 px-4 py-2 bg-[#188bff] text-white rounded-lg"
                   onClick={() => handleBookNow(apartment)}
                 >
                   Book Now

@@ -68,7 +68,7 @@ const SmallForm = () => {
         </div>
       )}
 
-      <button onClick={handleNext} className="mt-4 px-3 py-1 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white text-xs rounded-lg shadow-lg w-full sm:w-auto">
+      <button onClick={handleNext} className="mt-4 px-3 py-1 bg-[#188bff] text-white text-xs rounded-lg shadow-lg w-full sm:w-auto">
         Next: Final Details
       </button>
     </div>

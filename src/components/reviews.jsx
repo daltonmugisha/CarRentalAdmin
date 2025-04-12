@@ -92,9 +92,9 @@ function Testimonials() {
       viewport={{ once: true }}
       className="flex flex-col items-center text-center p-10 bg-white shadow-lg rounded-lg border-b border-gray-200"
     >
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Why customers lo<span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ve  working with us</span>
+        Why customers lo<span className="font-bold bg-[#188bff] bg-clip-text text-transparent">ve  working with us</span>
       </h2>
       
       <motion.div 
@@ -103,15 +103,15 @@ function Testimonials() {
         transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         className="flex items-center justify-center mt-4 text-gray-600 mb-10"
       >
-        <FaQuoteLeft className="text-[#57007B] text-2xl" />
+        <FaQuoteLeft className="text-[#62b1ff] text-2xl" />
         <p className="px-4 max-w-xs">{selected.review}</p>
-        <FaQuoteRight className="text-[#57007B] text-2xl" />
+        <FaQuoteRight className="text-[#62b1ff] text-2xl" />
       </motion.div>
 
       <div className="relative flex items-center justify-center mt-6 mb-10 w-full">
         <button 
           onClick={handlePrev} 
-          className="hidden md:block absolute left-0 bg-transparent border-2 border-[#57007B] rounded-full p-2 text-[#57007B] hover:bg-[#57007B] hover:text-white transition"
+          className="hidden md:block absolute left-0 bg-transparent border-2 border-[#62b1ff] rounded-full p-2 text-[#62b1ff] hover:bg-[#62b1ff] hover:text-white transition"
         >
           <FaChevronLeft size={20} />
         </button>
@@ -126,7 +126,7 @@ function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }} 
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
             >
-              <div className={`w-20 h-20 rounded-full bg-gray-300 p-1 transition-all ${selected.id === person.id ? 'bg-purple-300 p-1' : ''}`}>
+              <div className={`w-20 h-20 rounded-full bg-gray-300 p-1 transition-all ${selected.id === person.id ? 'bg-[#62b1ff] p-1' : ''}`}>
                 <img src={person.image} alt={person.name} className="w-full h-full rounded-full" />
               </div>
               <div className="flex mt-2">
@@ -134,14 +134,14 @@ function Testimonials() {
                   <FaStar key={i} className="text-yellow-400" />
                 ))}
               </div>
-              <h3 className="bg-gradient-to-r from-[#57007B] to-[#57007B] bg-clip-text text-transparent font-semibold mt-2">{person.name}</h3>
+              <h3 className="bg-[#62b1ff] bg-clip-text text-transparent font-semibold mt-2">{person.name}</h3>
             </motion.div>
           ))}
         </div>
 
         <button 
           onClick={handleNext} 
-          className="hidden md:block absolute right-0 bg-transparent border-2 border-[#57007B] rounded-full p-2 text-[#57007B] hover:bg-[#57007B] hover:text-white transition"
+          className="hidden md:block absolute right-0 bg-transparent border-2 border-[#62b1ff] rounded-full p-2 text-[#62b1ff] hover:bg-[#62b1ff] hover:text-white transition"
         >
           <FaChevronRight size={20} />
         </button>

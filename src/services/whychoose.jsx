@@ -33,7 +33,7 @@ const WhyChooseBonet = () => {
     return (
         <div className="flex flex-col justify-center p-4 w-full md:w-11/12 lg:w-10/12 xl:w-9/12 pt-10 items-start gap-16 mx-auto">
             <div className="text-center w-full">
-                <h2 className="text-2xl xl:text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                <h2 className="text-2xl xl:text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
                     <span className="text-gray-700">Why Choose Bonet</span> Elite Services?
                 </h2>
             </div>
@@ -49,7 +49,7 @@ const WhyChooseBonet = () => {
                         onClick={() => toggleExpand(index)}
                     >
                         {card.icon}
-                        <h3 className="text-xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                        <h3 className="text-xl font-bold bg-[#188bff] bg-clip-text text-transparent">
                             {card.title}
                         </h3>
                         <p className="text-zinc-600 text-sm">

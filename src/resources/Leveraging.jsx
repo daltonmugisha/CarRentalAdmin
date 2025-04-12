@@ -14,7 +14,7 @@ const LevelAging = () => {
       
       {/* Right Side - Text */}
       <div className="w-full md:w-1/2 flex flex-col justify-center">
-      <h2 style={{fontSize:'25px'}}className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <h2 style={{fontSize:'25px'}}className="font-bold bg-[#188bff] bg-clip-text text-transparent">
       Leveraging AI Chatbots for Seamless Customer Support
         </h2>
         <p style={{fontsize:'17px'}}className="text-gray-700 mt-4 leading-relaxed">

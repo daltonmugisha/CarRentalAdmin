@@ -30,7 +30,7 @@ const hrServices = [
 export default function HRAdminSupport() {
   return (
     <div className="min-h-screen px-4 sm:px-6 md:px-16 py-10 bg-white flex flex-col items-center w-full">
-      <h1 className="text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-8 text-center w-full">
+      <h1 className="text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent mb-8 text-center w-full">
         HR & Administrative Support
       </h1>
       <div className="w-full grid gap-6">
@@ -38,7 +38,7 @@ export default function HRAdminSupport() {
           <div key={index} className={`bg-white shadow-xl rounded-lg p-6 flex flex-col md:flex-row ${index % 2 === 1 ? 'md:flex-row-reverse' : ''} w-full`}>
             <img src={service.image} alt={service.title} className="w-full md:w-1/2 h-48 object-cover rounded-md" />
             <div className="md:w-1/2 p-4 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">{service.title}</h2>
+              <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">{service.title}</h2>
               <p className="text-gray-700 mt-2">{service.subtitle}</p>
               <p className="text-gray-700 mt-2">{service.description}</p>
             </div>
@@ -48,7 +48,7 @@ export default function HRAdminSupport() {
       <div className="flex flex-col mt-10 md:flex-row items-center justify-center gap-4">
           <button
             onClick={() => setIsPopupOpen(true)}
-            className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
           >
             <FaPhoneAlt /> Need reliable HR support? We’re here to help
           </button>

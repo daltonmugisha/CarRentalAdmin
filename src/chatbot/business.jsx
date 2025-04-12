@@ -12,7 +12,7 @@ const Busines = () => {
         
         {/* Right Side: Content */}
         <div className="w-1/2">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
             AI-Powered Business Insights & Document Assistance
           </h2>
           <p className="text-lg text-gray-700 mt-2">

@@ -5,7 +5,7 @@ const FirstDocument = () => {
     <div className="relative bg-black min-h-screen flex items-center justify-center p-6 overflow-hidden">
       <div className="text-center">
         <motion.h1
-          className="text-4xl sm:text-4xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+          className="text-4xl sm:text-4xl lg:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent"
           initial={{ opacity: 0, y: -50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}

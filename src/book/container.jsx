@@ -43,7 +43,7 @@ const ContainerWithButtons = () => {
               style={{ borderRadius: "10px" }}
               className={`px-4 sm:px-6 py-2 rounded text-center font-bold transition-all ${
                 activeComponent === type
-                  ? "bg-gradient-to-r from-[#57007B] to-[#F76680] text-white"
+                  ? "bg-[#188bff] text-white"
                   : "bg-gray-300 text-gray-700"
               }`}
               onClick={() => handleClick(type)}

@@ -15,7 +15,7 @@ const Home = () => {
       >
         <h1 className="text-2xl -mt-10 sm:text-4xl text-gray-700 font-bold ml-0 lg:ml-12">
           Welcome To Bonet <br />
-          <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-bold">
+          <span className="bg-[#188bff] bg-clip-text text-transparent font-bold">
           Elite Services</span>
         </h1>
 

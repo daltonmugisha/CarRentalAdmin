@@ -43,12 +43,12 @@ export default function Blog() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
 
       {/* Header Section */}
       <div className="text-center mb-8">
         <h2 className="text-3xl font-bold text-gray-700">Explore Our</h2>
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
           Blog
         </h1>
       </div>
@@ -66,13 +66,13 @@ export default function Blog() {
           >
             <img src={post.image} alt={post.title} className="w-full h-48 object-cover" />
             <div className="p-6">
-              <h3 className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+              <h3 className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {post.title}
               </h3>
               <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
               <motion.button
                 onClick={() => navigate(post.route)}
-                className="text-sm mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-gradient-to-r from-[#57007B] to-[#F76680] hover:shadow-md transition duration-300"
+                className="text-sm mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
               >
                 Read More
               </motion.button>

@@ -27,7 +27,7 @@ const TransportMore = ({ bookedTransport }) => {
 
   return (
     <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6">
-      <h2 className="text-transparent bg-clip-text bg-gradient-to-r from-[#57007B] to-[#F76680] font-bold text-2xl mb-4">
+      <h2 className="text-transparent bg-clip-text bg-[#188bff] font-bold text-2xl mb-4">
         Booked Transport Details
       </h2>
 
@@ -53,7 +53,7 @@ const TransportMore = ({ bookedTransport }) => {
       <div className="mt-4 w-full flex justify-center">
         <button
           onClick={handleContinueClick}
-          className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white font-bold px-6 py-2 rounded text-center"
+          className="bg-[#188bff] text-white font-bold px-6 py-2 rounded text-center"
         >
           Continue
         </button>

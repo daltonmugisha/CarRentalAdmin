@@ -4,7 +4,7 @@ const WhyInvest = () => {
   return (
     <div className="bg-white p-6 md:p-12 max-w-7xl mx-auto">
       {/* Title with gradient */}
-      <h1 className="text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">
+      <h1 className="text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent mb-4">
         <span className="text-gray-700">Ready t</span>o invest?
       </h1>
 
@@ -26,7 +26,7 @@ const WhyInvest = () => {
 
         {/* Text content on the right */}
         <div className="w-full md:w-1/2 p-6 md:p-10">
-          <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">
+          <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">
             How Bonet can help investors set up and grow
           </h2>
           <h3 className=" font-medium text-gray-700 mb-2">

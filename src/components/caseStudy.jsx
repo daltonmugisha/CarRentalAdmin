@@ -59,10 +59,10 @@ const CaseStudies = () => {
         </div>
       )}
 
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-center text-3xl mb-6 mx-auto text-gray-700 font-bold" style={{ maxWidth: "250px" }}>
         Our recent{" "}
-        <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <span className="font-bold bg-[#188bff] bg-clip-text text-transparent">
           AI Solutions
         </span>
       </h2>
@@ -83,7 +83,7 @@ const CaseStudies = () => {
               className="w-full md:w-1/3 rounded-lg object-cover mb-4 md:mb-0"
             />
             <div className="md:ml-6 text-center md:text-left w-full">
-              <h3 className="font-semibold mb-2 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "28px" }}>
+              <h3 className="font-semibold mb-2 bg-[#188bff] bg-clip-text text-transparent" style={{ fontSize: "28px" }}>
                 {study.title}
               </h3>
               <p className="mb-4" style={{ color: "#4A5568", fontSize: "14px" }}>
@@ -91,14 +91,14 @@ const CaseStudies = () => {
               </p>
               <div className="flex justify-between items-center">
               <button
-  className="px-4 py-2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-lg font-semibold"
+  className="px-4 py-2 bg-[#188bff] text-white rounded-lg font-semibold"
   onClick={() => handleOpenChat(index)} // Open chat for specific card
 >
   Chat Now
 </button>
 
                 <div className="text-right space-x-4">
-                  <a className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent cursor-pointer font-semibold"
+                  <a className="bg-[#188bff] bg-clip-text text-transparent cursor-pointer font-semibold"
                   onClick={() => {
                     if (study.openChat) {
                       setShowChat((prev) => !prev); // Toggle chatbot for first card
@@ -112,7 +112,7 @@ const CaseStudies = () => {
                 
                   <a 
                   onClick={() => navigate(index === 0 ? "/customer" : index === 1 ? "/bookings" : "/business")}
-                  className="font-semibold hover:underline bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent cursor-pointer"
+                  className="font-semibold hover:underline bg-[#188bff] bg-clip-text text-transparent cursor-pointer"
                    >
                    Read more →
                   </a>
@@ -126,7 +126,7 @@ const CaseStudies = () => {
       {/* <div className="text-right mt-6">
         <a
           href="#"
-          className="font-semibold hover:underline bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+          className="font-semibold hover:underline bg-[#188bff] bg-clip-text text-transparent"
         >
           Read more Solutions →
         </a>

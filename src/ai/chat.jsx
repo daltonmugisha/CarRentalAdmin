@@ -57,7 +57,7 @@ const ChatAi = () => {
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl cursor-pointer">
               &times;
             </button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent text-center">
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent text-center">
               Bonet Elite Service
             </h2>
             <p className="text-gray-700 mt-2 text-center">
@@ -74,7 +74,7 @@ const ChatAi = () => {
               onClick={handleContinue}
               disabled={!agreed}
               className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${
-                agreed ? "bg-gradient-to-r from-[#57007B] to-[#F76680] hover:scale-105" : "bg-gray-400 cursor-not-allowed"
+                agreed ? "bg-[#188bff] hover:scale-105" : "bg-gray-400 cursor-not-allowed"
               }`}
             >
               Continue to Chat
@@ -92,7 +92,7 @@ const ChatAi = () => {
     <div className="relative w-full max-w-lg sm:max-w-xl md:max-w-2xl h-[90vh] max-h-[600px] bg-[#ebdadc] shadow-lg rounded-lg border border-gray-200 flex flex-col">
       
       {/* Chat Header */}
-      <div className="p-3 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white flex items-center justify-between rounded-t-lg">
+      <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
         <div className="bg-white w-10 h-8 rounded-full">
           <img src="/assets/images/logo.png" alt="Logo" className="w-9 h-8 rounded-full" />
         </div>
@@ -123,7 +123,7 @@ const ChatAi = () => {
                 <span>{msg}</span>
               </div>
             ) : (
-              <div className="text-sm p-2 rounded-lg max-w-[80%] bg-gradient-to-r from-[#57007B] to-[#F76680] text-white self-end ml-auto text-left">
+              <div className="text-sm p-2 rounded-lg max-w-[80%] bg-[#188bff] text-white self-end ml-auto text-left">
                 {msg.replace("You: ", "")}
               </div>
             )}
@@ -149,7 +149,7 @@ const ChatAi = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
         />
-        <button onClick={sendMessage} className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-2 rounded-full">
+        <button onClick={sendMessage} className="bg-[#188bff] text-white p-2 rounded-full">
           <FaTelegramPlane />
         </button>
       </div>

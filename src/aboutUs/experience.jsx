@@ -29,7 +29,7 @@ export default function ExperienceComponent() {
   return (
     <div className="p-6 mt-10">
       {/* Title */}
-      <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent text-center mb-6">
+      <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent text-center mb-6">
         <span className="text-gray-700">What Makes</span> Us Different?
       </h2>
 
@@ -37,7 +37,7 @@ export default function ExperienceComponent() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {features.map((feature, index) => (
           <div key={index} className="border border-gray-300 shadow-lg p-6 rounded-xl text-center">
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+            <h3 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
               {feature.title}
             </h3>
             <p className="text-gray-600 mt-2">{feature.description}</p>

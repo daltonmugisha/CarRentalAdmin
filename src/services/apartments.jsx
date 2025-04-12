@@ -14,7 +14,7 @@ export default function ExecutiveApartments() {
       
       {/* Right Side - Content */}
       <div className="md:w-1/2 w-full flex flex-col justify-center p-6">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
           Executive Serviced Apartments
         </h2>
         <p className="text-gray-700 mt-2">
@@ -26,7 +26,7 @@ export default function ExecutiveApartments() {
           <li className="flex items-center"><span className="text-lg mr-2">•</span> Short & Long-Term Stays – Flexible rental options.</li>
         </ul>
         <div className="mt-6 flex justify-center">
-          <button className="flex items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-90 transition">
+          <button className="flex items-center bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-90 transition">
             <FaPhoneAlt className="mr-2" /> Book Your Stay Today!
           </button>
         </div>

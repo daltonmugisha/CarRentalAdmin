@@ -3,9 +3,9 @@ import React from "react";
 const TechStack = () => {
   return (
     <div className="bg-gray-100 py-12 text-center">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+        <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-3xl font-semibold text-[#1A202C]">Our</h2>
-      <h1 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Tech Stack</h1>
+      <h1 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">Tech Stack</h1>
       <div className="mt-4 flex justify-center space-x-6 text-gray-600">
         <span className="text-purple-600 font-semibold">Backend</span>
         <span>Frontend</span>

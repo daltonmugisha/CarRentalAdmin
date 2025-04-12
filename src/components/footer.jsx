@@ -61,8 +61,8 @@ export default function FAQ() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-3xl font-bold mb-4 text-center bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">FAQ</h2>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
+      <h2 className="text-3xl font-bold mb-4 text-center bg-[#188bff] bg-clip-text text-transparent">FAQ</h2>
       <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
           <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>
@@ -89,7 +89,7 @@ export default function FAQ() {
     </p>
     <button 
       onClick={() => navigate('/contact')} 
-      className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-gradient-to-r from-[#57007B] to-[#F76680] shadow-md hover:scale-105 transition transform duration-300"
+      className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-[#188bff] shadow-md hover:scale-105 transition transform duration-300"
     >
       <PhoneCall className="text-white" size={20} />
       Get in Touch

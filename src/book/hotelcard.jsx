@@ -24,7 +24,7 @@ const HotelCard = ({ bookHotel }) => {
               />
                 {/* Middle: Name & Rating */}
                 <div className="w-full sm:w-1/3 px-4 text-center sm:text-left">
-                  <h2 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                  <h2 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
                     {hotel.name}
                   </h2>
                   <p className="text-gray-600 text-sm">{hotel.description}</p>
@@ -39,7 +39,7 @@ const HotelCard = ({ bookHotel }) => {
                 <span className="block text-gray-700 text-sm">{hotel.address}</span>
                 <span className="block text-gray-700 text-sm font-bold">{hotel.priceRange}</span>
                 <button
-                  className="mt-3 w-[120px] px-4 py-2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white font-semibold rounded-lg"
+                  className="mt-3 w-[120px] px-4 py-2 bg-[#188bff] text-white font-semibold rounded-lg"
                   onClick={() => handleBookNow(hotel)}
                 >
                   Book Now

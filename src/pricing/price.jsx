@@ -37,7 +37,7 @@ export default function Pricing() {
     <div className="w-full flex flex-col items-center p-8">
       <h2 className="text-black text-2xl font-bold text-center mb-6">
         Pricing{" "}
-        <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <span className="bg-[#188bff] bg-clip-text text-transparent">
           Plans
         </span>
       </h2>
@@ -53,9 +53,9 @@ export default function Pricing() {
           >
             {/* Absolute Price Circle - Moved Outside */}
             <div className="absolute top-8 left-1/2 -translate-x-1/2 w-16 h-16 flex items-center justify-center text-lg font-bold rounded-full shadow-md z-10 relative">
-              <div className="absolute inset-0 rounded-full p-[2px] bg-gradient-to-r from-[#57007B] to-[#F76680]">
+              <div className="absolute inset-0 rounded-full p-[2px] bg-[#188bff]">
                 <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-                  <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                  <span className="bg-[#188bff] bg-clip-text text-transparent">
                     {plan.price}
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export default function Pricing() {
 
             {/* Top Section - Title & Price */}
             <div
-              className="relative flex flex-col items-center bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-t-lg pb-8 pt-12 px-6"
+              className="relative flex flex-col items-center bg-[#188bff] text-white rounded-t-lg pb-8 pt-12 px-6"
               style={{
                 clipPath: "polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%)",
                 borderRadius: "12px 12px 0 0",

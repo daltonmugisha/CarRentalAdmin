@@ -39,9 +39,9 @@ const aiFeatures = [
 const AiSolutions = () => {
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Explore Rwanda with <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        Explore Rwanda with <span className="bg-[#188bff] bg-clip-text text-transparent">
           Bonet Elite Service
         </span>
       </h2>
@@ -63,7 +63,7 @@ const AiSolutions = () => {
               className="w-full md:w-1/2 h-70 rounded-lg object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
-              <h4 className="font-semibold mb-2 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "20px" }}>
+              <h4 className="font-semibold mb-2 bg-[#188bff] bg-clip-text text-transparent" style={{ fontSize: "20px" }}>
                 {feature.title}
               </h4>
               <p className="text-[#2D3748] mb-2" style={{ fontSize: "14px" }}>
@@ -71,11 +71,11 @@ const AiSolutions = () => {
               </p>
               <div className="flex items-start gap-3 mt-4">
                 <div className="w-1 h-full bg-gradient-to-b from-[#57007B] to-[#F76680]"></div>
-                <p className="italic text-gray-600 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent" style={{ fontSize: "13px" }}>
+                <p className="italic text-gray-600 bg-[#188bff] bg-clip-text text-transparent" style={{ fontSize: "13px" }}>
                   "{feature.highlight}"
                 </p>
               </div>
-              <Link to={feature.link} className="bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
+              <Link to={feature.link} className="bg-[#62b1ff] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
                 Learn more →
               </Link>
             </div>

@@ -10,7 +10,7 @@ const FirstResource = () => {
       viewport={{ once: true }}
       className="relative w-full h-screen bg-black flex flex-col items-center justify-center text-center p-6 overflow-hidden"
     >
-      <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <h1 className="text-4xl md:text-6xl font-bold bg-[#188bff] bg-clip-text text-transparent">
         AI-Powered Resources
       </h1>
       <p className="text-lg md:text-xl text-white mt-4 max-w-3xl">

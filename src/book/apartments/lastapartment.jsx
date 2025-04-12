@@ -56,7 +56,7 @@ const BookingOverlay = () => {
           <FaTimes size={20} />
         </button>
 
-        <h2 className="text-2xl font-semibold text-center bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] mb-4">
+        <h2 className="text-2xl font-semibold text-center bg-clip-text text-transparent bg-[#188bff] mb-4">
           {isSuccess ? 'Success' : titles[currentIndex]}
         </h2>
         <p className="text-gray-700 text-sm text-center mb-4">
@@ -83,7 +83,7 @@ const BookingOverlay = () => {
           <div className="text-center">
             <button
               onClick={handleContinue}
-              className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white font-bold px-6 py-2 rounded mt-4"
+              className="bg-[#188bff] text-white font-bold px-6 py-2 rounded mt-4"
             >
               Continue
             </button>

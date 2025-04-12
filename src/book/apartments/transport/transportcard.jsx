@@ -28,7 +28,7 @@ const TransportCard = ({ bookTransport }) => {
               {/* Middle: Company Name */}
               <div className="w-full sm:w-1/3 p-4 text-center sm:text-left sm:ml-6">
                 <p className="text-gray-700 font-bold text-[20px]">Company Name</p>
-                <h2 className="text-xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+                <h2 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
                   {transportItem.companyName}
                 </h2>
               </div>
@@ -38,7 +38,7 @@ const TransportCard = ({ bookTransport }) => {
                 <p className="text-sm text-gray-600">{transportItem.address}</p>
                 <button
                   onClick={() => handleContactNow(transportItem)} // Pass the selected transport details here
-                  className="mt-2 px-4 py-2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-lg"
+                  className="mt-2 px-4 py-2 bg-[#188bff] text-white rounded-lg"
                 >
                   Contact Now
                 </button>

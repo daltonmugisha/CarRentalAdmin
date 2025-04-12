@@ -12,9 +12,9 @@ const partners = [
 const PartnerLogos = () => {
   return (
     <div className="py-6 text-center" style={{ backgroundColor: '#F7F7FA', borderWidth: '1PX', borderColor: '#E7DAED' }}>
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h1 className="text-gray-700 text-3xl mb-7 font-bold">
-        Our Trus<span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ted Partners</span>
+        Our Trus<span className="bg-[#188bff] bg-clip-text text-transparent">ted Partners</span>
       </h1>
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex justify-center items-center gap-8 flex-wrap">

@@ -12,24 +12,24 @@ const TrustedCompanies = () => {
     >
       {/* Text Section */}
       <div className="text-center md:text-left">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto md:mx-0 mt-2 mb-5"></div>
+        <div className="w-20 h-1 bg-[#188bff] mx-auto md:mx-0 mt-2 mb-5"></div>
 
         <h2 className="text-gray-700 text-3xl font-bold mb-6">
           Businesses trust us <br />
-          <span className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          <span className="font-bold bg-[#188bff] bg-clip-text text-transparent">
             to streamline operations with AI
           </span>
         </h2>
         <p className="text-gray-600 mb-4">
           Our advanced AI-powered solutions revolutionize{" "}
-          <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          <span className="bg-[#188bff] bg-clip-text text-transparent">
             booking, scheduling, and customer interactions
           </span>
           . Bonet Elite Services enhances productivity by automating operations and providing smart assistance for businesses of all sizes.
         </p>
         <a
           href="#"
-          className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-medium flex items-center justify-center md:justify-start hover:underline"
+          className="bg-[#188bff] bg-clip-text text-transparent font-medium flex items-center justify-center md:justify-start hover:underline"
         >
           Learn more about our AI solutions <span className="ml-2">→</span>
         </a>

@@ -99,7 +99,7 @@ const AIFeatures = () => {
         // </div>
       )}
 
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold">Our AI-Powered</h2>
       <h3 className="text-3xl font-bold bg-gradient-to-b from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
         Features & Benefits
@@ -122,7 +122,7 @@ const AIFeatures = () => {
             </div>
             <div>
               <h4
-                className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent"
+                className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent"
                 style={{ fontSize: "20px" }}
               >
                 {feature.title}

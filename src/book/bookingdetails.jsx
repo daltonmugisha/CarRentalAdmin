@@ -30,7 +30,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
       <div className=" grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         <div className="space-y-6">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680]">Select Booking Dates</h2>
+            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Select Booking Dates</h2>
             <input
               type="date"
               value={checkInDate}
@@ -45,7 +45,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
             />
           </div>
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680]">Booking Summary</h2>
+            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Booking Summary</h2>
             <p className=" text-gray-600" style={{ fontSize: '14px' }}>Hotel: {selectedHotel || "No hotel selected"}</p>
             <p className=" text-gray-600" style={{ fontSize: '14px' }}>Check-in: {checkInDate || "Not selected"}</p>
             <p className=" text-gray-600" style={{ fontSize: '14px' }}>Check-out: {checkOutDate || "Not selected"}</p>
@@ -55,7 +55,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white mt-6">
             <div
               onClick={() => setIsOpen(!isOpen)}
-              className="cursor-pointer  items-center space-x-4 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-3 rounded-lg"
+              className="cursor-pointer  items-center space-x-4 bg-[#188bff] text-white p-3 rounded-lg"
             >
               <div className="flex items-center">
                 <span>Guests</span>
@@ -108,7 +108,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
         
         <div className="space-y-6">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] mb-3">No payment details required</h2>
+            <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-[#188bff] mb-3">No payment details required</h2>
             <p className="text-gray-700" style={{ fontSize: '14px' }}>
               Your payment will be handled by {selectedHotel || "No hotel selected"} so you don’t need to enter any payment details for this booking.
             </p>
@@ -136,14 +136,14 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
             <div className="flex space-x-4">
   <button
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-gradient-to-r from-[#57007B] to-[#F76680] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Check booking</span>
   </button>
 
   <button
     onClick={handleContinueClick}
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-gradient-to-r from-[#57007B] to-[#F76680] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Complete booking</span>
   </button>
 </div>

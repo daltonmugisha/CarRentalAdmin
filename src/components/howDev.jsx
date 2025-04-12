@@ -43,9 +43,9 @@ const HowDevelopmentWorks = () => {
 
   return (
     <div className="bg-white py-16 px-6 text-center">
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-3xl text-gray-700 font-bold">How AI</h2>
-      <h1 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <h1 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
         Powers Your Business
       </h1>
 
@@ -66,7 +66,7 @@ const HowDevelopmentWorks = () => {
                 index % 2 === 0 ? "border-blue-500" : "border-green-500"
               }`}
             >
-              <h3 className="font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+              <h3 className="font-bold bg-[#188bff] bg-clip-text text-transparent">
                 <span className="">{step.id}</span> 
                 <span className="">{step.title}</span>
               </h3>

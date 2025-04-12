@@ -50,7 +50,7 @@ const Bot = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">You are about to open an AI customer support chatbot designed specifically for Bonet Elite Service.
               This chatbot is here to guide you and provide assistance solely related to this service.
               It does not respond to inquiries unrelated to Bonet Elite Service.</p>
@@ -58,7 +58,7 @@ const Bot = () => {
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
             </div>
-            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-gradient-to-r from-[#57007B] to-[#F76680] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
+            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-[#188bff] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
           </div>
         </div>
       )}
@@ -67,7 +67,7 @@ const Bot = () => {
         <div className="fixed inset-0 flex items-center justify-center z-[9999]">
           <div className="absolute inset-0 bg-black opacity-70"></div>
           <div className="relative w-80 h-96 bg-[#ebdadc] shadow-lg rounded-lg border border-gray-200 flex flex-col">
-            <div className="p-3 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white flex items-center justify-between rounded-t-lg">
+            <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
             <div className="flex items-center gap-2">
               <div className="bg-white w-10 h-8 rounded-full">
                 <img src="../assets/images/logo.png" alt="Logo" className="w-9 h-8 rounded-full" />
@@ -88,7 +88,7 @@ const Bot = () => {
               ) : (
                 messages.map((msg, index) => (
                   <div key={index} className={`flex mb-2 ${msg.startsWith("You:") ? "justify-end" : "justify-start"}`}>
-                    <div className={`text-sm p-2 rounded-lg max-w-[80%] w-auto ${msg.startsWith("You:") ? "bg-gradient-to-r from-[#57007B] to-[#F76680] text-white" : "bg-gray-300 text-black"}`}>
+                    <div className={`text-sm p-2 rounded-lg max-w-[80%] w-auto ${msg.startsWith("You:") ? "bg-[#188bff] text-white" : "bg-gray-300 text-black"}`}>
                       {msg.replace("You: ", "")}
                     </div>
                   </div>
@@ -112,7 +112,7 @@ const Bot = () => {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && sendMessage()}
               />
-              <button onClick={sendMessage} className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-2 rounded-full">
+              <button onClick={sendMessage} className="bg-[#188bff] text-white p-2 rounded-full">
                 <FaTelegramPlane />
               </button>
             </div>

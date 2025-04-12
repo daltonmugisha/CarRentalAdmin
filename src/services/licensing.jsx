@@ -64,7 +64,7 @@ const BLsteps = () => {
 
   return (
     <div className="p-6 max-w-screen-xl mx-auto">
-      <h1 className="text-2xl font-bold text-center mb-8 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+      <h1 className="text-2xl font-bold text-center mb-8 bg-[#188bff] bg-clip-text text-transparent">
         Business Licensing Process/Steps
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -77,7 +77,7 @@ const BLsteps = () => {
             <div className="absolute top-2 left-4 mb-3 text-gray-500 text-3xl font-bold opacity-50">
               {step.number}
             </div>
-            <h2 className="text-xl font-bold  ml-2 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-3">
+            <h2 className="text-xl font-bold  ml-2 bg-[#188bff] bg-clip-text text-transparent mb-3">
               {step.title}
             </h2>
             <div className={`transition-opacity duration-300 ${expandedStep === step.number ? 'opacity-100' : 'opacity-0 hidden'}`}>

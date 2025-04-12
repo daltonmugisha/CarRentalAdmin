@@ -49,7 +49,7 @@ const ServiceSlider = () => {
 
   return (
     <div className="max-w-6xl mx-auto py-12 text-center">
-        <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5"></div>
+        <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-3xl font-bold mb-8">Our Services</h2>
       <Slider {...settings}>
         {services.map((service, index) => (

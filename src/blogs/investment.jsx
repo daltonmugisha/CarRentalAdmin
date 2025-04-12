@@ -96,7 +96,7 @@ const InvestmentOpportunities = () => {
     return (
       <div className="max-w-4xl mx-auto p-6">
         <h2 className="text-4xl text-gray-700 font-bold  text-center mt-30 mb-8">
-          Investment Opport<span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">unities in Rwanda</span>
+          Investment Opport<span className="bg-[#188bff] bg-clip-text text-transparent">unities in Rwanda</span>
         </h2>
         <div className="space-y-12">
           {blogs.map((blog, index) => (
@@ -110,7 +110,7 @@ const InvestmentOpportunities = () => {
                 className="w-full md:w-1/2 rounded-lg shadow-md"
               />
               <div className="md:w-1/2">
-                <h3 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">
+                <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">
                   {blog.title}
                 </h3>
                 <p className="text-gray-500 mb-4">{blog.description}</p>

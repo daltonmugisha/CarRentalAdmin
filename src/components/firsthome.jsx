@@ -40,7 +40,7 @@ const FirstHome = () => {
       style={{ backgroundImage: "url('/your-image.jpg')" }}
     >
       <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-        <h1 className="font-lobster text-2xl sm:text-4xl h-[7vh] font-bold  bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <h1 className="font-lobster text-2xl sm:text-4xl h-[7vh] font-bold  bg-[#188bff] bg-clip-text text-transparent">
           {displayText}
         </h1>
         <p className="font-lobster text-lg italic text-gray-300 mt-4 mb-4 max-w-xl">
@@ -65,7 +65,7 @@ const FirstHome = () => {
           ],
         }}
         whileHover={{ scale: 1.05 }}
-        className="bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-5 py-2 rounded-lg text-base font-medium transition-transform absolute left-[9pc] transform -translate-x-1/2 z-20"
+        className="bg-[#188bff] text-white px-5 py-2 rounded-lg text-base font-medium transition-transform absolute left-[9pc] transform -translate-x-1/2 z-20"
         onClick={() => navigate("/bookNow")}
         style={{ width: '200px', bottom: '100px' }}
       >

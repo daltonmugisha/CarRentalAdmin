@@ -14,8 +14,8 @@ const SuperFooter = () => {
       <svg width="0" height="0">
         <defs>
           <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#57007B" />
-            <stop offset="100%" stopColor="#F76680" />
+            <stop offset="0%" stopColor="#62b1ff" />
+            <stop offset="100%" stopColor="#62b1ff" />
           </linearGradient>
         </defs>
       </svg>
@@ -32,7 +32,7 @@ const SuperFooter = () => {
 
         {/* Second Column - Links */}
         <div>
-          <h3 className="font-bold text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text mb-4">Quick Links</h3>
+          <h3 className="font-bold text-transparent bg-[#188bff] bg-clip-text mb-4">Quick Links</h3>
           <ul className="space-y-3">
             <li><a href="/about-us" className="text-gray-500 hover:text-black transition-colors duration-200">About Us</a></li>
             <li><a href="/services" className="text-gray-500 hover:text-black transition-colors duration-200">Services</a></li>
@@ -43,7 +43,7 @@ const SuperFooter = () => {
 
         {/* Third Column - Contact */}
         <div>
-          <h3 className="font-bold text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text mb-4">
+          <h3 className="font-bold text-transparent bg-[#188bff] bg-clip-text mb-4">
             Contact Us
           </h3>
           <p className="text-gray-500 mb-2">

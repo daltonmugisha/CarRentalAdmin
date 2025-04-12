@@ -66,12 +66,12 @@ function DocumentSetupCard() {
   return (
     <div className="px-4 md:px-10 lg:px-20 py-5">
       <h1 className="text-gray-700 text-3xl font-bold text-center md:text-left">AI-Driven Docu
-        <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ment Assistance</span>
+        <span className="bg-[#188bff] bg-clip-text text-transparent">ment Assistance</span>
       </h1>
       <div className="flex flex-col md:flex-row gap-6 mt-6">
         <div className="md:w-1/2 p-5 rounded-lg shadow-lg bg-white">
           <div className="border-b pb-3">
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">
               Choose how you would like to get started
             </h2>
           </div>
@@ -80,7 +80,7 @@ function DocumentSetupCard() {
               <div
                 key={index}
                 className={`p-4 border border-gray-200 rounded-md cursor-pointer transition-all duration-300 shadow-md text-center ${
-                  selected === index ? "bg-gradient-to-r from-[#57007B] to-[#F76680] text-white" : "bg-white text-black"
+                  selected === index ? "bg-[#188bff] text-white" : "bg-white text-black"
                 }`}
                 onClick={() => setSelected(index)}
               >
@@ -101,7 +101,7 @@ function DocumentSetupCard() {
           <p className="text-gray-500 mt-1 text-xs">The generated document may contain errors or inaccuracies.</p>
           <p className="text-xs text-gray-700 mt-1 text-right">Characters {text.length} of 5000</p>
           <div className="flex justify-end mt-4">
-            <button onClick={analyzeText} className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-4 py-2 rounded-md hover:opacity-90">
+            <button onClick={analyzeText} className="bg-[#188bff] text-white px-4 py-2 rounded-md hover:opacity-90">
               Done
             </button>
           </div>
@@ -120,7 +120,7 @@ function DocumentSetupCard() {
               onClick={() => navigator.clipboard.writeText(result)}
             >
               <MdContentCopy className="text-xl" />
-              <span className="absolute top-7 right-0 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute top-7 right-0 bg-[#188bff] text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                 Copy document
               </span>
             </button>

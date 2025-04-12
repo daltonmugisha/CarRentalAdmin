@@ -42,7 +42,7 @@ const travelSpots = [
 const TravelTips = () => {
   return (
     <div className="p-6 max-w-4xl mx-auto">
-      <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-6">
+      <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent mb-6">
         Travel Tips for First-Time Visitors
       </h2>
       <div className="space-y-8">
@@ -56,7 +56,7 @@ const TravelTips = () => {
               )}
             </div>
             <div className="w-full md:w-1/2">
-              <h3 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+              <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {spot.title}
               </h3>
               <p className="text-gray-700 mt-2">{spot.description}</p>

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const services = [
   { 
-    icon: <FaHotel size={24} color="#57007B" />, 
+    icon: <FaHotel size={24} color="#62b1ff" />, 
     title: "Travel & Hospitality", 
     description: "We offer comprehensive travel and hospitality services, including hotel booking, airport transfers, car rentals, and guided tours.",
     details: "Visit Rwanda with Ease – Book Your VIP Experience Now!",
@@ -12,7 +12,7 @@ const services = [
     buttonText: "Book Airport Pickup"
   },
   { 
-    icon: <FaHandshake size={24} color="#57007B" />, 
+    icon: <FaHandshake size={24} color="#62b1ff" />, 
     title: "Investment & Business Setup", 
     description: "Our experts assist with business registration, licensing, and advisory services.",
     details: "Start Your Business in Rwanda Today – Let’s Get Started!",
@@ -20,7 +20,7 @@ const services = [
     buttonText: "Register My Business"
   },
   { 
-    icon: <FaBriefcase size={24} color="#57007B" />, 
+    icon: <FaBriefcase size={24} color="#62b1ff" />, 
     title: "Business Consulting", 
     description: "We provide professional business consulting services, including business plan development, project planning, and financial audits.",
     details: "Our goal is to help businesses optimize operations and drive growth.",
@@ -28,7 +28,7 @@ const services = [
     buttonText: "Get Consulting"
   },
   { 
-    icon: <FaUsers size={24} color="#57007B" />, 
+    icon: <FaUsers size={24} color="#62b1ff" />, 
     title: "HR & Administrative Support", 
     description: "We offer recruitment services, HR policy development, and employee training programs.",
     details: "Our HR solutions are designed to enhance workforce efficiency and compliance with industry standards.",
@@ -43,9 +43,9 @@ function Services() {
 
   return (
     <div className="w-full flex flex-col items-center p-8 min-h-[500px]">
-      <div className="w-20 h-1 bg-gradient-to-r from-[#57007B] to-[#F76680] mx-auto mt-2 mb-5" />
+      <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5" />
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Our <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Services</span>
+        Our <span className="bg-[#188bff] bg-clip-text text-transparent">Services</span>
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[250px] mb-5">
@@ -56,12 +56,12 @@ function Services() {
             onClick={() => setSelectedService(selectedService === index ? null : index)}
           >
             <div className="flex flex-col items-start">
-              <div className="p-1 rounded-full bg-gradient-to-r from-[#57007B] to-[#F76680]">
+              <div className="p-1 rounded-full bg-[#188bff]">
                 <div className="bg-white p-2 rounded-full flex items-center justify-center">
                   {service.icon}
                 </div>
               </div>
-              <h3 className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-bold mt-3">
+              <h3 className="bg-[#188bff] bg-clip-text text-transparent font-bold mt-3">
                 {service.title}
               </h3>
               <p className="text-gray-600 text-sm mt-2">{service.description}</p>

@@ -29,7 +29,7 @@ const ElitePopup = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">
               Our voice assistant allows you to chat with an agent seamlessly. You can get
               instant support, navigate services hands-free, and receive quick responses to
@@ -39,7 +39,7 @@ const ElitePopup = () => {
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
             </div>
-            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-gradient-to-r from-[#57007B] to-[#F76680] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>
+            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-[#188bff] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>
               Continue to Chat
             </button>
           </div>
@@ -50,7 +50,7 @@ const ElitePopup = () => {
         <div className="fixed inset-0 flex items-center justify-center z-[9999]">
           <div className="absolute inset-0 bg-black opacity-70"></div>
           <div className="relative w-80 h-96 bg-[#ebdadc] shadow-lg rounded-lg border border-gray-200 flex flex-col">
-            <div className="p-3 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white flex items-center justify-between rounded-t-lg">
+            <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
               <div className="flex items-center gap-2">
                 <div className="bg-white w-10 h-8 rounded-full">
                   <img src="../assets/images/logo.png" alt="Logo" className="w-9 h-8 rounded-full" />
@@ -71,7 +71,7 @@ const ElitePopup = () => {
               ) : (
                 messages.map((msg, index) => (
                   <div key={index} className={`flex mb-2 ${msg.startsWith("You:") ? "justify-end" : "justify-start"}`}>
-                    <div className={`text-sm p-2 rounded-lg max-w-[80%] w-auto ${msg.startsWith("You:") ? "bg-gradient-to-r from-[#57007B] to-[#F76680] text-white" : "bg-gray-300 text-black"}`}>
+                    <div className={`text-sm p-2 rounded-lg max-w-[80%] w-auto ${msg.startsWith("You:") ? "bg-[#188bff] text-white" : "bg-gray-300 text-black"}`}>
                       {msg.replace("You: ", "")}
                     </div>
                   </div>
@@ -87,7 +87,7 @@ const ElitePopup = () => {
             </div>
 
             <div className="p-3 flex items-center justify-center bg-[#f3eaeb] border border-gray-400 shadow-md rounded-lg ml-4" style={{ width: '18pc', height: '50px', borderRadius: '20px' }}>
-              <button className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-3 rounded-full">
+              <button className="bg-[#188bff] text-white p-3 rounded-full">
                 <FaMicrophone size={20} />
               </button>
             </div>

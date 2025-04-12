@@ -29,7 +29,7 @@ const BookingDetailsTransport = ({ selectedTransport, travelDate, returnDate, se
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         <div className="space-y-6">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680]">Select Travel Dates</h2>
+            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Select Travel Dates</h2>
             <input
               type="date"
               value={travelDate}
@@ -45,14 +45,14 @@ const BookingDetailsTransport = ({ selectedTransport, travelDate, returnDate, se
           </div>
           
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680]">Booking Summary</h2>
+            <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Booking Summary</h2>
             <p className="text-gray-600" style={{ fontSize: '14px' }}>Transport: {selectedTransport || "No transport selected"}</p>
             <p className="text-gray-600" style={{ fontSize: '14px' }}>Travel Date: {travelDate || "Not selected"}</p>
             <p className="text-gray-600" style={{ fontSize: '14px' }}>Return Date: {returnDate || "Not selected"}</p>
           </div>
           
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white mt-6">
-            <div onClick={() => setIsOpen(!isOpen)} className="cursor-pointer bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-3 rounded-lg">
+            <div onClick={() => setIsOpen(!isOpen)} className="cursor-pointer bg-[#188bff] text-white p-3 rounded-lg">
               <div className="flex items-center">
                 <span>Seats</span>
               </div>
@@ -77,7 +77,7 @@ const BookingDetailsTransport = ({ selectedTransport, travelDate, returnDate, se
         
         <div className="space-y-6">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-[#57007B] to-[#F76680] mb-3">No payment details required</h2>
+            <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-[#188bff] mb-3">No payment details required</h2>
             <p className="text-gray-700" style={{ fontSize: '14px' }}>
               Your payment will be handled by {selectedTransport || "No transport selected"}, so you don’t need to enter any payment details for this booking.
             </p>
@@ -99,10 +99,10 @@ const BookingDetailsTransport = ({ selectedTransport, travelDate, returnDate, se
               Your booking is directly with the transport provider: {selectedTransport || "No transport selected"}, and by completing this booking, you agree to the booking conditions, general terms, and privacy policy.
             </p>
             <div className="flex space-x-4">
-              <button style={{ fontSize: '13px', width: '20pc', height: '3pc' }} className="hover:bg-gradient-to-r from-[#57007B] to-[#F76680] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded bg-gray-200">
+              <button style={{ fontSize: '13px', width: '20pc', height: '3pc' }} className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded bg-gray-200">
                 Check booking
               </button>
-              <button onClick={handleContinueClick} style={{ fontSize: '13px', width: '20pc', height: '3pc' }} className="hover:bg-gradient-to-r from-[#57007B] to-[#F76680] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded bg-gray-200">
+              <button onClick={handleContinueClick} style={{ fontSize: '13px', width: '20pc', height: '3pc' }} className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded bg-gray-200">
                 Complete booking
               </button>
             </div>

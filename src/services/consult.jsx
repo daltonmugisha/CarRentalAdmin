@@ -39,7 +39,7 @@ export default function BusinessConsulting() {
   
   return (
     <div className="p-8 max-w-full mx-auto">
-      <h2 className="text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent text-center mb-8">
+      <h2 className="text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent text-center mb-8">
         Business Consulting
       </h2>
       <div className="grid gap-8">
@@ -50,7 +50,7 @@ export default function BusinessConsulting() {
           >
             <img src={service.image} alt={service.title} className="w-full md:w-2/5 h-auto object-cover rounded-lg" />
             <div className="flex-1 p-6">
-              <h3 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">{service.title}</h3>
+              <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">{service.title}</h3>
               <p className="text-lg text-gray-700 font-medium mt-2">{service.subtitle}</p>
               <p className="text-gray-600 mt-2">{service.description}</p>
             </div>
@@ -62,7 +62,7 @@ export default function BusinessConsulting() {
         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
           <button
             onClick={() => setIsPopupOpen(true)}
-            className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
           >
             <FaPhoneAlt /> Want expert business guidance? Schedule a consultation today!
           </button>
@@ -84,14 +84,14 @@ export default function BusinessConsulting() {
             <button onClick={() => setIsPopupOpen(false)} className="absolute top-2 right-2 text-gray-700 hover:text-gray-900">
               <FaTimes className="w-6 h-6" />
             </button>
-            <h2 className="text-2xl font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">Business Consultation</h2>
+            <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">Business Consultation</h2>
             <p className="text-xl">Fill out this form, and we will reach out in no time.</p>
             <input type="text" placeholder="Full Name" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
             <input type="email" placeholder="Email" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
             <input type="text" placeholder="Contact Number" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
             <div className="flex justify-end space-x-2">
               <button onClick={() => setIsPopupOpen(false)} className="px-4 py-2 bg-gray-400 text-white rounded-md hover:bg-gray-500">Cancel</button>
-              <button className="px-4 py-2 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white rounded-md hover:opacity-80">Submit</button>
+              <button className="px-4 py-2 bg-[#188bff] text-white rounded-md hover:opacity-80">Submit</button>
             </div>
           </div>
         </div>

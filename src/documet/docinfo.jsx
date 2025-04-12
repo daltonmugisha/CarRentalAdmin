@@ -77,7 +77,7 @@ const cvData = [
   ];
   
   const websiteTheme = {
-    gradientBackground: "bg-gradient-to-r from-[#57007B] to-[#F76680]",
+    gradientBackground: "bg-[#188bff]",
     textStyle: "bg-clip-text text-transparent",
   };
   

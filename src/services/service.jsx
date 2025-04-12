@@ -41,7 +41,7 @@ function ServicesPage() {
   return (
     <div className="w-full flex flex-col items-center p-10 min-h-[600px]">
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-8">
-        Our <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Services</span>
+        Our <span className="bg-[#188bff] bg-clip-text text-transparent">Services</span>
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl">
@@ -58,7 +58,7 @@ function ServicesPage() {
             viewport={{ once: true }}
           >
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-full bg-gradient-to-r from-[#57007B] to-[#F76680] text-white mb-4">
+              <div className="p-3 rounded-full bg-[#188bff] text-white mb-4">
                 {service.icon}
               </div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">{service.title}</h3>
@@ -70,7 +70,7 @@ function ServicesPage() {
 
                   {/* "More" Button */}
                   <button 
-                    className="mt-4 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white font-semibold cursor-pointer rounded-lg w-30 h-10"
+                    className="mt-4 bg-[#188bff] text-white font-semibold cursor-pointer rounded-lg w-30 h-10"
                     onClick={() => navigate(service.route)}
                   >
                     More

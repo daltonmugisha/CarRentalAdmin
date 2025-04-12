@@ -33,7 +33,7 @@ const AdvisoryServices = () => {
 
   return (
     <div className="bg-white shadow-lg mt-10 rounded-2xl p-6  mx-auto">
-      <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent mb-4">Business Advisory Services</h2>
+      <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent mb-4">Business Advisory Services</h2>
       <p className="text-gray-600 mb-6">Get expert guidance to grow, optimize, and secure your business.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {services.map((service, index) => (
@@ -49,7 +49,7 @@ const AdvisoryServices = () => {
       <div className="mt-6 text-center">
         <button 
           onClick={() => setShowModal(true)}
-          className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white cursor-pointer px-6 py-2 rounded-full shadow-lg">
+          className="bg-[#188bff] text-white cursor-pointer px-6 py-2 rounded-full shadow-lg">
           Get Advisory
         </button>
       </div>
@@ -61,7 +61,7 @@ const AdvisoryServices = () => {
             <button className="absolute top-3 right-3 text-gray-500" onClick={() => setShowModal(false)}>
               <X />
             </button>
-            <h3 className="text-xl font-bold mt-1 bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent font-semibold mb-2">Book an Advisory Session</h3>
+            <h3 className="text-xl font-bold mt-1 bg-[#188bff] bg-clip-text text-transparent font-semibold mb-2">Book an Advisory Session</h3>
             <p className="text-gray-700 text-sm mb-4">Enter your details, and we will contact you.</p>
             
             <select 
@@ -96,7 +96,7 @@ const AdvisoryServices = () => {
             </textarea>
 
             <button 
-              className="w-full bg-gradient-to-r from-[#57007B] to-[#F76680] text-white py-2 rounded shadow-md mb-3"
+              className="w-full bg-[#188bff] text-white py-2 rounded shadow-md mb-3"
               onClick={handleSubmit}>
               Submit Request
             </button>

@@ -10,7 +10,7 @@ export default function BusinessInsights() {
       {/* Title */}
       <h1 className="text-2xl md:text-3xl text-gray-700 font-bold text-center">
         <span>Business Insi</span>
-        <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">ghts & Reports</span>
+        <span className="bg-[#188bff] bg-clip-text text-transparent">ghts & Reports</span>
       </h1>
 
       {/* Main Content */}
@@ -28,7 +28,7 @@ export default function BusinessInsights() {
           <p className="text-xs md:text-sm text-gray-500 mt-4">
             NB: If you click on "Generate," the info you typed will be analyzed by Document AI and a report will be generated based on that information.
           </p>
-          <button className="ml-auto mt-4 px-4 md:px-6 py-2 text-white font-bold rounded-lg bg-gradient-to-r from-[#57007B] to-[#F76680]">
+          <button className="ml-auto mt-4 px-4 md:px-6 py-2 text-white font-bold rounded-lg bg-[#188bff]">
             Generate
           </button>
         </div>

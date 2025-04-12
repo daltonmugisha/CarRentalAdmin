@@ -116,20 +116,20 @@ const MapComponent = () => {
       <div className="w-full md:w-1/3 space-y-4 relative">
         {/* Header with "Get Location" and User Icon */}
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold bg-[#188bff] bg-clip-text text-transparent">
             Get Location
           </h2>
           <button
             onClick={getCurrentLocation}
             className="p-2 bg-gray-200 rounded-full shadow-md hover:bg-gray-300"
           >
-            <FaUser className="text-[#57007B]" />
+            <FaUser className="text-[#80cefd]" />
           </button>
         </div>
 
         {/* Starting Point Input */}
         <div className="flex items-center space-x-2 border p-2 rounded-lg shadow-sm">
-          <FaMapMarkerAlt className="text-[#57007B]" />
+          <FaMapMarkerAlt className="text-[#80cefd]" />
           <Autocomplete onLoad={(auto) => (startRef.current = auto)} onPlaceChanged={() => handlePlaceChange("start")}>
             <input
               type="text"
@@ -156,7 +156,7 @@ const MapComponent = () => {
         </div>
 
         {/* Search Button */}
-        <button onClick={calculateRoute} className="w-full bg-gradient-to-r from-[#57007B] to-[#F76680] text-white px-4 py-2 rounded-lg">
+        <button onClick={calculateRoute} className="w-full bg-[#188bff] text-white px-4 py-2 rounded-lg">
           Search
         </button>
 

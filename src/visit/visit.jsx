@@ -59,7 +59,7 @@ const VisitRwanda = () => {
     <div className="py-16 px-4 max-w-7xl mx-auto">
       {/* Title & Subtitle */}
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold max-w-[35pc] ml-0 md:ml-[20pc] bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+        <h2 className="text-4xl font-bold max-w-[35pc] ml-0 md:ml-[20pc] bg-[#188bff] bg-clip-text text-transparent">
           <span className="text-gray-700">Why Rwanda is a Gre</span>at Business Destination
         </h2>
         <p className="text-gray-600 mt-2 text-[15px]">
@@ -79,7 +79,7 @@ const VisitRwanda = () => {
           >
             <div className="flex items-center gap-3 mb-2">
               {benefit.icon}
-              <h3 className="text-lg font-semibold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">
+              <h3 className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {benefit.title}
               </h3>
             </div>

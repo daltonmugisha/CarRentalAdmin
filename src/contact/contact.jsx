@@ -132,7 +132,7 @@ const ContactUs = () => {
 
   <button
     type="submit"
-    className="w-full bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
+    className="w-full bg-[#188bff] text-white px-4 py-3 rounded-md shadow-md text-sm font-semibold hover:opacity-90 transition-all"
   >
     Send Message
   </button>
@@ -145,7 +145,7 @@ const ContactUs = () => {
       {/* Right Side - Contact Info */}
       
       <div className="w-full lg:w-1/2 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-12 mt-8 lg:mt-0">
-  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
+  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent inline-block">
     <span className="text-gray-700">Get in To</span>uch with Us
   </h1>
   <p className="text-sm sm:text-base lg:text-lg text-gray-700 mt-3 max-w-md">
@@ -176,17 +176,17 @@ const ContactUs = () => {
 
 <div className="mt-4 flex flex-col items-start text-gray-700 text-sm space-y-2">
   <div className="flex items-center gap-2">
-    <FaPhoneAlt className="w-5 h-5 text-[#57007B]" />
+    <FaPhoneAlt className="w-5 h-5 text-[#80cefd]" />
     <span> Call/WhatsApp: <a href="tel:+250XXXXXX" className="font-semibold">+250 XXXX XXXX</a></span>
   </div>
 
   <div className="flex items-center gap-2">
-    <FaEnvelope className="w-5 h-5 text-[#57007B]" />
+    <FaEnvelope className="w-5 h-5 text-[#80cefd]" />
     <span>Email: <a href="mailto:info@bonetElite.com" className="font-semibold">info@bonetElite.com</a></span>
   </div>
 
   <div className="flex items-center gap-2">
-    <FaMapMarkerAlt className="w-5 h-5 text-[#57007B]" />
+    <FaMapMarkerAlt className="w-5 h-5 text-[#80cefd]" />
     <span>Location: Kigali, Rwanda</span>
   </div>
 </div>

@@ -2,7 +2,7 @@ const MeetOurFounder = () => {
     return (
       <section className="flex flex-col items-center text-center py-10 px-5 w-full">
         <h2 className="text-3xl font-bold mb-6 text-gray-700">
-          Meet Our <span className="bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Founder</span>
+          Meet Our <span className="bg-[#188bff] bg-clip-text text-transparent">Founder</span>
         </h2>
         <div className="flex flex-col md:flex-row items-center gap-8 max-w-6xl w-full px-6 md:px-12">
           {/* Left Side - Image */}

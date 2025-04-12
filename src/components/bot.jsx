@@ -66,7 +66,7 @@ const ChatBot = () => {
                 animate={{ opacity: 1, x: 20 }}
                 exit={{ opacity: 0, x: 60 }}
                 onClick={() => setIsOpen(true)}
-                className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white shadow-lg p-4 rounded-full flex items-center justify-center absolute bottom-14 right-4"
+                className="bg-[#188bff] text-white shadow-lg p-4 rounded-full flex items-center justify-center absolute bottom-14 right-4"
               >
                 <AiFillMessage className="text-xl" />      
               </motion.button>
@@ -75,7 +75,7 @@ const ChatBot = () => {
                 animate={{ opacity: 1, x: 20 }}
                 exit={{ opacity: 0, x: -20 }}
                 onClick={() => setvoiceOpen(true)}
-                className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white shadow-lg p-4 rounded-full flex items-center justify-center absolute bottom-14 -left-4"
+                className="bg-[#188bff] text-white shadow-lg p-4 rounded-full flex items-center justify-center absolute bottom-14 -left-4"
               >
                 <FaMicrophone className="text-xl"/>
               </motion.button>
@@ -88,7 +88,7 @@ const ChatBot = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">You are about to open an AI customer support chatbot designed specifically for Bonet Elite Service.
               This chatbot is here to guide you and provide assistance solely related to this service.
               It does not respond to inquiries unrelated to Bonet Elite Service.</p>
@@ -96,7 +96,7 @@ const ChatBot = () => {
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
             </div>
-            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-gradient-to-r from-[#57007B] to-[#F76680] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
+            <button onClick={handleContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-[#188bff] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
           </div>
         </div>
       )}
@@ -105,7 +105,7 @@ const ChatBot = () => {
           <div className="absolute inset-0 bg-black opacity-70" onClick={() => setvoiceOpen(false)}></div>
           <div className="relative bg-white p-6 rounded-lg shadow-xl border-2 border-transparent w-90 h-96 flex flex-col">
             <button onClick={() => setvoiceOpen(false)} className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent">Bonet Elite Service</h2>
+            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">Bonet Elite Service</h2>
             <p className="text-gray-700 mt-2">Our voice assistant allows you to chat with an agent seamlessly. You can get
               instant support, navigate services hands-free, and receive quick responses to
               your inquiries. Enjoy a smooth and efficient Elite experience at your fingertips.</p>
@@ -113,7 +113,7 @@ const ChatBot = () => {
               <input type="checkbox" id="agree" className="w-5 h-5" checked={agreed} onChange={() => setAgreed(!agreed)} />
               <label htmlFor="agree" className="text-gray-700 ml-2">I agree to the terms</label>
             </div>
-            <button onClick={handlevoiceContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-gradient-to-r from-[#57007B] to-[#F76680] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
+            <button onClick={handlevoiceContinue} disabled={!agreed} className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${agreed ? "bg-[#188bff] hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}>Continue to Chat</button>
           </div>
         </div>
       )}
@@ -128,7 +128,7 @@ const ChatBot = () => {
         {!showChat && (
           <button
             onClick={handleOpen}
-            className="flex items-center gap-2 px-3 py-3 rounded-full bg-gradient-to-r from-[#57007B] to-[#F76680] text-white shadow-lg hover:scale-105 transition-transform"
+            className="flex items-center gap-2 px-3 py-3 rounded-full bg-[#188bff] text-white shadow-lg hover:scale-105 transition-transform"
           >
             <img src="../assets/images/bott.png" alt="Chatbot" className="w-10 h-7" />
             <span style={{ fontWeight: "700", marginRight: "10px" }}>Need help?</span>
@@ -137,8 +137,8 @@ const ChatBot = () => {
       </div>
 
       {showChat && (
-        <div className="fixed bottom-5 right-5 w-80 h-96 bg-[#ebdadc] shadow-lg rounded-lg border border-gray-200 flex flex-col z-[9999]">
-          <div className="p-3 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white flex items-center justify-between rounded-t-lg">
+        <div className="fixed bottom-5 right-5 w-80 h-96 bg-[#FFFFFF] shadow-lg rounded-lg border border-gray-200 flex flex-col z-[9999]">
+          <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
             <div className="flex items-center gap-2">
               <div className="bg-white w-10 h-8 rounded-full">
                 <img src="../assets/images/logo.png" alt="Logo" className="w-9 h-8 rounded-full" />
@@ -165,7 +165,7 @@ const ChatBot = () => {
                     <span>{msg}</span>
                   </div>
                 ) : (
-                  <div className="text-sm p-2 rounded-lg max-w-[80%] w-auto inline-block bg-gradient-to-r from-[#57007B] to-[#F76680] text-white self-end ml-auto">
+                  <div className="text-sm p-2 rounded-lg max-w-[80%] w-auto inline-block bg-[#188bff] text-white self-end ml-auto">
                     {msg.replace("You: ", "")}
                   </div>
                 )}
@@ -180,7 +180,7 @@ const ChatBot = () => {
             )}
           </div>
 
-          <div className="mt-2 p-3 flex items-center gap-3 bg-[#f3eaeb] ml-4 border border-gray-400 shadow-md" style={{ width: '18pc', height: '50px', borderRadius: '20px' }}>
+          <div className="mt-2 p-3 flex items-center gap-3 bg-[#FFFFF] ml-4 border border-[#edf9ff] shadow-md" style={{ width: '18pc', height: '50px', borderRadius: '20px' }}>
             <input
               type="text"
               placeholder={firstMessageSent ? "" : "Ask anything"}
@@ -189,7 +189,7 @@ const ChatBot = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendMessage()}
             />
-            <button onClick={sendMessage} className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-2 rounded-full">
+            <button onClick={sendMessage} className="bg-[#188bff] text-white p-2 rounded-full">
               <FaTelegramPlane />
             </button>
           </div>
@@ -198,8 +198,8 @@ const ChatBot = () => {
       )}
 
   {showVoice && (
-          <div className="fixed bottom-5 right-5 w-80 h-96 bg-[#ebdadc] shadow-lg rounded-lg border border-gray-200 flex flex-col z-[9999]">
-          <div className="p-3 bg-gradient-to-r from-[#57007B] to-[#F76680] text-white flex items-center justify-between rounded-t-lg">
+          <div className="fixed bottom-5 right-5 w-80 h-96 bg-[#FFFFFF] shadow-lg rounded-lg border border-gray-200 flex flex-col z-[9999]">
+          <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
          <div className="flex items-center gap-2">
            <div className="bg-white w-10 h-8 rounded-full">
              <img src="../assets/images/logo.png" alt="Logo" className="w-9 h-8 rounded-full" />
@@ -213,19 +213,25 @@ const ChatBot = () => {
        </div>
 
        <div className="flex-1 p-3 overflow-y-auto">
-         {messages.length === 1 && !firstMessageSent ? (
-           <div className="flex justify-center items-center h-full text-gray-500">
-             {messages[0]}
-           </div>
-         ) : (
-           messages.map((msg, index) => (
-             <div key={index} className={`flex mb-2 ${msg.startsWith("You:") ? "justify-end" : "justify-start"}`}>
-               <div className={`text-sm p-2 rounded-lg max-w-[80%] w-auto ${msg.startsWith("You:") ? "bg-gradient-to-r from-[#57007B] to-[#F76680] text-white" : "bg-gray-300 text-black"}`}>
-                 {msg.replace("You: ", "")}
-               </div>
-             </div>
-           ))
-         )}
+            {!firstMessageSent && (
+              <div className="flex justify-center items-center h-full">
+                <p className="text-gray-700 text-lg">What can I help you with?</p>
+              </div>
+            )}
+            {messages.map((msg, index) => (
+              <div key={index} className="flex mb-2">
+                {!msg.startsWith("You:") ? (
+                  <div className="flex items-center gap-2 max-w-[80%] w-auto bg-gray-300 text-black rounded-lg p-2 mr-auto">
+                    <img src="../assets/images/logo.png" alt="Bot" className="w-8 h-8 rounded-full" />
+                    <span>{msg}</span>
+                  </div>
+                ) : (
+                  <div className="text-sm p-2 rounded-lg max-w-[80%] w-auto inline-block bg-[#188bff] text-white self-end ml-auto">
+                    {msg.replace("You: ", "")}
+                  </div>
+                )}
+              </div>
+            ))}
          {loading && (
            <div className="flex gap-1 mt-2">
              <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></span>
@@ -235,8 +241,8 @@ const ChatBot = () => {
          )}
        </div>
 
-       <div className="p-3 flex items-center justify-center bg-[#f3eaeb] border border-gray-400 shadow-md rounded-lg ml-4" style={{ width: '18pc', height: '50px', borderRadius: '20px' }}>
-         <button className="bg-gradient-to-r from-[#57007B] to-[#F76680] text-white p-3 rounded-full">
+       <div className="p-3 flex items-center justify-center bg-[#FFFFFF] border border-[#edf9ff] shadow-md rounded-lg ml-4" style={{ width: '18pc', height: '50px', borderRadius: '20px' }}>
+         <button className="bg-[#188bff] text-white p-3 rounded-full">
            <FaMicrophone size={20} />
          </button>
        </div>

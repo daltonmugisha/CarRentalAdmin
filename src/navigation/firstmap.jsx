@@ -13,7 +13,7 @@ const HotelNavigation = () => {
         className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8"
       >
         {/* Title */}
-        <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-gradient-to-r from-[#57007B] to-[#F76680] bg-clip-text text-transparent inline-block">
+        <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent inline-block">
           Map Navigation
         </h1>
         {/* Subtitle */}
