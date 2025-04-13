@@ -37,7 +37,6 @@ const SuperFooter = () => {
             <li><a href="/about-us" className="text-gray-500 hover:text-black transition-colors duration-200">About Us</a></li>
             <li><a href="/services" className="text-gray-500 hover:text-black transition-colors duration-200">Services</a></li>
             <li><a href="/bookNow" className="text-gray-500 hover:text-black transition-colors duration-200">Book Now</a></li>
-            <li><a href="/pricing" className="text-gray-500 hover:text-black transition-colors duration-200">Pricing</a></li>
           </ul>
         </div>
 

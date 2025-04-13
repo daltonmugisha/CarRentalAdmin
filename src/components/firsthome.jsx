@@ -37,13 +37,13 @@ const FirstHome = () => {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
       className="relative w-full h-[80vh] bg-cover bg-center overflow-hidden"
-      style={{ backgroundImage: "url('/your-image.jpg')" }}
+      style={{ backgroundImage: "url('/image/1.jpg')" }}
     >
-      <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-        <h1 className="font-lobster text-2xl sm:text-4xl h-[7vh] font-bold  bg-[#188bff] bg-clip-text text-transparent">
+      <div className="absolute inset-0 bg-black/50 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
+        <h1 className="font-lobster text-5xl sm:text-5xl h-[8vh] font-bold  bg-[#188bff] bg-clip-text text-transparent">
           {displayText}
         </h1>
-        <p className="font-lobster text-lg italic text-gray-300 mt-4 mb-4 max-w-xl">
+        <p className="font-lobster text-2xl italic text-gray-300 mt-4 mb-4 max-6xl">
           Your Trusted Partner for Travel, Business & Investment in Rwanda
         </p>
         <p className="text-gray-200 max-w-2xl mb-2">
@@ -72,7 +72,7 @@ const FirstHome = () => {
         Get Started
       </motion.button>
 
-      <div className="absolute inset-0 overflow-hidden">
+      {/* <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, index) => (
           <motion.div
             key={index}
@@ -88,7 +88,7 @@ const FirstHome = () => {
             }}
           />
         ))}
-      </div>
+      </div> */}
     </motion.div>
   );
 };

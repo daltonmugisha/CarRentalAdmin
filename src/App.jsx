@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import FirstHome from "./components/firsthome";
 import Navbar from "./components/navbar";
 import Testimonials from "./components/reviews";
@@ -54,6 +54,11 @@ import NewExperience from "./aboutUs/newexperience";
 import VisitRwanda from "./visit/visit";
 import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
+import LoginForm from "./admin/loginfom";
+import Header from "./admin/header";
+import Sidebar from "./admin/sidebar";
+import Home from "./admin/right";
+import Panel from "./admin/Panel";
 
 
 
@@ -63,11 +68,15 @@ import BusinessRegistration from "./blogs/busreg";
 
 
 function App() {
+  // const location = useLocation();
+  const location = useLocation();
+  const hideNavbarRoutes = ["/Adminpage", "/loginform"];
+  const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
   return (
     
-      <Router>
+      
         <div className="bg-white min-h-screen text-center text-white">
-          <Navbar />
+        {shouldShowNavbar && <Navbar />} {/* Conditionally render the Navbar */}
           <Routes>
             <Route path="/" element={
               <>
@@ -214,9 +223,21 @@ function App() {
               </>
             } />
 
+            <Route path="/loginform" element={
+              <>
+            <LoginForm/>
+            <ChatBot />
+              </>
+            } />
+            <Route path="/Adminpage" element={
+              <>
+              <Panel/>
+              </>
+            }/>
+
+
           </Routes>
         </div>
-      </Router>
   );
 }
 

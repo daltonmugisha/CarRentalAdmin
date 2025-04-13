@@ -11,37 +11,37 @@ import {
 
 const benefits = [
   {
-    icon: <FontAwesomeIcon icon={faBolt} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faBolt} className="text-xl text-blue-500" />,
     title: 'Easy & Fast Business Setup',
     description: 'Register a company in just 6 hours.',
     moreDescription: 'With streamlined digital services and a dedicated investment promotion agency, setting up a business in Rwanda is fast and straightforward.',
   },
   {
-    icon: <FontAwesomeIcon icon={faMoneyBillWave} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faMoneyBillWave} className="text-xl text-blue-500" />,
     title: 'Full Ownership & Tax Benefits',
     description: '100% foreign ownership, tax incentives.',
     moreDescription: 'Investors enjoy full repatriation of profits, tax holidays, and zero import duties for strategic sectors.',
   },
   {
-    icon: <FontAwesomeIcon icon={faGlobeAfrica} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faGlobeAfrica} className="text-xl text-blue-500" />,
     title: 'Strategic Location',
     description: 'Gateway to 177M+ East African consumers.',
     moreDescription: 'Rwanda is centrally located in Africa, providing easy access to multiple regional markets including EAC and AfCFTA.',
   },
   {
-    icon: <FontAwesomeIcon icon={faShieldAlt} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faShieldAlt} className="text-xl text-blue-500" />,
     title: 'Safe & Business-Friendly',
     description: 'One of Africa’s safest countries.',
     moreDescription: 'Rwanda boasts low crime rates, stable leadership, and a zero-tolerance policy on corruption, making it a haven for business.',
   },
   {
-    icon: <FontAwesomeIcon icon={faMicrochip} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faMicrochip} className="text-xl text-blue-500" />,
     title: 'Modern Infrastructure & Innovation',
     description: 'Strong ICT and logistics sector.',
     moreDescription: 'From fiber-optic internet to smart city planning, Rwanda is investing heavily in 21st-century infrastructure.',
   },
   {
-    icon: <FontAwesomeIcon icon={faLeaf} className="text-xl text-[#57007B]" />,
+    icon: <FontAwesomeIcon icon={faLeaf} className="text-xl text-blue-500" />,
     title: 'Green & Sustainable Economy',
     description: 'Incentives for eco-friendly businesses.',
     moreDescription: 'The government supports clean tech, electric mobility, and sustainable agriculture through targeted policies and grants.',

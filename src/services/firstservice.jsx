@@ -38,17 +38,17 @@ const FirstService = () => {
       transition={{ duration: 1 }}
       viewport={{ once: true }}
       className="relative w-full h-[70vh] bg-cover bg-center overflow-hidden"
-      style={{ backgroundImage: "url('/your-image.jpg')" }}
-    >
-      <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl lg:text-4xl xl:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent">
+style={{ backgroundImage: "url('/image/2.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+>
+      <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
+        <h1 className="text-5xl lg:text-5xl xl:text-5xl font-bold bg-[#188bff] bg-clip-text text-transparent">
           {text}
         </h1>
-        <p className="text-lg text-gray-200 mt-4 max-w-2xl">
+        <p className="text-2xl text-gray-200 mt-4 max-w-2xl">
           Your Trusted Partner for Travel, Business & Investment in Rwanda
         </p>
       </div>
-      <div className="absolute inset-0 overflow-hidden">
+      {/* <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, index) => (
           <motion.div
             key={index}
@@ -64,7 +64,7 @@ const FirstService = () => {
             }}
           />
         ))}
-      </div>
+      </div> */}
     </motion.div>
   );
 };

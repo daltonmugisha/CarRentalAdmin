@@ -5,6 +5,7 @@ import { FaHotel, FaBriefcase, FaHandshake, FaUsers } from "react-icons/fa";
 import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import UserDropdown from "../admin/firstadmin";
 
 const TypewriterText = ({ text }) => {
   
@@ -144,6 +145,9 @@ const Navbar = () => {
               Contact us
             </button>
           </Link>
+          <div>
+            <UserDropdown/>
+            </div>
         </div>
 
         <button className="md:hidden text-black text-2xl" onClick={() => setIsOpen(true)} aria-label="Open menu">

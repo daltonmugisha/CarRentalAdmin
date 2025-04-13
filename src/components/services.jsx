@@ -52,7 +52,7 @@ function Services() {
         {services.map((service, index) => (
           <div
             key={index}
-            className={`border p-6 rounded-lg shadow-md w-72 h-auto border-gray-300 transition-all duration-300 cursor-pointer ${selectedService === index ? "border-purple-500 scale-105" : ""}`}
+            className={`border p-6 rounded-lg shadow-md w-72 h-auto border-gray-300 transition-all duration-300 cursor-pointer ${selectedService === index ? "border-blue-500 scale-105" : ""}`}
             onClick={() => setSelectedService(selectedService === index ? null : index)}
           >
             <div className="flex flex-col items-start">
@@ -70,7 +70,7 @@ function Services() {
                   <p className="text-gray-700 text-sm mt-3 border-t pt-3">{service.details}</p>
                   <div className="flex justify-center w-full mt-3">
                     <button
-                      className="text-bold mt-3 bg-gradient-to-r from-[#6675F7] to-[#57007B] text-white px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition-all"
+                      className="text-bold mt-3 bg-[#188bff] text-white px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition-all"
                       onClick={() => navigate(service.route)}
                     >
                       {service.buttonText}

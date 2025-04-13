@@ -7,19 +7,19 @@ const WhyChooseBonet = () => {
 
     const cardData = [
         {
-            icon: <FaMapMarkerAlt className="w-16 h-16 text-[#57007B]" />, 
+            icon: <FaMapMarkerAlt className="w-16 h-16 text-blue-400" />, 
             title: "Local Expertise",
             shortDesc: "Deep understanding of Rwanda’s tourism & business environment.",
             longDesc: "With years of experience in the Rwandan tourism and business landscape, we provide expert guidance to ensure seamless experiences for visitors and businesses alike."
         },
         {
-            icon: <FaBuilding className="w-16 h-16 text-[#57007B]" />, 
+            icon: <FaBuilding className="w-16 h-16 text-blue-400" />, 
             title: "One-Stop Solution",
             shortDesc: "All services under one roof for convenience.",
             longDesc: "From travel arrangements to corporate solutions, we streamline your needs into a single, efficient process, saving you time and effort."
         },
         {
-            icon: <FaUsers className="w-16 h-16 text-[#57007B]" />, 
+            icon: <FaUsers className="w-16 h-16 text-blue-400" />, 
             title: "Professional & Reliable",
             shortDesc: "A dedicated team ensuring top-quality service.",
             longDesc: "Our team of professionals is committed to delivering exceptional service, ensuring reliability and satisfaction in every interaction."

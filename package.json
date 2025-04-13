@@ -18,6 +18,7 @@
     "@tailwindcss/vite": "^4.0.12",
     "aos": "^2.3.4",
     "axios": "^1.8.3",
+    "boxicons": "^2.1.4",
     "dialogflow": "^1.2.0",
     "dotenv": "^16.4.7",
     "framer-motion": "^12.5.0",
