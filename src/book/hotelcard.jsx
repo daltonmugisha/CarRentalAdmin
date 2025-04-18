@@ -11,27 +11,23 @@ const HotelCard = ({ bookHotel }) => {
       {Hotels.map((hotel, index) => (
         <div
           key={hotel.id || index}
-          className="w-full  mt-5 max-w-[600px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[600px] xl:max-w-[600px] px-4 sm:px-6"
+          className="w-full mt-5 px-4 sm:px-6"
         >
-          <div className="bg-white border border-gray-700 rounded-lg shadow-lg overflow-hidden">
-          <div className="w-full bg-white border border-gray-700 rounded-lg shadow-lg flex flex-col sm:flex-row sm:h-40">
+          <div className="bg-white border md:-ml-7 border-gray-500 rounded-lg shadow-lg overflow-hidden">
+          <div className="w-full bg-white rounded-lg shadow-lg flex flex-col sm:flex-row">
               {/* Left: Image */}
               <img
                 src={hotel.image}
                 alt={hotel.name}
-                className="w-full sm:w-1/3 sm:h-full object-cover rounded-t-lg sm:rounded-l-lg"
-                style={{ maxWidth: '100%', height: 'auto' }}
+                className="w-full sm:w-1/3 p-5 rounded-lg sm:h-full object-cover "
+                style={{ maxWidth: '100%', height: 'auto',borderRadius:'10px' }}
               />
                 {/* Middle: Name & Rating */}
-                <div className="w-full sm:w-1/3 px-4 text-center sm:text-left">
-                  <h2 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
+                <div className="w-full sm:w-1/2 px-4 text-center sm:text-left">
+                  <h2 className="text-xl p-2 font-semibold bg-[#188bff] bg-clip-text text-transparent">
                     {hotel.name}
                   </h2>
-                  <p className="text-gray-600 text-sm">{hotel.description}</p>
-                  <div className="flex justify-center items-center space-x-2 mt-2">
-                    <span className="text-yellow-400 text-lg">{hotel.address}</span>
-                    <span className="text-yellow-400 text-lg">{hotel.priceRange}</span>
-                  </div>
+                  <p className="text-gray-600  p-2 text-sm">{hotel.description}</p>
                 </div>
 
                 {/* Right: Address, Price & Button */}

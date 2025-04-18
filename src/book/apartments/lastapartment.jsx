@@ -35,12 +35,12 @@ const BookingOverlay = () => {
 
   const handleClose = () => {
     setIsOpen(false); // Close the overlay when the close button is clicked
-    navigate('/bookNow'); // Navigate to the "book-now" route
+    navigate('/'); // Navigate to the "book-now" route
   };
 
   const handleContinue = () => {
     setIsOpen(false); // Close the overlay when the continue button is clicked
-    navigate('/bookNow'); // Navigate to the "book-now" route
+    navigate('/'); // Navigate to the "book-now" route
   };
 
   if (!isOpen) return null; // Don't render the overlay if it's closed
@@ -51,7 +51,7 @@ const BookingOverlay = () => {
         {/* Close Icon */}
         <button
           onClick={handleClose}
-          className="absolute top-2 right-2 text-gray-600 hover:text-gray-900"
+          className="absolute top-2 right-2 text-blue-400 hover:text-blue-600"
         >
           <FaTimes size={20} />
         </button>
@@ -67,13 +67,13 @@ const BookingOverlay = () => {
 
         {!isSuccess && (
           <div className="flex justify-center items-center mb-4">
-            <div className="animate-spin rounded-full border-t-4 border-b-4 border-[#57007B] w-8 h-8"></div>
+            <div className="animate-spin rounded-full border-t-4 border-b-4 border-blue-500 w-8 h-8"></div>
           </div>
         )}
 
         {isSuccess && (
           <div className="flex justify-center mb-4">
-            <div className="bg-green-500 text-white p-2 rounded-full">
+            <div className="bg-blue-500 text-white p-2 rounded-full">
               <FaCheckCircle size={24} />
             </div>
           </div>

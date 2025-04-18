@@ -39,14 +39,14 @@ const FirstHome = () => {
       className="relative w-full h-[80vh] bg-cover bg-center overflow-hidden"
       style={{ backgroundImage: "url('/image/1.jpg')" }}
     >
-      <div className="absolute inset-0 bg-black/50 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-        <h1 className="font-lobster text-5xl sm:text-5xl h-[8vh] font-bold  bg-[#188bff] bg-clip-text text-transparent">
+      <div className="absolute inset-0 bg-black/60 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
+      <h1 className="font-lobster lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
           {displayText}
         </h1>
-        <p className="font-lobster text-2xl italic text-gray-300 mt-4 mb-4 max-6xl">
+        <p className="font-lobster text-2xl italic text-gray-300 mb-4 md:max-6xl">
           Your Trusted Partner for Travel, Business & Investment in Rwanda
         </p>
-        <p className="text-gray-200 max-w-2xl mb-2">
+        <p className="text-gray-200 max-w-[30pc]">
           We simplify your experience in Rwanda by offering tailored travel, business,
           and investment support. Whether you are a tourist, an entrepreneur, or a foreign 
           investor, we ensure a smooth and hassle-free journey from arrival to establishment.
@@ -65,30 +65,12 @@ const FirstHome = () => {
           ],
         }}
         whileHover={{ scale: 1.05 }}
-        className="bg-[#188bff] text-white px-5 py-2 rounded-lg text-base font-medium transition-transform absolute left-[9pc] transform -translate-x-1/2 z-20"
+        className="bg-[#188bff] text-white bottom-[30px] md:bottom-[50px] px-5 py-2 rounded-lg text-base font-medium transition-transform absolute md:left-[150px] left-30 transform -translate-x-1/2 z-20"
         onClick={() => navigate("/bookNow")}
-        style={{ width: '200px', bottom: '100px' }}
+        style={{ width: '200px' }}
       >
         Get Started
       </motion.button>
-
-      {/* <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, index) => (
-          <motion.div
-            key={index}
-            initial={{ scale: 0, y: 100, rotate: 0, opacity: 0 }}
-            animate={{ scale: 1.3, y: -window.innerHeight, rotate: 360, opacity: 1 }}
-            transition={{ duration: 6, repeat: Infinity, ease: "linear", delay: index * 0.3 }}
-            className="absolute w-8 h-8 border-2 border-transparent rounded-full"
-            style={{
-              borderImage: "linear-gradient(to right, #57007B, #F76680) 1",
-              top: "100%",
-              left: `${(index % 10) * 10 + 5}%`,
-              background: "transparent",
-            }}
-          />
-        ))}
-      </div> */}
     </motion.div>
   );
 };

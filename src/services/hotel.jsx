@@ -6,7 +6,7 @@ const travelServices = [
     title: "Hotel Reservations",
     subtitle: "Book top-rated hotels tailored to your needs.",
     description: "We provide a selection of the finest hotels, ensuring comfort and luxury during your stay in Rwanda.",
-    image: "../assets/images/Hotel-Reservations.jpg"
+    image: "../assets/images/hot.jpg"
   },
   {
     title: "Airport Transfers & Private Transportation",

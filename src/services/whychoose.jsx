@@ -45,7 +45,7 @@ const WhyChooseBonet = () => {
                         initial={{ opacity: 0, y: 50 }} 
                         whileInView={{ opacity: 1, y: 0 }} 
                         transition={{ duration: 0.8, delay: index * 0.2 }}
-                        className={`p-6 bg-white border border-gray-500 shadow-lg rounded-lg flex flex-col items-center text-center gap-4 cursor-pointer transition-all duration-500 ${expandedCard === index ? 'h-auto' : 'h-[250px]'}`}
+                        className={`p-6 bg-white border border-blue-500 shadow-lg rounded-lg flex flex-col items-center text-center gap-4 cursor-pointer transition-all duration-500 ${expandedCard === index ? 'h-auto' : 'h-[250px]'}`}
                         onClick={() => toggleExpand(index)}
                     >
                         {card.icon}

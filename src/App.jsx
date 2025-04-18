@@ -1,6 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import FirstHome from "./components/firsthome";
-import Navbar from "./components/navbar";
+// import Navbar from "./components/navbar";
 import Testimonials from "./components/reviews";
 import Services from "./components/services";
 import TrustedCompanies from "./components/company";
@@ -54,11 +54,8 @@ import NewExperience from "./aboutUs/newexperience";
 import VisitRwanda from "./visit/visit";
 import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
-import LoginForm from "./admin/loginfom";
-import Header from "./admin/header";
-import Sidebar from "./admin/sidebar";
-import Home from "./admin/right";
-import Panel from "./admin/Panel";
+import Navbar from "./components/navbar";
+// import Header from "./components/header";
 
 
 
@@ -81,7 +78,8 @@ function App() {
             <Route path="/" element={
               <>
                 {/* <ChatBot /> */}
-                <FirstHome /><Services />
+                <FirstHome />
+                <Services />
                 <PartnerLogos /><Testimonials />
                 <NewExperience/>
                 {/* <CTASection/> */}
@@ -222,20 +220,6 @@ function App() {
             <ChatBot />
               </>
             } />
-
-            <Route path="/loginform" element={
-              <>
-            <LoginForm/>
-            <ChatBot />
-              </>
-            } />
-            <Route path="/Adminpage" element={
-              <>
-              <Panel/>
-              </>
-            }/>
-
-
           </Routes>
         </div>
   );

@@ -13,21 +13,22 @@ const TransportCard = ({ bookTransport }) => {
   };
 
   return (
-    <div className="border w-full sm:w-[37pc] mb-10 rounded-lg p-4">
-      <div className="flex flex-col items-center space-y-4 w-full">
+    <div className="border w-full mb-10 rounded-lg p-4">
+      <div className="flex flex-col items-center space-y-6 w-full">
         {transport.map((transportItem, index) => (
           <div key={index} className="w-full">
-            <div className="w-full bg-white border border-gray-700 rounded-lg shadow-lg flex flex-col sm:flex-row sm:h-40">
-              {/* Left: Image */}
-              <img
+          <div style={{borderRadius:'8px'}} className="bg-white border md:-ml-5 border-gray-500 rounded-lg shadow-lg overflow-hidden">
+          <div className="w-full bg-white rounded-lg shadow-lg flex flex-col sm:flex-row">
+            {/* Left: Image */}
+            <img
                 src={transportItem.image}
                 alt={transportItem.name}
-                className="w-full sm:w-1/3 sm:h-full object-cover rounded-t-lg sm:rounded-l-lg"
-                style={{ maxWidth: '100%', height: 'auto' }}
+                className="w-full sm:w-1/3 p-5 sm:h-full object-cover"
+                style={{ maxWidth: '100%', height: 'auto',borderLeftTopRadius:'5' }}
               />
               {/* Middle: Company Name */}
-              <div className="w-full sm:w-1/3 p-4 text-center sm:text-left sm:ml-6">
-                <p className="text-gray-700 font-bold text-[20px]">Company Name</p>
+              <div className="w-full sm:w-1/3 p-4 text-center sm:text-left ">
+                {/* <p className="text-gray-700 font-bold text-[20px]">Company Name</p> */}
                 <h2 className="text-xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
                   {transportItem.companyName}
                 </h2>
@@ -45,6 +46,7 @@ const TransportCard = ({ bookTransport }) => {
               </div>
             </div>
           </div>
+   </div>
         ))}
       </div>
     </div>

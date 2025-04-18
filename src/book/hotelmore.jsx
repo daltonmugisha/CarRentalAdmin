@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import SmallForm from './userdetails';
+import { FaArrowLeft } from "react-icons/fa";
 
-const HotelMore = ({ bookedHotel }) => {
+const HotelMore = ({ bookedHotel, goBack }) => {
   const [showNextComponent, setShowNextComponent] = useState(false);
 
   const handleContinueClick = () => {
@@ -17,39 +18,47 @@ const HotelMore = ({ bookedHotel }) => {
   }
 
   if (showNextComponent) {
-    // You can replace the following with the actual next component you want to display
     return (
-      <div className="flex justify-center items-center h-full mt-5 flex-col">
-        <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your booking process</p>
-        <SmallForm/>
+      <div className="flex justify-center items-center h-full mt-5 sm:mt-20 flex-col">
+        <SmallForm />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6 sm:p-8">
+    <div className="flex flex-col items-center bg-white border border-gray-500 rounded-lg shadow-lg p-6 sm:p-8 relative">
+      {/* Back button on mobile only */}
+      {goBack && (
+        <button
+          className="absolute top-2 left-2 sm:hidden bg-gray-100 rounded-full p-2 shadow-md"
+          onClick={goBack}
+        >
+          <FaArrowLeft className="text-gray-700" />
+        </button>
+      )}
+
       <h2 className="text-transparent bg-clip-text bg-[#188bff] font-bold text-2xl sm:text-3xl mb-4">
         Booked Hotel Details
       </h2>
 
       <div className="flex flex-col sm:flex-row items-center sm:space-x-6 mb-4">
-        {/* Hotel Image */}
         <img
           src={bookedHotel.image}
           alt={bookedHotel.name}
           className="w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] object-cover rounded-lg mb-4 sm:mb-0"
         />
-
-        {/* Hotel Info */}
         <div className="sm:ml-6 text-center sm:text-left">
-          <h3 className="text-lg font-semibold text-gray-800">{bookedHotel.name}</h3>
+          <h3 className="text-lg font-semibold text-gray-800">
+            {bookedHotel.name}
+          </h3>
           <p className="text-sm text-gray-600">{bookedHotel.description}</p>
-          <p className="text-sm text-gray-700 font-bold mt-2">{bookedHotel.priceRange}</p>
+          <p className="text-sm text-gray-700 font-bold mt-2">
+            {bookedHotel.priceRange}
+          </p>
           <p className="text-sm text-gray-700">{bookedHotel.address}</p>
         </div>
       </div>
 
-      {/* Continue Button */}
       <div className="mt-4 w-full flex justify-center">
         <button
           onClick={handleContinueClick}

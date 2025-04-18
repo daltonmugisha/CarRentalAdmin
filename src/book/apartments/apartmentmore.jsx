@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import SmallFormApartments from './userdetails';
+import { FaArrowLeft } from "react-icons/fa";
 
-const ApartmentMore = ({ bookedApartment }) => {
+const ApartmentMore = ({ bookedApartment, goBack }) => {
   const [showNextComponent, setShowNextComponent] = useState(false);
 
   const handleContinueClick = () => {
@@ -18,16 +19,26 @@ const ApartmentMore = ({ bookedApartment }) => {
 
   if (showNextComponent) {
     return (
-      <div className="flex justify-center items-center h-full mt-5 flex-col">
-        <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your booking process</p>
+      <div className="flex justify-center items-center h-full mt-5 md:mt-20 flex-col">
+        {/* <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your booking process</p> */}
         <SmallFormApartments />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6 max-w-md mx-auto">
-      <h2 className="text-transparent bg-clip-text bg-[#188bff] font-bold text-2xl mb-4 text-center">
+    <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6 relative max-w-md mx-auto">
+      {/* Back button on mobile only */}
+      {goBack && (
+        <button
+          className="absolute top-2 left-2  sm:hidden bg-gray-100 rounded-full p-2 shadow-md"
+          onClick={goBack}
+        >
+          <FaArrowLeft className="text-gray-700" />
+        </button>
+      )}
+
+      <h2 className="text-transparent mt-3 bg-clip-text bg-[#188bff] font-bold text-2xl mb-4 text-center">
         Booked Apartment Details
       </h2>
 

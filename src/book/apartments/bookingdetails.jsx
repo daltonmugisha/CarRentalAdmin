@@ -15,10 +15,8 @@ const BookingDetailsApartment = ({ selectedHotel, checkInDate, checkOutDate, set
     setShowNextComponent(true);
   };
   if (showNextComponent) {
-    // You can replace the following with the actual next component you want to display
     return (
-      <div className="flex justify-center items-center h-full mt-5 flex-col">
-      {/* <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your booking process</p> */}
+      <div className="flex justify-center items-center h-full mt-5 sm:-mt-2 flex-col">
       <BookingOverlay/>
       </div>
 
@@ -26,8 +24,7 @@ const BookingDetailsApartment = ({ selectedHotel, checkInDate, checkOutDate, set
   }
 
   return (
-    <div className="mt-30">
-      <div className=" grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <div className="justify-center items-center grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-6">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
             <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Select Booking Dates</h2>
@@ -106,7 +103,7 @@ const BookingDetailsApartment = ({ selectedHotel, checkInDate, checkOutDate, set
           </div>
         </div>
         
-        <div className="space-y-6">
+        <div className="space-y-6 md:space-y-6 md:mt-[23pc] md:mb-10">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
             <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-[#188bff] mb-3">No payment details required</h2>
             <p className="text-gray-700" style={{ fontSize: '14px' }}>
@@ -152,7 +149,6 @@ const BookingDetailsApartment = ({ selectedHotel, checkInDate, checkOutDate, set
           </div>
         </div>
       </div>
-    </div>
   );
 };
 

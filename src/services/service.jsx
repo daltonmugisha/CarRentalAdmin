@@ -49,7 +49,7 @@ function ServicesPage() {
           <motion.div
             key={index}
             className={`border p-4 rounded-lg shadow-lg transition-all duration-300 cursor-pointer w-full ${
-              selectedService === index ? "border-purple-500 scale-105" : "border-gray-300"
+              selectedService === index ? "border-blue-500 scale-105" : "border-gray-300"
             }`}
             onClick={() => setSelectedService(index)}
             initial={{ opacity: 0, y: -20 }}

@@ -1,78 +1,125 @@
 import React, { useState } from 'react';
+import { Form, Input, Select, Radio, Button, Divider, Row, Col } from 'antd';
 import BookingDetailsApartment from './bookingdetails';
 
+const { Option } = Select;
+
 const SmallFormApartments = () => {
+  const [form] = Form.useForm();
   const [bookingFor, setBookingFor] = useState("myself");
-  const [otherPersonName, setOtherPersonName] = useState("");
   const [showFinalDetails, setShowFinalDetails] = useState(false);
 
   const handleNext = () => {
-    setShowFinalDetails(true);
+    form.validateFields().then(() => {
+      setShowFinalDetails(true);
+    }).catch(() => {});
   };
 
   if (showFinalDetails) {
-    return <BookingDetailsApartment />;
+    return <div className="mt-10"><BookingDetailsApartment /></div>;
   }
 
-
   return (
-    <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white max-w-[440px] w-full mx-auto">
-      <h2 className="text-sm font-semibold mb-3 text-gray-800">Your Details</h2>
-      <div className="grid sm:grid-cols-2 gap-2">
-        <input type="text" placeholder="First Name" className="p-1 text-xs border border-gray-300 rounded text-gray-500" />
-        <input type="text" placeholder="Last Name" className="p-1 text-xs border border-gray-300 rounded text-gray-500" />
-        <input type="email" placeholder="Email Address" className="p-1 text-xs border border-gray-300 rounded text-gray-500 sm:col-span-2" />
-      </div>
+    <div className="bg-white p-6 rounded-lg shadow-md max-w-[440px] mx-auto border border-gray-200">
+      <Form form={form} layout="vertical">
+        <h2 className="text-base font-semibold text-gray-800 mb-3">Your Details</h2>
+        <Row gutter={10}>
+          <Col span={12}>
+            <Form.Item name="firstName" rules={[{ required: true }]} >
+              <Input size="small" placeholder="First Name" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item name="lastName" rules={[{ required: true }]} >
+              <Input size="small" placeholder="Last Name" />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
+            <Form.Item name="email" rules={[{ type: 'email', required: true }]}>
+              <Input size="small" placeholder="Email Address" />
+            </Form.Item>
+          </Col>
+        </Row>
 
-      <hr className="my-3 border-gray-300" />
+        {/* <Divider /> */}
 
-      <h2 className="text-sm font-semibold mb-3 text-gray-800">Your Address</h2>
-      <div className="grid sm:grid-cols-2 gap-2">
-        <input type="text" placeholder="Address" className="p-1 text-xs border border-gray-300 rounded text-gray-500 sm:col-span-2" />
-        <input type="text" placeholder="City" className="p-1 text-xs border border-gray-300 rounded text-gray-500" />
-        <input type="text" placeholder="Zip Code" className="p-1 text-xs border border-gray-300 rounded text-gray-500" />
-        <select className="p-1 text-xs border border-gray-300 rounded sm:col-span-2 text-gray-500">
-          <option>Country/Region</option>
-        </select>
-        <div className="flex gap-2 sm:col-span-2">
-          <select className="p-1 text-xs border border-gray-300 rounded w-1/3 text-gray-500">
-            <option>+250</option>
-          </select>
-          <input type="text" placeholder="Phone Number" className="p-1 text-xs border border-gray-300 rounded w-2/3 text-gray-500" />
-        </div>
-      </div>
+        <h2 className="text-base font-semibold text-gray-800 mb-3">Your Address</h2>
+        <Row gutter={10}>
+          <Col span={24}>
+            <Form.Item name="address" rules={[{ required: true }]}>
+              <Input size="small" placeholder="Address" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item name="city" rules={[{ required: true }]}>
+              <Input size="small" placeholder="City" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item name="zipCode" rules={[{ required: true }]}>
+              <Input size="small" placeholder="Zip Code" />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
+            <Form.Item name="country" rules={[{ required: true }]}>
+              <Select placeholder="Country/Region" size="small">
+                <Option value="rwanda">Rwanda</Option>
+                <Option value="kenya">Kenya</Option>
+                <Option value="uganda">Uganda</Option>
+              </Select>
+            </Form.Item>
+          </Col>
+          <Col span={8}>
+            <Form.Item name="countryCode" initialValue="+250">
+              <Select size="small">
+                <Option value="+250">+250</Option>
+                <Option value="+254">+254</Option>
+                <Option value="+256">+256</Option>
+              </Select>
+            </Form.Item>
+          </Col>
+          <Col span={16}>
+            <Form.Item name="phone" rules={[{ required: true }]}>
+              <Input size="small" placeholder="Phone Number" />
+            </Form.Item>
+          </Col>
+        </Row>
 
-      <hr className="my-3 border-gray-300" />
+        <Divider />
 
-      <h2 className="text-sm font-semibold mb-3 text-gray-800">Who are you booking for?</h2>
-      <div className="space-y-1 text-gray-500">
-        <label className="flex items-center space-x-1">
-          <input type="radio" name="bookingFor" value="myself" checked={bookingFor === "myself"} onChange={(e) => setBookingFor(e.target.value)} />
-          <span className="text-xs">Myself</span>
-        </label>
-        <label className="flex items-center space-x-1">
-          <input type="radio" name="bookingFor" value="someoneElse" checked={bookingFor === "someoneElse"} onChange={(e) => setBookingFor(e.target.value)} />
-          <span className="text-xs">Someone Else</span>
-        </label>
-      </div>
+        <h2 className="text-base font-semibold text-gray-800 mb-3">Who are you booking for?</h2>
+        <Form.Item name="bookingFor">
+          <Radio.Group
+            value={bookingFor}
+            onChange={(e) => setBookingFor(e.target.value)}
+          >
+            <Radio value="myself" className="text-xs">Myself</Radio>
+            <Radio value="someoneElse" className="text-xs">Someone Else</Radio>
+          </Radio.Group>
+        </Form.Item>
 
-      {bookingFor === "someoneElse" && (
-        <div className="mt-3">
-          <p className="text-black font-semibold text-xs">Name for someone you are booking for:</p>
-          <input
-            type="text"
-            placeholder="Enter their name"
-            value={otherPersonName}
-            onChange={(e) => setOtherPersonName(e.target.value)}
-            className="p-1 text-xs mt-2 border border-gray-300 rounded w-full text-gray-500"
-          />
-        </div>
-      )}
+        {bookingFor === "someoneElse" && (
+          <Form.Item
+            name="otherPersonName"
+            label={<span className="text-xs font-medium">Name for someone you are booking for:</span>}
+            rules={[{ required: true, message: 'Please enter their name' }]}
+          >
+            <Input size="small" placeholder="Enter their name" />
+          </Form.Item>
+        )}
 
-      <button onClick={handleNext} className="mt-4 px-3 py-1 bg-[#188bff] text-white text-xs rounded-lg shadow-lg w-full sm:w-auto">
-        Next: Final Details
-      </button>
+        <Button
+          type="primary"
+          block
+          className="mt-2"
+          onClick={handleNext}
+        >
+          Next: Final Details
+        </Button>
+      </Form>
     </div>
   );
 };
+
 export default SmallFormApartments;
+

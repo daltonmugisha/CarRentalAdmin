@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import SmallFormTransport from './userdetails';
+import { FaArrowLeft } from "react-icons/fa";
 
-const TransportMore = ({ bookedTransport }) => {
+const TransportMore = ({ bookedTransport, goBack }) => {
   const [showNextComponent, setShowNextComponent] = useState(false);
 
   const handleContinueClick = () => {
@@ -18,15 +19,25 @@ const TransportMore = ({ bookedTransport }) => {
 
   if (showNextComponent) {
     return (
-      <div className="flex justify-center items-center h-full mt-5 flex-col">
-        <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your transport booking</p>
+      <div className="flex justify-center items-center h-full mt-5 md:mt-20 flex-col">
+        {/* <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your transport booking</p> */}
         <SmallFormTransport />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6">
+    <div className="flex flex-col items-center bg-white border border-gray-700 rounded-lg shadow-lg p-6 relative">
+      {/* Back button on mobile only */}
+      {goBack && (
+        <button
+          className="absolute top-2 left-2 sm:hidden bg-gray-100 rounded-full p-2 shadow-md"
+          onClick={goBack}
+        >
+          <FaArrowLeft className="text-gray-700" />
+        </button>
+      )}
+
       <h2 className="text-transparent bg-clip-text bg-[#188bff] font-bold text-2xl mb-4">
         Booked Transport Details
       </h2>
