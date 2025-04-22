@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import SmallFormTransport from './userdetails';
 import { FaArrowLeft } from "react-icons/fa";
 
-const TransportMore = ({ bookedTransport, goBack }) => {
+const TransportMore = ({ bookedTransport, goBack,}) => {
   const [showNextComponent, setShowNextComponent] = useState(false);
 
   const handleContinueClick = () => {
@@ -47,17 +47,25 @@ const TransportMore = ({ bookedTransport, goBack }) => {
         {/* Transport Image */}
         <img
           src={bookedTransport.image}
-          alt={bookedTransport.companyName}
+          // alt={bookedTransport.companyName}
           className="w-[150px] h-[150px] object-cover rounded-lg mb-4 sm:mb-0 sm:mr-6"
         />
-
         {/* Transport Details */}
-        <div className="text-center sm:text-left">
-          <h3 className="text-lg font-semibold text-gray-800">{bookedTransport.companyName}</h3>
-          <p className="text-sm text-gray-600">{bookedTransport.description}</p>
-          <p className="text-sm text-gray-700 font-bold mt-2">{bookedTransport.priceRange}</p>
-          <p className="text-sm text-gray-700">{bookedTransport.address}</p>
-        </div>
+        <div className=" w-full">
+      <ul className="text-sm text-gray-700 text-left space-y-1">
+      <p><strong>Transport Service:</strong> {bookedTransport.transportService}</p>
+      <p><strong>Transport Type:</strong> {bookedTransport.transportType}</p>
+      <p><strong>Vehicle:</strong> {bookedTransport.carType}</p>
+      <p><strong>Seats:</strong> {bookedTransport.seats}</p>
+      <p><strong>Pickup Location:</strong> {bookedTransport.pickupLocation}</p>
+      <p><strong>Drop-off Location:</strong> {bookedTransport.dropoffLocation}</p>
+      <p><strong>Pickup Date:</strong> {bookedTransport.pickupDate?.format("YYYY-MM-DD")}</p>
+      <p><strong>Pickup Time:</strong> {bookedTransport.pickupTime?.format("HH:mm")}</p>
+      <p><strong>Rent Time:</strong> {bookedTransport.rentTime}</p>
+    {/* <li><strong>Drop-off Date & Time:</strong> {bookedTransport.dropoffDate?.format?.("YYYY-MM-DD") || "-"} at {bookedTransport.dropoffTime?.format?.("HH:mm") || "-"}</li> */}
+  </ul>
+</div>
+
       </div>
 
       {/* Continue Button */}

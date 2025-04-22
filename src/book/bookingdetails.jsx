@@ -105,7 +105,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
           </div>
         </div>
         
-        <div className="soace-y-6 md:space-y-6 md:mt-[24pc] md:mb-10">
+        <div className="soace-y-6 md:space-y-6 md:mt-[27pc] md:mb-10">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
             <h2 className="text-1xl font-semibold bg-clip-text text-transparent bg-[#188bff] mb-3">No payment details required</h2>
             <p className="text-gray-700" style={{ fontSize: '14px' }}>
@@ -116,13 +116,13 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
             <label className="flex items-start space-x-3 mb-2">
               <input type="checkbox" className="w-5 h-5 text-blue-600" onChange={() => setChecked1(!checked1)} />
               <span className="text-gray-700" style={{ fontSize: '14px' }}>
-                I consent to receiving marketing emails from Booking.com, including promotions, personalized recommendations, rewards, travel experiences, and updates about Booking.com’s products and services.
+                I consent to receiving marketing emails from Bonnet Elite Service, including promotions, personalized recommendations, rewards, travel experiences, and updates about Bonnet Elite Service’s products and services.
               </span>
             </label>
             <label className="flex items-start space-x-3 mb-8">
               <input type="checkbox" className="w-5 h-5 text-blue-600" onChange={() => setChecked2(!checked2)} />
               <span className="text-gray-700" style={{ fontSize: '14px' }}>
-                I consent to receiving marketing emails from Booking.com, including promotions, personalized recommendations, rewards, travel experiences, and updates about Booking.com Transport Limited’s products and services.
+                I consent to receiving marketing emails from Bonnet Elite Service, including promotions, personalized recommendations, rewards, travel experiences, and updates about Bonnet Elite Service Transport Limited’s products and services.
               </span>
             </label>
 

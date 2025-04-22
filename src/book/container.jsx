@@ -57,7 +57,7 @@ const ContainerWithButtons = () => {
         <div className="relative p-6 mt-5 ml-5 max-w-full sm:max-w-[700px] sm:max-h-[500px] border-r border-gray-700 flex-grow overflow-y-auto">
           {/* Buttons */}
           <div className="absolute top-0 left-0 space-x-4 sm:space-x-6">
-            {["hotel", "apartments", "transport"].map((type) => (
+            {["hotel", "apartments", "transport","Tour guide"].map((type) => (
               <button
                 key={type}
                 style={{ borderRadius: "10px" }}

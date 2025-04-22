@@ -85,13 +85,13 @@ const BookingDetailsTransport = ({ selectedTransport, travelDate, returnDate, se
             <label className="flex items-start space-x-3 mb-2">
               <input type="checkbox" className="w-5 h-5 text-blue-600" onChange={() => setChecked1(!checked1)} />
               <span className="text-gray-700" style={{ fontSize: '14px' }}>
-                I consent to receiving marketing emails from boneteliteservice.com, including promotions, personalized recommendations, rewards, travel experiences, and updates about boneteliteservice services.
+                I consent to receiving marketing emails from Bonnet Elite Service including promotions, personalized recommendations, rewards, travel experiences, and updates about boneteliteservice services.
               </span>
             </label>
             <label className="flex items-start space-x-3 mb-8">
               <input type="checkbox" className="w-5 h-5 text-blue-600" onChange={() => setChecked2(!checked2)} />
               <span className="text-gray-700" style={{ fontSize: '14px' }}>
-                I consent to receiving marketing emails from boneteliteservice, including promotions, personalized recommendations, rewards, travel experiences, and updates about boneteliteservice Transport Limited’s services.
+                I consent to receiving marketing emails from Bonnet Elite Service including promotions, personalized recommendations, rewards, travel experiences, and updates about boneteliteservice Transport Limited’s services.
               </span>
             </label>
             <p className="text-gray-700 text-sm mb-4">

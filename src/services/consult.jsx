@@ -79,23 +79,24 @@ export default function BusinessConsulting() {
       </div>
       
       {isPopupOpen && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
-            <button onClick={() => setIsPopupOpen(false)} className="absolute top-2 right-2 text-gray-700 hover:text-gray-900">
-              <FaTimes className="w-6 h-6" />
-            </button>
-            <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">Business Consultation</h2>
-            <p className="text-xl">Fill out this form, and we will reach out in no time.</p>
-            <input type="text" placeholder="Full Name" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
-            <input type="email" placeholder="Email" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
-            <input type="text" placeholder="Contact Number" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 mb-3" />
-            <div className="flex justify-end space-x-2">
-              <button onClick={() => setIsPopupOpen(false)} className="px-4 py-2 bg-gray-400 text-white rounded-md hover:bg-gray-500">Cancel</button>
-              <button className="px-4 py-2 bg-[#188bff] text-white rounded-md hover:opacity-80">Submit</button>
-            </div>
-          </div>
-        </div>
-      )}
+  <div className="fixed mt-15 inset-0 bg-black/70 flex items-center justify-center p-4">
+    <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+      <button onClick={() => setIsPopupOpen(false)} className="absolute top-2 right-2 text-gray-700 hover:text-gray-900">
+        <FaTimes className="w-6 h-6" />
+      </button>
+      <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">Business Consulting</h2>
+      <p className="text-[15px] mb-4 text-gray-500">Fill out this form, and we will reach out to you in no time</p>
+      <input type="text" placeholder="Full Names" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3" />
+      <input type="email" placeholder="Email" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3" />
+      <input type="text" placeholder="Contact Number" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3" />
+      <textarea placeholder="Write the full description of the service you want" className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3" rows="4"></textarea>
+      <div className="flex justify-end space-x-2">
+        <button onClick={() => setIsPopupOpen(false)} className="px-4 py-2 bg-gray-400 text-white rounded-md hover:bg-gray-500">Cancel</button>
+        <button className="px-4 py-2 bg-[#188bff] text-white rounded-md hover:opacity-80">Submit</button>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }

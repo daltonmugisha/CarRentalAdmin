@@ -55,6 +55,7 @@ import VisitRwanda from "./visit/visit";
 import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
 import Navbar from "./components/navbar";
+import LiveChatButton from "./components/LiveChatButton";
 // import Header from "./components/header";
 
 
@@ -73,13 +74,14 @@ function App() {
     
       
         <div className="bg-white min-h-screen text-center text-white">
-        {shouldShowNavbar && <Navbar />} {/* Conditionally render the Navbar */}
+        {shouldShowNavbar && <Navbar />}{/* Conditionally render the Navbar */}
           <Routes>
             <Route path="/" element={
               <>
-                {/* <ChatBot /> */}
+                <LiveChatButton/>
                 <FirstHome />
                 <Services />
+                <WhyChooseBonet/>
                 <PartnerLogos /><Testimonials />
                 <NewExperience/>
                 {/* <CTASection/> */}
@@ -93,20 +95,24 @@ function App() {
             } />
             <Route path="/about-us" element={
               <>
-                <FirstService /><MissionVisionComponent /><WhyChooseBonet/>
+                <FirstService /><MissionVisionComponent />
+                <WhyChooseBonet/>
                 {/* <ExperienceComponent /> */}
                 <NewExperience/>
                 <MeetOurFounder />
                 <Testimonials />
                 <Gallery/>
-                <SuperFooter /><ChatBot />
+                <SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/services" element={
               <>
-                <FirstService /><ServicesPage /><WhyChooseBonet/><FAQ />
+                <FirstService /><ServicesPage /><WhyChooseBonet/>
                 <Gallery/>
-                <SuperFooter /><ChatBot />
+                <FAQ />
+                <SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/bookNow" element={
@@ -114,7 +120,8 @@ function App() {
             <FirstService />
             <ContainerWithButtons/>
             <Gallery/>
-            <SuperFooter /><ChatBot />
+            <SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/booking" element={
@@ -122,92 +129,108 @@ function App() {
             <FirstService />
             <ContainerWithButtons/>
             <Gallery/>
-            <SuperFooter /><ChatBot />
+            <SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/contact" element={
               <>
-            <FirstService /><ContactUs /><GoogleMapEmbed /><MapComponent/><SuperFooter /><ChatBot />
+            <FirstService /><ContactUs /><GoogleMapEmbed /><MapComponent/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/travel" element={
               <>
             <FirstService />
-            <HotelHospitality/><ExecutiveApartments/><SuperFooter /><ChatBot />
+            <HotelHospitality/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/investment" element={
               <>
-            <FirstService /><InvestmentBusinessSetup/><SuperFooter /><ChatBot />
+            <FirstService /><InvestmentBusinessSetup/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/consulting" element={
               <>
-            <FirstService /><BusinessConsulting/><SuperFooter /><ChatBot />
+            <FirstService /><BusinessConsulting/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/hr-support" element={
               <>
-            <FirstService /><HRAdminSupport/><SuperFooter /><ChatBot />
+            <FirstService /><HRAdminSupport/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             <Route path="/customer" element={
               <>
-            <FirstService /><Customer/><SuperFooter /><ChatBot />
+            <FirstService /><Customer/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/business" element={
               <>
-            <FirstService /><Busines/><SuperFooter /><ChatBot />
+            <FirstService /><Busines/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/res-booking" element={
               <>
-            <FirstService /><System/><SuperFooter /><ChatBot />
+            <FirstService /><System/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/res-business" element={
               <>
-            <FirstService /><Business/><SuperFooter /><ChatBot />
+            <FirstService /><Business/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
            
            <Route path="/res-leveraging" element={
               <>
-            <FirstService /><LevelAging/><SuperFooter /><ChatBot />
+            <FirstService /><LevelAging/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/res-recomm" element={
               <>
-            <FirstService /><Recommendation/><SuperFooter /><ChatBot />
+            <FirstService /><Recommendation/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/blog-investment" element={
               <>
-            <FirstService /><InvestmentOpportunities/><SuperFooter /><ChatBot />
+            <FirstService /><InvestmentOpportunities/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/blog-travel-tips" element={
               <>
-            <FirstService /><TravelTips/><SuperFooter /><ChatBot />
+            <FirstService /><TravelTips/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
             
             <Route path="/blog-business" element={
               <>
-            <FirstService /><InvestingInRwanda/><BusinessRegistration/><SuperFooter /><ChatBot />
+            <FirstService /><InvestingInRwanda/><BusinessRegistration/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
             <Route path="/map" element={
               <>
-            <FirstService /><MapComponent/><SuperFooter /><ChatBot />
+            <FirstService /><MapComponent/><SuperFooter /><LiveChatButton/>
+
               </>
             } />
 
@@ -217,7 +240,8 @@ function App() {
             <VisitRwanda/>
             <WhyInvest/>
             <SuperFooter />
-            <ChatBot />
+            <LiveChatButton/>
+
               </>
             } />
           </Routes>

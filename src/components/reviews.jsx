@@ -94,7 +94,7 @@ function Testimonials() {
     >
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Why customers lo<span className="font-bold bg-[#188bff] bg-clip-text text-transparent">ve  working with us</span>
+        Personal<span className="font-bold bg-[#188bff] bg-clip-text text-transparent"> Reviews</span>
       </h2>
       
       <motion.div 

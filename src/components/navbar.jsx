@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
-// import { FaHotel, FaBriefcase, FaHandshake, FaUsers } from "react-icons/fa";
-import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { HiChevronRight,HiChevronLeft } from "react-icons/hi";
-import {FaHotel,FaBriefcase,FaHandshake,FaUsers,FaBuilding,FaPassport,FaChartLine,FaTruck,FaHome,FaTaxi,FaUserTie,FaUserCheck,FaRegIdBadge,} from "react-icons/fa";
+import { HiChevronRight,} from "react-icons/hi";
+import {FaHotel,FaBriefcase,FaHandshake,FaUsers,FaBuilding,FaChartLine,FaHome,FaTaxi,FaUserTie,} from "react-icons/fa";
+import { FaRegIdBadge,FaCertificate,FaClipboardCheck,FaSearchDollar,FaRocket} from "react-icons/fa";
+import {FaHandHoldingUsd,FaCogs,FaClipboardList} from "react-icons/fa"
+import { FaQuestionCircle } from "react-icons/fa";
+import {FaRegFileAlt,FaChalkboardTeacher,FaMoneyCheckAlt,FaUserCog          
+} from "react-icons/fa"
+import ChatBot from "./bot";
 const TypewriterText = ({ text }) => {
   
   const [displayedText, setDisplayedText] = useState("");
@@ -39,6 +43,12 @@ const Navbar = () => {
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [activeMenuGroup, setActiveMenuGroup] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
+    const handleOpenModal = () => {
+      setIsModalOpen(true); // Opens the modal
+    };
+  
 
   const closeDropdown = () => {
     setServicesDropdownOpen(false);
@@ -126,17 +136,24 @@ const Navbar = () => {
           <HiChevronRight className="w-4 h-4 text-blue-400" />
         </div>
         {/* Submenu for Investment */}
-        <div className="absolute top-0 left-full ml-px hidden group-hover/invest:block bg-white border border-gray-400 shadow-lg rounded-md w-56 z-50">
-          <Link to="/investment/company-registration" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaRegIdBadge className="mr-2 text-blue-400" /> Company Registration
-          </Link>
-          <Link to="/investment/business-permits" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaPassport className="mr-2 text-blue-400" /> Business Permits
-          </Link>
-          <Link to="/investment/market-research" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaChartLine className="mr-2 text-blue-400" /> Market Research
-          </Link>
-        </div>
+<div className="absolute top-0 left-full ml-px hidden group-hover/invest:block bg-white border border-gray-400 shadow-lg rounded-md w-80 z-50">
+  <Link to="/investment/company-registration" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaRegIdBadge className="mr-2 text-blue-400" /> Company Registration & Legal Setup
+  </Link>
+  <Link to="/investment/business-permits" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaCertificate className="mr-2 text-blue-400" /> Investment Certificate Application
+  </Link>
+  <Link to="/investment/business-permits" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaClipboardCheck className="mr-2 text-blue-400" /> Business Permits & Licensing
+  </Link>
+  <Link to="/investment/market-research" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaSearchDollar className="mr-2 text-blue-400" /> Market Research & Feasibility Analysis
+  </Link>
+  <Link to="/investment/operational-setup" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaRocket className="mr-2 text-blue-400" /> Operational Setup & Launch Support
+  </Link>
+</div>
+
       </div>
 
       {/* Business Consulting */}
@@ -149,17 +166,20 @@ const Navbar = () => {
           <HiChevronRight className="w-4 h-4 text-blue-400" />
         </div>
         {/* Submenu for Consulting */}
-        <div className="absolute top-0 left-full ml-px hidden group-hover/consulting:block bg-white border border-gray-400 shadow-lg rounded-md w-56 z-50">
-          <Link to="/consulting/strategy" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaChartLine className="mr-2 text-blue-400" /> Strategy Planning
-          </Link>
-          <Link to="/consulting/operations" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaTruck className="mr-2 text-blue-400" /> Operations
-          </Link>
-          <Link to="/consulting/branding" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaBuilding className="mr-2 text-blue-400" /> Branding
-          </Link>
-        </div>
+        <div className="absolute top-0 left-full ml-px hidden group-hover/consulting:block bg-white border border-gray-400 shadow-lg rounded-md w-81 z-50">
+  <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaChartLine className="mr-2 text-blue-400" /> Business Planning & Strategy
+  </Link>
+  <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaHandHoldingUsd className="mr-2 text-blue-400" /> Financial Advisory & Audit Support
+  </Link>
+  <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaCogs className="mr-2 text-blue-400" /> Process Optimization & Risk Management
+  </Link>
+  <Link to="/consulting" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaClipboardList className="mr-2 text-blue-400" /> Project & Compliance Auditing
+  </Link>
+</div>
       </div>
 
       {/* HR & Admin Support */}
@@ -172,17 +192,23 @@ const Navbar = () => {
           <HiChevronRight className="w-4 h-4 text-blue-400" />
         </div>
         {/* Submenu for HR */}
-        <div className="absolute top-0 left-full ml-px hidden group-hover/hr:block bg-white border border-gray-400 shadow-lg rounded-md w-56 z-50">
-          <Link to="/hr/recruitment" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaUserTie className="mr-2 text-blue-400" /> Recruitment
-          </Link>
-          <Link to="/hr/payroll" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaUserCheck className="mr-2 text-blue-400" /> Payroll
-          </Link>
-          <Link to="/hr/training" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-            <FaChartLine className="mr-2 text-blue-400" /> Staff Training
-          </Link>
-        </div>
+        <div className="absolute top-0 left-full ml-px hidden group-hover/hr:block bg-white border border-gray-400 shadow-lg rounded-md w-70 z-50">
+  <Link to="/hr/recruitment" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaUserTie className="mr-2 text-blue-400" /> Recruitment & Talent Acquisition
+  </Link>
+  <Link to="/hr/payroll" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaRegFileAlt className="mr-2 text-blue-400" /> HR Policy Development
+  </Link>
+  <Link to="/hr/training" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaChalkboardTeacher className="mr-2 text-blue-400" /> Employee Training & Development
+  </Link>
+  <Link to="/hr/payroll" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaMoneyCheckAlt className="mr-2 text-blue-400" /> Payroll & Compensation
+  </Link>
+  <Link to="/hr/admin-support" className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
+    <FaUserCog className="mr-2 text-blue-400" /> Administrative Support
+  </Link>
+</div>
       </div>
     </div>
   )}
@@ -225,8 +251,9 @@ const Navbar = () => {
               Contact us
             </button>
           </Link>
+          <div className="-mt-7 mr-3"><ChatBot/></div>
+ 
         </div>
-
         <button className="md:hidden text-blue-500 text-2xl" onClick={() => setIsOpen(true)} aria-label="Open menu">
           <FiMenu />
         </button>
