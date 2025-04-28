@@ -81,7 +81,47 @@ const TransportCard = ({ bookTransport }) => {
     </>
   );  
  
- 
+  const touristOptions = [
+    {
+      label: "SUVs for Adventure Travel",
+      options: [
+        { value: "Toyota RAV4", label: "Toyota RAV4" },
+        { value: "Nissan X-Trail", label: "Nissan X-Trail" },
+        { value: "Mitsubishi Pajero / Outlander", label: "Mitsubishi Pajero / Outlander" },
+        { value: "Hyundai Tucson", label: "Hyundai Tucson" },
+      ],
+    },
+    {
+      label: "Tourist Minivans (7–14 Seaters)",
+      options: [
+        { value: "Toyota Noah / Voxy", label: "Toyota Noah / Voxy" },
+        { value: "Honda StepWGN", label: "Honda StepWGN" },
+        { value: "Nissan Serena", label: "Nissan Serena" },
+        { value: "Toyota Hiace (14-seater)", label: "Toyota Hiace (14-seater)" },
+      ],
+    },
+    {
+      label: "Tourist Buses (25–45+ Seaters)",
+      options: [
+        { value: "Toyota Coaster (25–30 seats)", label: "Toyota Coaster (25–30 seats)" },
+        { value: "Full-size Coaches (on request)", label: "Full-size Coaches (on request)" },
+      ],
+    },
+  ];
+  
+  const touristAddons = (
+    <div className="mt-5">
+      <h4 className="font-semibold">Tourist Transport Add-ons</h4>
+      <ul className="list-disc pl-5">
+        <li>Experienced driver-guides</li>
+        <li>Multilingual staff (English, French, Kinyarwanda)</li>
+        <li>Bottled water and Wi-Fi</li>
+        <li>Travel route support & itinerary suggestions</li>
+        <li>Airport meet & greet</li>
+      </ul>
+    </div>
+  );
+  
   
   return (
     <div>
@@ -132,12 +172,18 @@ const TransportCard = ({ bookTransport }) => {
       optionFilterProp="children"
       value={formData.carType}
       onChange={(value) => handleChange("carType", value)}
-    >
-      {formData.transportType === "Business & VIP Transport"
-        ? businessOptions
-        : touristOptions}
-    </Select>
-  </Col>)}
+      options={
+        formData.transportType === "Business & VIP Transport"
+          ? businessOptions
+          : formData.transportType === "Tourist Transport Services"
+          ? touristOptions
+          : []
+      }
+    />
+  </Col>
+)}
+{formData.transportType === "Tourist Transport Services" && touristAddons}
+
       </Row>
       </div>  
 
@@ -222,23 +268,6 @@ const TransportCard = ({ bookTransport }) => {
               onChange={(time) => handleChange("pickupTime", time)}
             />
           </div>
-
-          {/* Drop-off Date and Time */}
-          {/* <div className="flex gap-4">
-            <DatePicker
-              className="w-1/2"
-              placeholder="Drop-off Date"
-              suffixIcon={<CalendarOutlined />}
-              value={formData.dropoffDate}
-              onChange={(date) => handleChange("dropoffDate", date)}
-            />
-            <TimePicker
-              className="w-1/2"
-              placeholder="Drop-off Time"
-              value={formData.dropoffTime}
-              onChange={(time) => handleChange("dropoffTime", time)}
-            />
-          </div> */}
         </div>
       </div>
 

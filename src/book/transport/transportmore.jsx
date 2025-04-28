@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import SmallFormTransport from './userdetails';
 import { FaArrowLeft } from "react-icons/fa";
+import { CarOutlined } from "@ant-design/icons";
 
-const TransportMore = ({ bookedTransport, goBack,}) => {
+const TransportMore = ({ bookedTransport, goBack }) => {
   const [showNextComponent, setShowNextComponent] = useState(false);
 
   const handleContinueClick = () => {
@@ -20,7 +21,6 @@ const TransportMore = ({ bookedTransport, goBack,}) => {
   if (showNextComponent) {
     return (
       <div className="flex justify-center items-center h-full mt-5 md:mt-20 flex-col">
-        {/* <p className="mb-4 text-gray-700 font-bold">Please fill out this form to continue your transport booking</p> */}
         <SmallFormTransport />
       </div>
     );
@@ -44,28 +44,25 @@ const TransportMore = ({ bookedTransport, goBack,}) => {
 
       {/* Transport Info */}
       <div className="flex flex-col sm:flex-row items-center mb-4 w-full">
-        {/* Transport Image */}
-        <img
-          src={bookedTransport.image}
-          // alt={bookedTransport.companyName}
-          className="w-[150px] h-[150px] object-cover rounded-lg mb-4 sm:mb-0 sm:mr-6"
-        />
-        {/* Transport Details */}
-        <div className=" w-full">
-      <ul className="text-sm text-gray-700 text-left space-y-1">
-      <p><strong>Transport Service:</strong> {bookedTransport.transportService}</p>
-      <p><strong>Transport Type:</strong> {bookedTransport.transportType}</p>
-      <p><strong>Vehicle:</strong> {bookedTransport.carType}</p>
-      <p><strong>Seats:</strong> {bookedTransport.seats}</p>
-      <p><strong>Pickup Location:</strong> {bookedTransport.pickupLocation}</p>
-      <p><strong>Drop-off Location:</strong> {bookedTransport.dropoffLocation}</p>
-      <p><strong>Pickup Date:</strong> {bookedTransport.pickupDate?.format("YYYY-MM-DD")}</p>
-      <p><strong>Pickup Time:</strong> {bookedTransport.pickupTime?.format("HH:mm")}</p>
-      <p><strong>Rent Time:</strong> {bookedTransport.rentTime}</p>
-    {/* <li><strong>Drop-off Date & Time:</strong> {bookedTransport.dropoffDate?.format?.("YYYY-MM-DD") || "-"} at {bookedTransport.dropoffTime?.format?.("HH:mm") || "-"}</li> */}
-  </ul>
-</div>
+        {/* Transport Icon */}
+        <div className="text-blue-500 text-[80px] mb-4 sm:mb-0 sm:mr-6">
+          <CarOutlined />
+        </div>
 
+        {/* Transport Details */}
+        <div className="w-full">
+          <ul className="text-sm text-gray-700 text-left space-y-1">
+            <p><strong className="text-blue-400">Transport Service:</strong> {bookedTransport.transportService}</p>
+            <p><strong className="text-blue-400">Transport Type:</strong> {bookedTransport.transportType}</p>
+            <p><strong className="text-blue-400">Vehicle:</strong> {bookedTransport.carType}</p>
+            <p><strong className="text-blue-400">Seats:</strong> {bookedTransport.seats} seats</p>
+            <p><strong className="text-blue-400">Pickup Location:</strong> {bookedTransport.pickupLocation}</p>
+            <p><strong className="text-blue-400">Drop-off Location:</strong> {bookedTransport.dropoffLocation}</p>
+            <p><strong className="text-blue-400">Pickup Date:</strong> {bookedTransport.pickupDate?.format("YYYY-MM-DD")}</p>
+            <p><strong className="text-blue-400">Pickup Time:</strong> {bookedTransport.pickupTime?.format("HH:mm")}</p>
+            <p><strong className="text-blue-400">Rent Time:</strong> {bookedTransport.rentTime}</p>
+          </ul>
+        </div>
       </div>
 
       {/* Continue Button */}
