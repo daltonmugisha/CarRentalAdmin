@@ -56,6 +56,8 @@ import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
 import Navbar from "./components/navbar";
 import LiveChatButton from "./components/LiveChatButton";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 // import Header from "./components/header";
 
 
@@ -71,13 +73,12 @@ function App() {
   const hideNavbarRoutes = ["/Adminpage", "/loginform"];
   const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
   return (
-    
-      
         <div className="bg-white min-h-screen text-center text-white">
         {shouldShowNavbar && <Navbar />}{/* Conditionally render the Navbar */}
           <Routes>
             <Route path="/" element={
               <>
+              <ToastContainer position="top-right" autoClose={3000}  />
                 <LiveChatButton/>
                 <FirstHome />
                 <Services />

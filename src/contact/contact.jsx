@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
-import Swal from "sweetalert2";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -18,7 +18,6 @@ const ContactUs = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -28,18 +27,8 @@ const ContactUs = () => {
         formData
       );
 
-     
-
       if (response.status === 200 || response.status === 201) {
-        Swal.fire({
-          icon: "success",
-          title: "Message Sent!",
-          text: "Thank you for contacting us. We'll get back to you soon.",
-          timer: 2500,
-          showConfirmButton: false,
-        });
-
-        // Reset form
+        toast.success("Message sent! We’ll get back to you shortly.");
         setFormData({
           name: "",
           email: "",
@@ -49,19 +38,11 @@ const ContactUs = () => {
           message: "",
         });
       } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops!",
-          text: "Something went wrong. Please try again.",
-        });
+        toast.error("Something went wrong. Please try again.");
       }
     } catch (error) {
       console.error("Error submitting comment:", error);
-      Swal.fire({
-        icon: "error",
-        title: "Submission Failed",
-        text: "There was an error sending your message. Try again later.",
-      });
+      toast.error("Submission failed. Try again later.");
     }
   };
 
@@ -73,6 +54,7 @@ const ContactUs = () => {
       viewport={{ once: true }}
       className="w-full flex flex-col lg:flex-row items-center justify-center p-6 sm:p-8 bg-white min-h-screen "
     >
+      {/* FORM SECTION */}
       <div className="w-full lg:w-1/2 flex flex-col items-center relative px-4 sm:px-6 lg:px-12">
         <form
           className="bg-white p-6 sm:p-8 border border-gray-200 shadow-lg rounded-lg w-full max-w-4xl relative z-0"
@@ -81,6 +63,7 @@ const ContactUs = () => {
           <h3 className="text-lg sm:text-xl mb-10 font-bold text-gray-700">
             Contact Us
           </h3>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <input
               type="text"
@@ -92,7 +75,6 @@ const ContactUs = () => {
               className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
               required
             />
-
             <input
               type="email"
               name="email"
@@ -116,7 +98,6 @@ const ContactUs = () => {
               className="border-b border-gray-500 focus:outline-none focus:border-gray-200 py-2 w-full placeholder:text-gray-400 text-gray-700"
               required
             />
-
             <input
               type="tel"
               name="whatsapp_number"
@@ -169,7 +150,7 @@ const ContactUs = () => {
         </form>
       </div>
 
-      {/* Contact Info Section */}
+      {/* CONTACT INFO SECTION */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-12 mt-8 lg:mt-0">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent inline-block">
           <span className="text-gray-700">Get in To</span>uch with Us

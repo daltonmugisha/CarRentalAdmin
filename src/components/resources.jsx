@@ -3,37 +3,40 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
-
-const blogPosts = [
-  {
-    id: 1,
-    image: "../assets/images/invest.jpg",
-    title: "Top Investment Opportunities in Rwanda",
-    description: "Discover the most promising investment sectors in Rwanda and how you can tap into them.",
-    route: "/blog-investment",
-  },
-  {
-    id: 2,
-    image: "../assets/images/tu.jpg",
-    title: "Travel Tips for First-Time Visitors",
-    description: "Essential travel tips to make your first visit to Rwanda smooth and enjoyable.",
-    route: "/blog-travel-tips",
-  },
-  {
-    id: 3,
-    image: "../assets/images/kg1.jpg",
-    title: "How to Start a Business in Rwanda as a Foreigner",
-    description: "A guide on the legal requirements, opportunities, and steps to establish a business in Rwanda.",
-    route: "/blog-business",
-  },
-];
+import axios from "axios";
 
 export default function Blog() {
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-out", once: true });
+    fetchBlogs();
   }, []);
+
+  const fetchBlogs = async () => {
+    try {
+      const response = await axios.get(
+        "http://localhost:8080/bonetProject/backend/public/blogs"
+      );
+
+      console.log("API Response:", response.data);
+
+      // Ensure response is an array or has a blogs array
+      const blogArray = Array.isArray(response.data.data)
+        ? response.data.data
+        : response.data.data || [];
+
+      setBlogs(blogArray);
+    } catch (err) {
+      setError("Failed to load blogs. Please try again later.");
+      console.error("Error fetching blogs:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <motion.section
@@ -53,9 +56,23 @@ export default function Blog() {
         </h1>
       </div>
 
+      {/* Loading & Error States */}
+      {loading && (
+        <p className="text-center text-gray-600">Loading blogs...</p>
+      )}
+      {error && (
+        <p className="text-center text-red-500 font-semibold">{error}</p>
+      )}
+      {!loading && blogs.length === 0 && !error && (
+        <p className="text-center text-gray-500">No blog posts available.</p>
+      )}
+
       {/* Blog Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-down">
-        {blogPosts.map((post) => (
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        data-aos="fade-down"
+      >
+        {blogs.map((post) => (
           <motion.div
             key={post.id}
             className="bg-white shadow-lg rounded-lg border border-gray-200 overflow-hidden cursor-pointer"
@@ -64,14 +81,18 @@ export default function Blog() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <img src={post.image} alt={post.title} className="w-full h-48 object-cover" />
+            <img
+              src={`http://localhost:8080/bonetProject/backend/src/uploads/${post.image}`}
+              alt={post.title}
+              className="w-full h-48 object-cover"
+            />
             <div className="p-6">
               <h3 className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {post.title}
               </h3>
               <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
               <motion.button
-                onClick={() => navigate(post.route)}
+                onClick={() => navigate(`/blog/${post.id}`)}
                 className="text-sm mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
               >
                 Read More
