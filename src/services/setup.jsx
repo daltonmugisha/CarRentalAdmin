@@ -51,10 +51,10 @@ const investmentServices = [
 export default function InvestmentBusinessSetup() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
+    fullnames: "",
     email: "",
-    contact: "",
-    description: "",
+    phone_number: "",
+    service_description: "",
   });
 
   const handleChange = (e) => {
@@ -62,8 +62,8 @@ export default function InvestmentBusinessSetup() {
   };
 
   const handleSubmit = async () => {
-    const { name, email, contact, description } = formData;
-    if (!name || !email || !contact || !description) {
+    const { fullnames, email, phone_number, service_description} = formData;
+    if (!fullnames || !email || !phone_number || !service_description) {
       toast.error("Please fill out all fields.");
       return;
     }
@@ -77,7 +77,7 @@ export default function InvestmentBusinessSetup() {
 
       if (res.ok) {
         toast.success("Submitted successfully!");
-        setFormData({ name: "", email: "", contact: "", description: "" });
+        setFormData({ fullnames: "", email: "", phone_number: "", service_description: "" });
         setIsPopupOpen(false);
       } else {
         toast.error("Submission failed. Try again!");
@@ -172,8 +172,8 @@ export default function InvestmentBusinessSetup() {
             </p>
             <input
               type="text"
-              name="name"
-              value={formData.name}
+              name="fullnames"
+              value={formData.fullnames}
               onChange={handleChange}
               placeholder="Full Names"
               className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
@@ -188,15 +188,15 @@ export default function InvestmentBusinessSetup() {
             />
             <input
               type="text"
-              name="contact"
-              value={formData.contact}
+              name="phone_number"
+              value={formData.phone_number}
               onChange={handleChange}
               placeholder="Contact Number"
               className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
             />
             <textarea
-              name="description"
-              value={formData.description}
+              name="service_description"
+              value={formData.service_description}
               onChange={handleChange}
               placeholder="Write the full description of the service you want"
               className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"

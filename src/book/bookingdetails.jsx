@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import BookingOverlay from "./lasthotel";
 
 const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDate, setCheckOutDate, setOpen, checked1, setChecked1, checked2, setChecked2 }) => {
-  const [isOpen, setIsOpen] = useState(false); // Controls the dropdown visibility
+  const [isOpen, setIsOpen] = useState(false); 
   const [adults, setAdults] = useState(0);
   const [children, setChildren] = useState(0);
   const [rooms, setRooms] = useState(0);
@@ -27,7 +27,7 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
 
   return (
       <div className="justify-center items-center grid grid-cols-1 md:grid-cols-2 gap-6 ">
-        <div className="space-y-6">
+        <div className="space-y-1">
           <div className="p-4 border border-gray-300 rounded-lg shadow-lg bg-white">
             <h2 className="text-1xl font-semibold mb-4 bg-clip-text text-transparent bg-[#188bff]">Select Booking Dates</h2>
             <input
@@ -135,14 +135,14 @@ const BookingDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckInDa
             <div className="flex space-x-4">
   <button
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white  px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Check booking</span>
   </button>
 
   <button
     onClick={handleContinueClick}
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white  px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Complete booking</span>
   </button>
 </div>

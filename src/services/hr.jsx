@@ -36,7 +36,7 @@ export default function HRAdminSupport() {
   const [formData, setFormData] = useState({
     fullnames: '',
     email: '',
-    contact_number: '',
+    phone_number: '',
     service_description: ''
   });
 
@@ -48,26 +48,29 @@ export default function HRAdminSupport() {
   };
 
   const handleSubmit = async () => {
-    const { fullnames, email, contact_number, service_description } = formData;
+    const { fullnames, email, phone_number, service_description } = formData;
 
-    if (!fullnames || !email || !contact_number || !service_description) {
+    if (!fullnames || !email || !phone_number || !service_description) {
       toast.error("Please fill in all fields!");
       return;
     }
 
     try {
+      
       const response = await axios.post("http://localhost:8080/bonetProject/backend/public/hrsupport", formData);
 
       console.log(response)
+
       if (response.status === 200 || response.status === 201) {
         toast.success("Request submitted successfully!");
-        setIsPopupOpen(false);
+        
         setFormData({
           fullnames: '',
           email: '',
           contact_number: '',
           service_description: ''
         });
+        setIsPopupOpen(false);
       } else {
         toast.error("Something went wrong. Please try again.");
       }
@@ -143,10 +146,10 @@ export default function HRAdminSupport() {
             />
             <input
               type="text"
-              name="contact_number"
-              value={formData.contact_number}
+              name="phone_number"
+              value={formData.phone_number}
               onChange={handleChange}
-              placeholder="Contact Number"
+              placeholder="Phone Number"
               className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder:text-[13px] mb-3"
             />
             <textarea

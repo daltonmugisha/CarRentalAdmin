@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -27,7 +28,9 @@ const ContactUs = () => {
         formData
       );
 
-      if (response.status === 200 || response.status === 201) {
+    
+
+      if (response.data.id) {
         toast.success("Message sent! We’ll get back to you shortly.");
         setFormData({
           name: "",
@@ -210,6 +213,7 @@ const ContactUs = () => {
           </div>
         </div>
       </div>
+      <ToastContainer />
     </motion.div>
   );
 };
