@@ -1,6 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import FirstHome from "./components/firsthome";
-// import Navbar from "./components/navbar";
 import Testimonials from "./components/reviews";
 import Services from "./components/services";
 import TrustedCompanies from "./components/company";
@@ -56,17 +55,8 @@ import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
 import Navbar from "./components/navbar";
 import LiveChatButton from "./components/LiveChatButton";
-// import Header from "./components/header";
-
-
-
-//contxt
-// import { HotelProvider } from './context/HotelContext'; // Import provider
-// import HotelCard from './book/HotelCard'; // Import component
-
 
 function App() {
-  // const location = useLocation();
   const location = useLocation();
   const hideNavbarRoutes = ["/Adminpage", "/loginform"];
   const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
@@ -82,20 +72,23 @@ function App() {
                 <FirstHome />
                 <Services />
                 <WhyChooseBonet/>
-                <PartnerLogos /><Testimonials />
+                <PartnerLogos />
+                <Testimonials />
                 <NewExperience/>
                 {/* <CTASection/> */}
                 <Gallery/>
                 <GreatSoftware />
                 {/* <DesignDevelopmentApproach /> */}
                 <FeaturedResources />
-                <FAQ /><SuperFooter />
+                <FAQ />
+                <SuperFooter />
           
               </>
             } />
             <Route path="/about-us" element={
               <>
-                <FirstService /><MissionVisionComponent />
+                <FirstService />
+                <MissionVisionComponent />
                 <WhyChooseBonet/>
                 {/* <ExperienceComponent /> */}
                 <NewExperience/>
@@ -108,10 +101,13 @@ function App() {
             } />
             <Route path="/services" element={
               <>
-                <FirstService /><ServicesPage /><WhyChooseBonet/>
+                <FirstService />
+                <ServicesPage />
+                <WhyChooseBonet/>
                 <Gallery/>
                 <FAQ />
-                <SuperFooter /><LiveChatButton/>
+                <SuperFooter />
+                <LiveChatButton/>
 
               </>
             } />

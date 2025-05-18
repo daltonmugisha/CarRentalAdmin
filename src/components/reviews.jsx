@@ -1,74 +1,67 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { FaQuoteLeft, FaQuoteRight, FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 const testimonials = [
   { 
-    "id": 1, 
-    "name": "Jeanne Uwase", 
-    "job": "Software Developer", 
-    "image": "/assets/images/alice.webp", 
-    "review": "This booking system has helped me manage my appointments more efficiently. I no longer miss client meetings, and the reminders are so helpful. It’s a game-changer for my work!" 
+    id: 1, 
+    name: "Jeanne Uwase", 
+    job: "Software Developer", 
+    image: "/assets/images/alice.webp" 
   },
   { 
-    "id": 2, 
-    "name": "Patricia Mukamurigo", 
-    "job": "Founder, Beauty Glow", 
-    "image": "/assets/images/rev4.webp", 
-    "review": "The booking system has made managing client appointments so much easier. It's streamlined my scheduling and made it much more convenient for clients. I can’t imagine running my business without it!" 
+    id: 2, 
+    name: "Patricia Mukamurigo", 
+    job: "Founder, Beauty Glow", 
+    image: "/assets/images/rev4.webp" 
   },
   { 
-    "id": 3, 
-    "name": "Eric Niyonzima", 
-    "job": "CTO", 
-    "image": "/assets/images/david.jpg", 
-    "review": "This system has transformed the way we manage bookings in our company. It’s automated, reliable, and keeps everyone on track. It’s made a huge difference for our productivity." 
+    id: 3, 
+    name: "Eric Niyonzima", 
+    job: "CTO", 
+    image: "/assets/images/david.jpg" 
   },
   { 
-    "id": 4, 
-    "name": "Amina Nyiransengimana", 
-    "job": "Marketing Manager", 
-    "image": "/assets/images/rev5.webp", 
-    "review": "Since implementing this booking system, our customer engagement has skyrocketed. Automated reminders and easy scheduling have made our business operations smoother and our clients happier!" 
+    id: 4, 
+    name: "Amina Nyiransengimana", 
+    job: "Marketing Manager", 
+    image: "/assets/images/rev5.webp" 
   },
   { 
-    "id": 5, 
-    "name": "Jean-Claude Habimana", 
-    "job": "Entrepreneur", 
-    "image": "/assets/images/jean.webp", 
-    "review": "This booking platform has been a game-changer for my business. Customers can book their appointments at their convenience, and I can manage them all in one place. It’s saved me so much time!" 
+    id: 5, 
+    name: "Jean-Claude Habimana", 
+    job: "Entrepreneur", 
+    image: "/assets/images/jean.webp" 
   },
   { 
-    "id": 6, 
-    "name": "Samuel Nkurunziza", 
-    "job": "Entrepreneur", 
-    "image": "/assets/images/1.jpg", 
-    "review": "I used to struggle with manual appointment scheduling, but this system has made everything seamless. Clients love the ease of booking, and I can focus on delivering great service." 
+    id: 6, 
+    name: "Samuel Nkurunziza", 
+    job: "Entrepreneur", 
+    image: "/assets/images/1.jpg" 
   },
   { 
-    "id": 7, 
-    "name": "Diane Uwimana", 
-    "job": "Project Manager", 
-    "image": "/assets/images/diana1.webp", 
-    "review": "This system has taken my business to the next level. Clients love the easy booking process, and I’ve been able to save a lot of time. The automatic reminders are particularly useful!" 
+    id: 7, 
+    name: "Diane Uwimana", 
+    job: "Project Manager", 
+    image: "/assets/images/diana1.webp" 
   },
   { 
-    "id": 8, 
-    "name": "Moses Mugenzi", 
-    "job": "Operations Manager", 
-    "image": "/assets/images/rev6.jpg", 
-    "review": "I can’t believe how much easier my job has become with this system. Clients can book online, and everything is automatically updated. It’s an essential tool for any business." 
+    id: 8, 
+    name: "Moses Mugenzi", 
+    job: "Operations Manager", 
+    image: "/assets/images/rev6.jpg" 
   },
   { 
-    "id": 9, 
-    "name": "Solange Ingabire", 
-    "job": "Customer Relations", 
-    "image": "/assets/images/solange.jpg", 
-    "review": "The booking system has made my work so much easier. Clients can book and reschedule with ease, and I can focus on delivering great customer service without worrying about missed appointments." 
+    id: 9, 
+    name: "Solange Ingabire", 
+    job: "Customer Relations", 
+    image: "/assets/images/solange.jpg" 
   }
 ];
 
 function Testimonials() {
+  const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(testimonials[0]);
 
@@ -94,7 +87,8 @@ function Testimonials() {
     >
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Personal<span className="font-bold bg-[#188bff] bg-clip-text text-transparent"> Reviews</span>
+        {t("testimonials.sectionTitle").split(" ")[0]}
+        <span className="font-bold bg-[#188bff] bg-clip-text text-transparent"> {t("testimonials.sectionTitle").split(" ")[1]}</span>
       </h2>
       
       <motion.div 
@@ -104,7 +98,7 @@ function Testimonials() {
         className="flex items-center justify-center mt-4 text-gray-600 mb-10"
       >
         <FaQuoteLeft className="text-[#62b1ff] text-2xl" />
-        <p className="px-4 max-w-xs">{selected.review}</p>
+        <p className="px-4 max-w-xs">{t(`testimonials.reviews.${selected.id - 1}`)}</p>
         <FaQuoteRight className="text-[#62b1ff] text-2xl" />
       </motion.div>
 

@@ -4,46 +4,14 @@ import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useNavigate } from "react-router-dom";
-
-const faqs = [
-  {
-    question: "What is Bonet Elite Services?",
-    answer: "Bonet Elite Services is a premium business, travel, and investment solutions provider in Rwanda. We help entrepreneurs, investors, and travelers navigate Rwanda with ease by offering company registration, licensing, executive travel, and luxury accommodations."
-  },
-  {
-    question: "What makes Bonet Elite Services different?",
-    answer: "We offer a one-stop solution for business setup, investment consulting, executive travel, and serviced apartments. With our strong local expertise and connections, we ensure fast and hassle-free services for our clients."
-  },
-  {
-    question: "How long does it take to register a business in Rwanda?",
-    answer: "Business registration with the Rwanda Development Board (RDB) can take as little as 24 hours, but the complete process, including licensing and tax registration, may take 2-5 days, depending on the business type."
-  },
-  {
-    question: "What documents are required for company registration?",
-    answer: [
-      "• Valid passport or national ID",
-      "• Company name and structure",
-      "• Business objectives and address",
-      "• Shareholder and director details"
-    ].join("\n")
-  },
-  {
-    question: "Can you help obtain an investment certificate?",
-    answer: "Yes! We assist investors in securing an investment certificate from RDB, which provides tax incentives, work permits, and other benefits."
-  },
-  {
-    question: "Do you offer airport pickup and private transport?",
-    answer: "Yes, we provide VIP airport transfers, private chauffeur services, and luxury car rentals for business travelers and tourists."
-  },
-  {
-    question: "Can I book a full travel package through you?",
-    answer: "Absolutely! We offer tailored travel experiences, including hotel bookings, guided tours, and business trip planning."
-  }
-];
+import { useTranslation } from "react-i18next";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const faqs = t("faq.items", { returnObjects: true });
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -62,10 +30,16 @@ export default function FAQ() {
       viewport={{ once: true }}
     >
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-3xl font-bold mb-4 text-center bg-[#188bff] bg-clip-text text-transparent">FAQ</h2>
+      <h2 className="text-3xl font-bold mb-4 text-center bg-[#188bff] bg-clip-text text-transparent">
+        {t("faq.header")}
+      </h2>
       <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
-          <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>
+          <div 
+            key={index} 
+            className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" 
+            onClick={() => toggleFAQ(index)}
+          >
             <div className="flex justify-between items-center">
               <p className="font-bold text-gray-600">{faq.question}</p>
               {openIndex === index ? (
@@ -75,7 +49,7 @@ export default function FAQ() {
               )}
             </div>
             {openIndex === index && (
-              <p className="text-gray-600 mt-2">{faq.answer}</p>
+              <p className="whitespace-pre-line text-gray-600 mt-2">{faq.answer}</p>
             )}
           </div>
         ))}
@@ -83,20 +57,19 @@ export default function FAQ() {
       
       {/* Contact Section */}
       <div className="text-center mt-10" data-aos="fade-up">
-  <div className="flex flex-col items-center gap-4">
-    <p className="text-lg font-semibold text-gray-700">
-      Still Have Questions? Contact Us for Personalized Assistance!
-    </p>
-    <button 
-      onClick={() => navigate('/contact')} 
-      className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-[#188bff] shadow-md hover:scale-105 transition transform duration-300"
-    >
-      <PhoneCall className="text-white" size={20} />
-      Get in Touch
-    </button>
-  </div>
-</div>
-
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-lg font-semibold text-gray-700">
+            {t("faq.contactPrompt")}
+          </p>
+          <button 
+            onClick={() => navigate('/contact')} 
+            className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-[#188bff] shadow-md hover:scale-105 transition transform duration-300"
+          >
+            <PhoneCall className="text-white" size={20} />
+            {t("faq.contactButton")}
+          </button>
+        </div>
+      </div>
     </motion.div>
   );
 }

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { FaQuestionCircle, FaTelegramPlane } from "react-icons/fa";
 import KnowledgeBase from "./knowledge";
+import { useTranslation } from "react-i18next";
 
 const ChatBot = () => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -41,7 +43,7 @@ const ChatBot = () => {
   return (
     <>
       {/* Question Mark Button */}
-      <div className="fixed z-[99999]">
+      <div className="z-[99999]">
         <button
           onClick={handleOpenModal}
           className="bg-blue-400 text-white p-1 rounded-full shadow-lg hover:bg-blue-500 transition duration-300"
@@ -68,9 +70,7 @@ const ChatBot = () => {
               Bonet Elite Service
             </h2>
             <p className="text-gray-700 mt-2">
-              You are about to open an AI customer support chatbot designed
-              specifically for Bonet Elite Service. This chatbot is here to
-              guide you and provide assistance solely related to this service.
+            {t("chatbot.disclaimer")}
             </p>
             <div className="flex items-center mt-4">
               <input
@@ -81,7 +81,7 @@ const ChatBot = () => {
                 onChange={() => setAgreed(!agreed)}
               />
               <label htmlFor="agree" className="text-gray-700 ml-2">
-                I agree to the terms
+              {t("chatbot.agreeTerms")}
               </label>
             </div>
             <button
@@ -93,7 +93,7 @@ const ChatBot = () => {
                   : "bg-gray-400 cursor-not-allowed"
               }`}
             >
-              Continue to Chat
+              {t("chatbot.continue")}
             </button>
           </div>
         </div>
@@ -112,8 +112,8 @@ const ChatBot = () => {
                 />
               </div>
               <div>
-                <p className="text-sm">Chat with customer support</p>
-                <p className="font-bold">Bonet Elite Service Chatbot</p>
+                <p className="text-sm">{t("chatbot.bonetSubtitle")}</p>
+                <p className="font-bold">{t("chatbot.bonetChatbotTitle")}</p>
               </div>
             </div>
             <button
@@ -128,7 +128,7 @@ const ChatBot = () => {
             {!firstMessageSent && (
               <div className="flex justify-center items-center h-full">
                 <p className="text-gray-700 text-lg">
-                  What can I help you with?
+                {t("chatbot.askHelp")}
                 </p>
               </div>
             )}
@@ -163,7 +163,7 @@ const ChatBot = () => {
                style={{ width: "18pc", height: "50px", borderRadius: "20px" }}>
             <input
               type="text"
-              placeholder={firstMessageSent ? "" : "Ask anything"}
+              placeholder={firstMessageSent ? "" : t("chatbot.askPlaceholder")}
               className="flex-1 px-3 py-2 rounded-full text-gray-700 focus:outline-none placeholder-gray-500"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -177,7 +177,7 @@ const ChatBot = () => {
             </button>
           </div>
           <h1 className="text-gray-500 text-center text-xs mb-1 mt-1">
-            Customer Support Chatbot
+          {t("chatbot.customerSupportTitle")}
           </h1>
         </div>
       )}

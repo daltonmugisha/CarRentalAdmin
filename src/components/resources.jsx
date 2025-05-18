@@ -1,39 +1,31 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useTranslation } from "react-i18next";
 
-const blogPosts = [
-  {
-    id: 1,
-    image: "../assets/images/invest.jpg",
-    title: "Top Investment Opportunities in Rwanda",
-    description: "Discover the most promising investment sectors in Rwanda and how you can tap into them.",
-    route: "/blog-investment",
-  },
-  {
-    id: 2,
-    image: "../assets/images/tu.jpg",
-    title: "Travel Tips for First-Time Visitors",
-    description: "Essential travel tips to make your first visit to Rwanda smooth and enjoyable.",
-    route: "/blog-travel-tips",
-  },
-  {
-    id: 3,
-    image: "../assets/images/kg1.jpg",
-    title: "How to Start a Business in Rwanda as a Foreigner",
-    description: "A guide on the legal requirements, opportunities, and steps to establish a business in Rwanda.",
-    route: "/blog-business",
-  },
+import investImg from "/assets/images/invest.jpg";
+import tuImg from "/assets/images/tu.jpg";
+import kg1Img from "/assets/images/kg1.jpg";
+
+const blogPostsRoutes = [
+  "/blog-investment",
+  "/blog-travel-tips",
+  "/blog-business",
 ];
+
+const blogPostsImages = [investImg, tuImg, kg1Img];
 
 export default function Blog() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-out", once: true });
   }, []);
+
+  const posts = t("blog.posts", { returnObjects: true });
 
   return (
     <motion.section
@@ -47,34 +39,34 @@ export default function Blog() {
 
       {/* Header Section */}
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-700">Explore Our</h2>
+        <h2 className="text-3xl font-bold text-gray-700">{t("blog.header.title1")}</h2>
         <h1 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
-          Blog
+          {t("blog.header.title2")}
         </h1>
       </div>
 
       {/* Blog Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-down">
-        {blogPosts.map((post) => (
+        {posts.map((post, index) => (
           <motion.div
-            key={post.id}
+            key={index}
             className="bg-white shadow-lg rounded-lg border border-gray-200 overflow-hidden cursor-pointer"
             initial={{ opacity: 0, y: -50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <img src={post.image} alt={post.title} className="w-full h-48 object-cover" />
+            <img src={blogPostsImages[index]} alt={post.title} className="w-full h-48 object-cover" />
             <div className="p-6">
               <h3 className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {post.title}
               </h3>
               <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
               <motion.button
-                onClick={() => navigate(post.route)}
+                onClick={() => navigate(blogPostsRoutes[index])}
                 className="text-sm mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
               >
-                Read More
+                {post.button}
               </motion.button>
             </div>
           </motion.div>

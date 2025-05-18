@@ -1,50 +1,45 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
-const aiFeatures = [
-  {
-    image: "../assets/images/rdb3.jfif",
-    title: "Business Setup in Rwanda",
-    description:
-      "Discover the step-by-step process of setting up a business in Rwanda, from registration with RDB to understanding tax regulations and investment incentives.",
-    highlight:
-      "Rwanda offers a streamlined business registration process, allowing entrepreneurs to start operations within 24 hours.",
-    link: "/blog-business",
-  },
-  {
-    image: "../assets/images/luxury.jpg",
-    profile: "../assets/images/luxury.jpg",
-    name: "Alice Uwimana",
-    title: "Luxury Services in Kigali.",
-    description:
-      "Explore essential travel tips, from visa requirements to cultural etiquette, must-visit destinations, and the best times to visit Rwanda.",
-    highlight:
-      "Rwanda is one of the safest travel destinations in Africa, offering breathtaking landscapes and a welcoming culture.",
-    link: "/blog-travel-tips",
-  },
-  {
-    image: "../assets/images/vision.jpg",
-    profile: "../assets/images/david.jpg",
-    name: "David Nkurunziza",
-    title: "Investment in Rwanda",
-    description:
-      "Uncover Rwanda’s most promising investment sectors, including real estate, agriculture, ICT, and tourism, with insights on potential returns and government support.",
-    highlight:
-      "Rwanda's economic growth and investor-friendly policies make it a top choice for foreign investments in Africa.",
-    link: "/blog-investment",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const AiSolutions = () => {
+  const { t } = useTranslation();
+
+  const aiFeatures = [
+    {
+      image: "../assets/images/rdb3.jfif",
+      title: t("aisolutions.feature1.title"),
+      description: t("aisolutions.feature1.description"),
+      highlight: t("aisolutions.feature1.highlight"),
+      link: "/blog-business",
+    },
+    {
+      image: "../assets/images/luxury.jpg",
+      title: t("aisolutions.feature2.title"),
+      description: t("aisolutions.feature2.description"),
+      highlight: t("aisolutions.feature2.highlight"),
+      link: "/blog-travel-tips",
+    },
+    {
+      image: "../assets/images/vision.jpg",
+      title: t("aisolutions.feature3.title"),
+      description: t("aisolutions.feature3.description"),
+      highlight: t("aisolutions.feature3.highlight"),
+      link: "/blog-investment",
+    },
+  ];
+
   return (
     <section className="max-w-6xl mx-auto py-12 px-6">
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Explore Rwanda with <span className="bg-[#188bff] bg-clip-text text-transparent">
+        {t("aisolutions.title").split("Bonet Elite Service")[0]}
+        <span className="text-[#188bff]">
           Bonet Elite Service
         </span>
       </h2>
+
       <div className="space-y-10">
         {aiFeatures.map((feature, index) => (
           <motion.div
@@ -60,10 +55,13 @@ const AiSolutions = () => {
             <img
               src={feature.image}
               alt={feature.title}
-              className="w-full md:w-1/2 h-70 rounded-lg object-cover"
+              className="w-full md:w-1/2 h-64 rounded-lg object-cover"
             />
             <div className="md:w-1/2 text-center md:text-left">
-              <h4 className="font-semibold mb-2 bg-[#188bff] bg-clip-text text-transparent" style={{ fontSize: "20px" }}>
+              <h4
+                className="font-semibold mb-2 text-[#188bff]"
+                style={{ fontSize: "20px" }}
+              >
                 {feature.title}
               </h4>
               <p className="text-[#2D3748] mb-2" style={{ fontSize: "14px" }}>
@@ -71,12 +69,18 @@ const AiSolutions = () => {
               </p>
               <div className="flex items-start gap-3 mt-4">
                 <div className="w-1 h-full bg-gradient-to-b from-[#57007B] to-[#F76680]"></div>
-                <p className="italic text-gray-600 bg-[#188bff] bg-clip-text text-transparent" style={{ fontSize: "13px" }}>
+                <p
+                  className="italic text-[#188bff]"
+                  style={{ fontSize: "13px" }}
+                >
                   "{feature.highlight}"
                 </p>
               </div>
-              <Link to={feature.link} className="bg-[#62b1ff] bg-clip-text text-transparent font-semibold hover:underline mt-4 inline-block">
-                Learn more →
+              <Link
+                to={feature.link}
+                className="text-[#188bff] font-semibold hover:underline mt-4 inline-block"
+              >
+                {t("aisolutions.learnMore")}
               </Link>
             </div>
           </motion.div>
