@@ -58,6 +58,8 @@ import Navbar from "./components/navbar";
 import LiveChatButton from "./components/LiveChatButton";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import ClientChat from "./clientChat";
+import BlogDetail from "./blogDetail";
 // import Header from "./components/header";
 
 
@@ -92,6 +94,14 @@ function App() {
                 <FeaturedResources />
                 <FAQ /><SuperFooter />
           
+              </>
+            } />
+            <Route path="/blog/:title" element={
+              <>
+              <FirstService />
+              <BlogDetail />
+              <LiveChatButton/>
+              <SuperFooter />
               </>
             } />
             <Route path="/about-us" element={
@@ -244,6 +254,10 @@ function App() {
             <LiveChatButton/>
 
               </>
+            } />
+
+            <Route path='/chat' element={
+              <ClientChat />
             } />
           </Routes>
         </div>

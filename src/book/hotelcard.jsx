@@ -21,8 +21,9 @@ const HotelCard = () => {
 
   const fetchHotels = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/bonetProject/backend/public/hotels');
-      setHotels(response.data);
+      const response = await axios.get("http://localhost:8080/bonetProject/backend/public/hotels");
+      setHotels(response.data.hotels);
+      // console.log(response.data.hotels);
     } catch (err) {
       setError('Failed to fetch hotels');
     } finally {

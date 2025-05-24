@@ -83,17 +83,17 @@ export default function Blog() {
           >
             <img
               src={`http://localhost:8080/bonetProject/backend/src/uploads/${post.image}`}
-              alt={post.title}
+              alt={'image not displaying'}
               className="w-full h-48 object-cover"
             />
             <div className="p-6">
               <h3 className="text-lg font-semibold bg-[#188bff] bg-clip-text text-transparent">
                 {post.title}
               </h3>
-              <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
+              <p className="text-gray-600 mt-2 text-sm">{post.quote}</p>
               <motion.button
-                onClick={() => navigate(`/blog/${post.id}`)}
-                className="text-sm mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
+                onClick={() => navigate(`/blog/${post.title}`)}
+                className="mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
               >
                 Read More
               </motion.button>

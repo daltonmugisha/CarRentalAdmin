@@ -22,7 +22,7 @@ const ApartmentCard = () => {
   const fetchApartments = async () => {
     try {
       const response = await axios.get('http://localhost:8080/bonetProject/backend/public/hotels');
-      setApartments(response.data);
+      setApartments(response.data.apartments);
     } catch (err) {
       setError('Failed to fetch apartments');
     } finally {
