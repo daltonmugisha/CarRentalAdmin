@@ -5,6 +5,7 @@ import { FaTelegramPlane } from "react-icons/fa";
 import axios from "axios";
 
 const LiveChatButton = () => {
+  const { t } = useTranslation();
   const [showText, setShowText] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [showChat, setShowChat] = useState(false);
@@ -110,7 +111,7 @@ const LiveChatButton = () => {
                 exit={{ x: -10, opacity: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                Live Chat
+                {t("liveChat.button")}
               </motion.span>
             </motion.span>
           )}
@@ -142,7 +143,7 @@ const LiveChatButton = () => {
               onClick={() => { setIsOpen(false); setShowChat(true); }}
               className={`mt-4 px-4 py-2 rounded text-white ${agreed ? "bg-blue-600 hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}
             >
-              Continue to Live Chat
+              {t("liveChat.continue")}
             </button>
           </div>
         </div>

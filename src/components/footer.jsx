@@ -4,12 +4,15 @@ import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
-  const [faqs, setFaqs] = useState([]);
+  // const [faqs, setFaqs] = useState([]);
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const faqs = t("faq.items", { returnObjects: true });
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -42,7 +45,11 @@ export default function FAQ() {
 
       <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
-          <div key={index} className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" onClick={() => toggleFAQ(index)}>
+          <div 
+            key={index} 
+            className="border rounded-lg p-4 shadow-md bg-white cursor-pointer" 
+            onClick={() => toggleFAQ(index)}
+          >
             <div className="flex justify-between items-center">
               <p className="font-bold text-gray-600">{faq.question}</p>
               {openIndex === index ? (
@@ -52,7 +59,7 @@ export default function FAQ() {
               )}
             </div>
             {openIndex === index && (
-              <p className="text-gray-600 mt-2">{faq.answer}</p>
+              <p className="whitespace-pre-line text-gray-600 mt-2">{faq.answer}</p>
             )}
           </div>
         ))}
@@ -62,7 +69,7 @@ export default function FAQ() {
       <div className="text-center mt-10" data-aos="fade-up">
         <div className="flex flex-col items-center gap-4">
           <p className="text-lg font-semibold text-gray-700">
-            Still Have Questions? Contact Us for Personalized Assistance!
+            {t("faq.contactPrompt")}
           </p>
           <button 
             onClick={() => navigate('/contact')} 

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const FirstService = () => {
-  const fullText = "Welcome To Bonet Elite Services";
+  const { t } = useTranslation();
+  const fullText = t("home.welcomeText");
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [index, setIndex] = useState(0);
@@ -29,7 +31,7 @@ const FirstService = () => {
     }
 
     return () => clearTimeout(timer);
-  }, [index, isDeleting]);
+  }, [index, isDeleting, fullText]);
 
   return (
     <motion.div
@@ -39,32 +41,15 @@ const FirstService = () => {
       viewport={{ once: true }}
       className="relative w-full h-[70vh] bg-cover bg-center overflow-hidden"
       style={{ backgroundImage: "url('/image/2.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
-      >
+    >
       <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
-      <h1 className="font-lobster text-5xl h-[190px] sm:text-5xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[300px] leading-tight">
+        <h1 className="font-lobster text-5xl max-w-[400px] h-[190px] sm:text-7xl font-bold bg-[#188bff] bg-clip-text text-transparent sm:max-w-[700px] leading-tight">
           {text}
         </h1>
         <p className="text-2xl text-gray-200 mt-4 max-w-2xl">
-          Your Trusted Partner for Travel, Business & Investment in Rwanda
+          {t("home.tagline")}
         </p>
       </div>
-      {/* <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, index) => (
-          <motion.div
-            key={index}
-            initial={{ scale: 0, y: 100, rotate: 0, opacity: 0 }}
-            animate={{ scale: 1.3, y: -window.innerHeight, rotate: 360, opacity: 1 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
-            className="absolute w-8 h-8 border-2 border-transparent rounded-full"
-            style={{
-              borderImage: "linear-gradient(to right, #57007B, #F76680) 1",
-              top: "100%",
-              left: `${(index % 10) * 10 + 5}%`,
-              background: "transparent",
-            }}
-          />
-        ))}
-      </div> */}
     </motion.div>
   );
 };

@@ -1,15 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import axios from "axios";
 
+const blogPostsImages = [investImg, tuImg, kg1Img];
+
 export default function Blog() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-out", once: true });
@@ -50,9 +53,9 @@ export default function Blog() {
 
       {/* Header Section */}
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-700">Explore Our</h2>
+        <h2 className="text-3xl font-bold text-gray-700">{t("blog.header.title1")}</h2>
         <h1 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent">
-          Blog
+          {t("blog.header.title2")}
         </h1>
       </div>
 
@@ -74,7 +77,7 @@ export default function Blog() {
       >
         {blogs.map((post) => (
           <motion.div
-            key={post.id}
+            key={index}
             className="bg-white shadow-lg rounded-lg border border-gray-200 overflow-hidden cursor-pointer"
             initial={{ opacity: 0, y: -50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +98,7 @@ export default function Blog() {
                 onClick={() => navigate(`/blog/${post.title}`)}
                 className="mt-4 w-full py-2 text-lg font-semibold rounded-lg text-white bg-[#188bff] hover:shadow-md transition duration-300"
               >
-                Read More
+                {post.button}
               </motion.button>
             </div>
           </motion.div>

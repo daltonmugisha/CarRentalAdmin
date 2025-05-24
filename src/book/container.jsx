@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+
 import HotelCard from "./hotelcard";
 import HotelMore from "./hotelmore";
 import ApartmentCard from "./apartments/apartmentcard";
@@ -11,6 +13,8 @@ import TransportForm from "../tour/tourtransportform";
 
 
 const ContainerWithButtons = () => {
+  const { t } = useTranslation();
+
   const [activeComponent, setActiveComponent] = useState("hotel");
   const [bookedHotel, setBookedHotel] = useState(null);
   const [bookedApartment, setBookedApartment] = useState(null);
@@ -56,6 +60,9 @@ const ContainerWithButtons = () => {
   const goBackFromMobileDetail = () => {
     setShowDetailsMobile(false);
   };
+
+  // List of keys for menu buttons
+  const menuKeys = ["hotel", "apartments", "transport", "tour"];
 
   return (
     <div className="flex flex-col sm:flex-row h-screen overflow-hidden">

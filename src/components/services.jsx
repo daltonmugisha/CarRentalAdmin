@@ -1,64 +1,51 @@
 import { useState } from "react";
 import { FaHotel, FaBriefcase, FaHandshake, FaUsers } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
-const services = [
-  { 
-    icon: <FaHotel size={24} color="#62b1ff" />, 
-    title: "Travel & Hospitality", 
-    description: "We offer comprehensive travel and hospitality services, including hotel booking, airport transfers, car rentals, and guided tours.",
-    details: "Visit Rwanda with Ease – Book Your VIP Experience Now!",
-    route: "/travel",
-    buttonText: "Book Airport Pickup"
-  },
-  { 
-    icon: <FaHandshake size={24} color="#62b1ff" />, 
-    title: "Investment & Business Setup", 
-    description: "Our experts assist with business registration, licensing, and advisory services.",
-    details: "Start Your Business in Rwanda Today – Let’s Get Started!",
-    route: "/investment",
-    buttonText: "Register My Business"
-  },
-  { 
-    icon: <FaBriefcase size={24} color="#62b1ff" />, 
-    title: "Business Consulting", 
-    description: "We provide professional business consulting services, including business plan development, project planning, and financial audits.",
-    details: "Our goal is to help businesses optimize operations and drive growth.",
-    route: "/consulting",
-    buttonText: "Get Consulting"
-  },
-  { 
-    icon: <FaUsers size={24} color="#62b1ff" />, 
-    title: "HR & Administrative Support", 
-    description: "We offer recruitment services, HR policy development, and employee training programs.",
-    details: "Our HR solutions are designed to enhance workforce efficiency and compliance with industry standards.",
-    route: "/hr-support",
-    buttonText: "HR Solutions"
-  }
+const icons = [
+  <FaHotel size={24} color="#62b1ff" />,
+  <FaHandshake size={24} color="#62b1ff" />,
+  <FaBriefcase size={24} color="#62b1ff" />,
+  <FaUsers size={24} color="#62b1ff" />
 ];
 
 function Services() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [selectedService, setSelectedService] = useState(null);
+
+  // Get services list from translation JSON under "services.list"
+  const services = t("services.list", { returnObjects: true });
 
   return (
     <div className="w-full flex flex-col items-center p-8 min-h-[500px]">
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5" />
       <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
-        Our <span className="bg-[#188bff] bg-clip-text text-transparent">Services</span>
+        {t("services.title", "Our Services").split(" ").map((word, i) => 
+          i === 1 ? (
+            <span key={i} className="bg-[#188bff] bg-clip-text text-transparent">
+              {word}{" "}
+            </span>
+          ) : (
+            word + " "
+          )
+        )}
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[250px] mb-5">
         {services.map((service, index) => (
           <div
             key={index}
-            className={`border p-6 rounded-lg shadow-md w-72 h-auto border-gray-300 transition-all duration-300 cursor-pointer ${selectedService === index ? "border-blue-500 scale-105" : ""}`}
+            className={`border p-6 rounded-lg shadow-md w-72 h-auto border-gray-300 transition-all duration-300 cursor-pointer ${
+              selectedService === index ? "border-blue-500 scale-105" : ""
+            }`}
             onClick={() => setSelectedService(selectedService === index ? null : index)}
           >
             <div className="flex flex-col items-start">
               <div className="p-1 rounded-full bg-[#188bff]">
                 <div className="bg-white p-2 rounded-full flex items-center justify-center">
-                  {service.icon}
+                  {icons[index]}
                 </div>
               </div>
               <h3 className="bg-[#188bff] bg-clip-text text-transparent font-bold mt-3">
@@ -67,7 +54,9 @@ function Services() {
               <p className="text-gray-600 text-sm mt-2">{service.description}</p>
               {selectedService === index && (
                 <>
-                  <p className="text-gray-700 text-sm mt-3 border-t pt-3">{service.details}</p>
+                  <p className="text-gray-700 text-sm mt-3 border-t pt-3">
+                    {service.details}
+                  </p>
                   <div className="flex justify-center w-full mt-3">
                     <button
                       className="text-bold mt-3 bg-[#188bff] text-white px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition-all"

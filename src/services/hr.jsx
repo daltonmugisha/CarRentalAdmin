@@ -103,15 +103,15 @@ export default function HRAdminSupport() {
       <div className="flex flex-col mt-10 md:flex-row items-center justify-center gap-4">
         <button
           onClick={() => setIsPopupOpen(true)}
-          className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+          className="bg-[#188bff] text-white px-6 py-3 rounded-md shadow-lg hover:opacity-90 flex items-center gap-2"
         >
-          <FaPhoneAlt /> Need reliable HR support? We’re here to help
+          <FaPhoneAlt /> {contact.buttonHelp}
         </button>
         <a
           href="https://wa.me/YOUR_WHATSAPP_NUMBER"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
+          className="px-6 py-3 rounded-md bg-[#139320] text-white shadow-lg hover:opacity-90 flex items-center gap-2"
         >
           <img src="../assets/images/white.png" alt="WhatsApp" className="h-6 w-6 mr-2" />
           Quick Contact

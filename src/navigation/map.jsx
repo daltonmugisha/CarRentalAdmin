@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { GoogleMap, useJsApiLoader, Autocomplete, DirectionsRenderer } from "@react-google-maps/api";
 import { motion } from "framer-motion";
 import { FaMapMarkerAlt, FaUser } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const containerStyle = {
   width: "100%",
@@ -13,6 +14,7 @@ const containerStyle = {
 const center = { lat: -1.9577, lng: 30.1127 };
 
 const MapComponent = () => {
+  const { t } = useTranslation();
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: "AIzaSyDBaDarG-S951BPfZoUCScMSe_T_v8M0pE",
     libraries: ["places"],
@@ -117,7 +119,7 @@ const MapComponent = () => {
         {/* Header with "Get Location" and User Icon */}
         <div className="flex justify-between items-center">
           <h2 className="text-2xl font-bold bg-[#188bff] bg-clip-text text-transparent">
-            Get Location
+          {t("locationSecondSection.title")}
           </h2>
           <button
             onClick={getCurrentLocation}
@@ -135,7 +137,7 @@ const MapComponent = () => {
               type="text"
               value={startLocation}
               onChange={(e) => setStartLocation(e.target.value)}
-              placeholder="Starting Point"
+              placeholder={t("locationSecondSection.startingPoint")}
               className="w-full outline-none placeholder-gray-500 text-gray-700"
             />
           </Autocomplete>
@@ -149,7 +151,7 @@ const MapComponent = () => {
               type="text"
               value={endLocation}
               onChange={(e) => setEndLocation(e.target.value)}
-              placeholder="Destination"
+              placeholder={t("locationSecondSection.destination")}
               className="w-full outline-none placeholder-gray-500 text-gray-700"
             />
           </Autocomplete>
@@ -157,10 +159,10 @@ const MapComponent = () => {
 
         {/* Search Button */}
         <button onClick={calculateRoute} className="w-full bg-[#188bff] text-white px-4 py-2 rounded-lg">
-          Search
+        {t("locationSecondSection.search")}
         </button>
 
-        {duration && <p className="text-gray-700 text-center">Estimated Time: {duration}</p>}
+        {duration && <p className="text-gray-700 text-center">{t("locationSecondSection.estimatedTime")}: {duration}</p>}
       </div>
 
       {/* Right Panel (Google Map) */}

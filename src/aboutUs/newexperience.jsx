@@ -1,35 +1,34 @@
 import { FaBuilding, FaUserTie, FaRocket } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 export default function NewExperience() {
+  const { t } = useTranslation();
+
   const features = [
     {
-      title: "One-Stop Business & Investment Hub",
-      description:
-        "From registering companies to facilitating investment opportunities and legal compliance, we offer a centralized platform for all your business needs in Rwanda.",
+      title: t("experience.card1.title"),
+      description: t("experience.card1.description"),
       icon: <FaBuilding className="text-2xl text-[#62b1ff] mr-2" />
     },
     {
-      title: "Tailored VIP & Executive Services",
-      description:
-        "Experience top-tier personalized services—from luxury accommodation and transport to concierge and relocation assistance, designed for elite clients and busy professionals.",
+      title: t("experience.card2.title"),
+      description: t("experience.card2.description"),
       icon: <FaUserTie className="text-2xl text-[#62b1ff] mr-2" />
     },
     {
-      title: "Fast & Hassle-Free Process",
-      description:
-        "We streamline procedures to save you time—ensuring quick, efficient service for everything from business setup to travel arrangements.",
+      title: t("experience.card3.title"),
+      description: t("experience.card3.description"),
       icon: <FaRocket className="text-2xl text-[#62b1ff] mr-2" />
     }
   ];
 
   return (
     <div className="p-6 mt-10">
-      {/* Title */}
       <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent text-center mb-6">
-        <span className="text-gray-700">What Makes</span> Us Different?
+        <span className="text-gray-700">{t("experience.title").split(" ")[0]}</span>{" "}
+        {t("experience.title").split(" ").slice(1).join(" ")}
       </h2>
 
-      {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {features.map((feature, index) => (
           <div

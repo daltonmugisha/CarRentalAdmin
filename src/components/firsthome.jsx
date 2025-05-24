@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const FirstHome = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const fullText = "Welcome To Bonet Elite Services";
+
+  const fullText = t("welcome_message"); // use translation key here
   const [displayText, setDisplayText] = useState("");
   const [deleting, setDeleting] = useState(false);
   const typingSpeed = 100;
@@ -28,7 +31,7 @@ const FirstHome = () => {
     };
     const timeout = setTimeout(handleTyping, deleting ? deletingSpeed : typingSpeed);
     return () => clearTimeout(timeout);
-  }, [displayText, deleting]);
+  }, [displayText, deleting, fullText]);
 
   return (
     <motion.div
@@ -40,36 +43,34 @@ const FirstHome = () => {
       style={{ backgroundImage: "url('/image/1.jpg')" }}
     >
       <div className="absolute inset-0 bg-black/60 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-      <h1 className="font-lobster lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
+        <h1 className="font-lobster lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
           {displayText}
         </h1>
         <p className="font-lobster text-2xl italic text-gray-300 mb-4 md:max-6xl">
-          Your Trusted Partner for Travel, Business & Investment in Rwanda
+          {t("subtitle")}
         </p>
         <p className="text-gray-200 max-w-[30pc]">
-          We simplify your experience in Rwanda by offering tailored travel, business,
-          and investment support. Whether you are a tourist, an entrepreneur, or a foreign 
-          investor, we ensure a smooth and hassle-free journey from arrival to establishment.
+          {t("description")}
         </p>
       </div>
 
-      <motion.button 
+      <motion.button
         initial={{ opacity: 0, y: -50 }}
         animate={{
           opacity: 1,
           y: 0,
           boxShadow: [
-            "0px 0px 0px rgba(87, 0, 123, 0.2)", 
-            "0px 0px 10px rgba(87, 0, 123, 0.5)", 
-            "0px 0px 0px rgba(87, 0, 123, 0.2)"
+            "0px 0px 0px rgba(87, 0, 123, 0.2)",
+            "0px 0px 10px rgba(87, 0, 123, 0.5)",
+            "0px 0px 0px rgba(87, 0, 123, 0.2)",
           ],
         }}
         whileHover={{ scale: 1.05 }}
         className="bg-[#188bff] text-white bottom-[30px] md:bottom-[50px] px-5 py-2 rounded-lg text-base font-medium transition-transform absolute md:left-[150px] left-30 transform -translate-x-1/2 z-20"
         onClick={() => navigate("/bookNow")}
-        style={{ width: '200px' }}
+        style={{ width: "200px" }}
       >
-        Get Started
+        {t("get_started")}
       </motion.button>
     </motion.div>
   );
