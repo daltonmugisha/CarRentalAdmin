@@ -111,7 +111,7 @@ const ChatAi = () => {
       <div className="flex-1 p-3 overflow-y-auto bg-cover bg-center">
         {!firstMessageSent && (
           <div className="text-center text-gray-500 text-lg sm:text-2xl mt-20">
-            What can I help you with?
+            What can I help you with? 
           </div>
         )}
 

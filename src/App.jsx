@@ -55,20 +55,33 @@ import WhyInvest from "./visit/why";
 import BusinessRegistration from "./blogs/busreg";
 import Navbar from "./components/navbar";
 import LiveChatButton from "./components/LiveChatButton";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import ClientChat from "./clientChat";
+import BlogDetail from "./blogDetail";
+import AdvertisementPopup from "./adv";
+// import Header from "./components/header";
+
+
+
+//contxt
+// import { HotelProvider } from './context/HotelContext'; // Import provider
+// import HotelCard from './book/HotelCard'; // Import component
+
 
 function App() {
   const location = useLocation();
   const hideNavbarRoutes = ["/Adminpage", "/loginform"];
   const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
   return (
-    
-      
         <div className="bg-white min-h-screen text-center text-white">
         {shouldShowNavbar && <Navbar />}{/* Conditionally render the Navbar */}
           <Routes>
             <Route path="/" element={
               <>
+              <ToastContainer position="top-right" autoClose={3000}  />
                 <LiveChatButton/>
+                <AdvertisementPopup />
                 <FirstHome />
                 <Services />
                 <WhyChooseBonet/>
@@ -83,6 +96,14 @@ function App() {
                 <FAQ />
                 <SuperFooter />
           
+              </>
+            } />
+            <Route path="/blog/:title" element={
+              <>
+              <FirstService />
+              <BlogDetail />
+              <LiveChatButton/>
+              <SuperFooter />
               </>
             } />
             <Route path="/about-us" element={
@@ -169,14 +190,17 @@ function App() {
 
             <Route path="/business" element={
               <>
-            <FirstService /><Busines/><SuperFooter /><LiveChatButton/>
+            <FirstService />
+            <Busines/><SuperFooter /><LiveChatButton/>
 
               </>
             } />
 
             <Route path="/res-booking" element={
               <>
-            <FirstService /><System/><SuperFooter /><LiveChatButton/>
+            <FirstService />
+            <System/><SuperFooter />
+            <LiveChatButton/>
 
               </>
             } />
@@ -239,6 +263,10 @@ function App() {
             <LiveChatButton/>
 
               </>
+            } />
+
+            <Route path='/chat' element={
+              <ClientChat />
             } />
           </Routes>
         </div>

@@ -1,70 +1,164 @@
-import React from 'react';
-import { Form, Input, Select, DatePicker, Row, Col, Button } from 'antd';
+import React, { useEffect, useState } from "react";
+import {
+  Form,
+  Input,
+  Select,
+  DatePicker,
+  Row,
+  Col,
+  Button,
+  Card,
+  Spin,
+} from "antd";
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const { Option } = Select;
 
-const TransportForm = ({ onFinish }) => {
+const TransportForm = () => {
+  const [form] = Form.useForm();
+  const [ads, setAds] = useState([]);
+  const [loadingAds, setLoadingAds] = useState(true);
+
+  // Fetch advertisements on mount
+  useEffect(() => {
+    const fetchAds = async () => {
+      try {
+        const res = await axios.get("http://localhost:8080/bonetProject/backend/public/advertisements");
+        setAds(res.data.slice(0, 3)); // Take only first 3 ads
+      } catch (err) {
+        console.error("Failed to load advertisements:", err);
+      } finally {
+        setLoadingAds(false);
+      }
+    };
+
+    fetchAds();
+  }, []);
+
+  const onFinish = async (values) => {
+    try {
+      const formattedData = {
+        ...values,
+        datetime: values.datetime ? values.datetime.toISOString() : null,
+      };
+
+      const response = await axios.post(
+        "http://localhost:8080/bonetProject/backend/public/tourTransports",
+        formattedData
+      );
+
+      if (response.status === 200 || response.status === 201) {
+        toast.success("Transport request submitted successfully!");
+        form.resetFields();
+      } else {
+        toast.error("Failed to submit transport request.");
+      }
+    } catch (error) {
+      toast.error("An error occurred while submitting the form.");
+      console.error(error);
+    }
+  };
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-blue-400">Tour Transport</h1>
-      <p className="text-[16px] text-gray-700 mb-10">
-        Please fill out this form to search for the best recommended transport.
-      </p>
-      <Form layout="vertical" className="p-4 bg-white border border-gray-300 rounded-xl shadow-md" onFinish={onFinish}>
-        <Row gutter={24} className="p-5">
-          <Col span={12}>
-            <Form.Item label="Full Name" name="name">
-              <Input placeholder="Enter your name" />
-            </Form.Item>
-          </Col>
-          <Col span={12}>
-            <Form.Item label="Date & Time" name="datetime">
-              <DatePicker showTime className="w-full" />
-            </Form.Item>
-          </Col>
+    <div className="flex flex-col md:flex-row gap-8">
+      {/* Form Section */}
+      <div className="flex-1">
+        <h1 className="text-2xl font-bold text-blue-500 mb-2">Tour Transport</h1>
+        <p className="text-[16px] text-gray-700 mb-6">
+          Please fill out this form to search for the best recommended transport.
+        </p>
 
-          <Col span={12}>
-            <Form.Item label="Pickup Location" name="pickup">
-              <Input placeholder="Where should we pick you?" />
-            </Form.Item>
-          </Col>
-          <Col span={12}>
-            <Form.Item label="Drop-off Location" name="dropoff">
-              <Input placeholder="Where should we drop you?" />
-            </Form.Item>
-          </Col>
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={onFinish}
+          className="bg-white border border-gray-300 rounded-xl shadow-md"
+        >
+          <Row gutter={24} className="p-5">
+            <Col span={12}>
+              <Form.Item label="Full Name" name="name" rules={[{ required: true }]}>
+                <Input placeholder="Enter your name" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Email" name="email" rules={[{ required: true }]}>
+                <Input placeholder="Enter your email" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Date & Time" name="datetime" rules={[{ required: true }]}>
+                <DatePicker showTime className="w-full" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Pickup Location" name="pickup" rules={[{ required: true }]}>
+                <Input placeholder="Where should we pick you?" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Drop-off Location" name="dropoff" rules={[{ required: true }]}>
+                <Input placeholder="Where should we drop you?" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Passengers" name="passengers" rules={[{ required: true }]}>
+                <Input type="number" min={1} placeholder="Number of passengers" />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label="Vehicle Type" name="vehicle" rules={[{ required: true }]}>
+                <Select placeholder="Select vehicle">
+                  <Option value="sedan">Sedan</Option>
+                  <Option value="suv">SUV</Option>
+                  <Option value="van">Van</Option>
+                  <Option value="bus">Bus</Option>
+                </Select>
+              </Form.Item>
+            </Col>
+            <Col span={24}>
+              <Form.Item label="Extra Notes" name="notes">
+                <Input.TextArea rows={3} placeholder="Any preferences or luggage details?" />
+              </Form.Item>
+            </Col>
+            <Col span={24}>
+              <div className="flex justify-center mt-2 mb-2">
+                <Button type="primary" htmlType="submit">
+                  Submit Tour Transport
+                </Button>
+              </div>
+            </Col>
+          </Row>
+        </Form>
+      </div>
 
-          <Col span={12}>
-            <Form.Item label="Passengers" name="passengers">
-              <Input min={1} placeholder="Number of passengers" className="w-full" />
-            </Form.Item>
-          </Col>
-          <Col span={12}>
-            <Form.Item label="Vehicle Type" name="vehicle">
-              <Select placeholder="Select vehicle" className="w-full">
-                <Option value="sedan">Sedan</Option>
-                <Option value="suv">SUV</Option>
-                <Option value="van">Van</Option>
-                <Option value="bus">Bus</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+      {/* Advertisement Section */}
+      <div className="w-full md:w-[320px]">
+        <Card title="Sponsored Services" className="shadow-md border border-gray-200">
+          {loadingAds ? (
+            <Spin />
+          ) : ads.length > 0 ? (
+            ads.map((ad) => (
+              <div key={ad.id} className="mb-4 border-b pb-2">
+                {ad.image && (
+                  <img
+                    src={`http://localhost:8080/bonetProject/backend/public/uploads/${ad.image}`}
+                    alt={ad.title}
+                    className="w-full h-32 object-cover rounded mb-2"
+                  />
+                )}
+                <h4 className="font-semibold text-blue-500">{ad.title}</h4>
+                <p className="text-sm text-gray-700 line-clamp-3">{ad.description}</p>
+              </div>
+            ))
+          ) : (
+            <p className="text-sm text-gray-500">No advertisements available.</p>
+          )}
+        </Card>
+      </div>
 
-          <Col span={24}>
-            <Form.Item label="Extra Notes" name="notes">
-              <Input.TextArea rows={3} placeholder="Any preferences or luggage details?" />
-            </Form.Item>
-          </Col>
-        </Row>
-
-        <Col span={24}>
-          <div className="flex justify-center -mt-3 mb-5">
-            <Button type="primary" htmlType="submit">
-              Search Tour Transport
-            </Button>
-          </div>
-        </Col>
-      </Form>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };

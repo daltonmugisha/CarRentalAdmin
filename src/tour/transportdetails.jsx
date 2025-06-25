@@ -57,14 +57,14 @@ const TransportDetails = ({ selectedHotel, checkInDate, checkOutDate, setCheckIn
             <div className="flex space-x-4">
   <button
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white  px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Check booking</span>
   </button>
 
   <button
     onClick={handleContinueClick}
     style={{ fontSize: '13px', width: '20pc', height: '3pc' }}
-    className="hover:bg-[#188bff] hover:text-white text-gray-700 px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
+    className="hover:bg-[#188bff] hover:text-white  px-4 py-2 font-bold border border-gray-300 rounded text-gray-500 bg-gray-200">
     <span>Complete booking</span>
   </button>
 </div>

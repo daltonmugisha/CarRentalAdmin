@@ -5,13 +5,15 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import axios from "axios";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
+   const [faqs, setFaqs] = useState([]);
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const faqs = t("faq.items", { returnObjects: true });
+  //const faqs = t("faq.items", { returnObjects: true });
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -19,7 +21,17 @@ export default function FAQ() {
 
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-out", once: true });
+    fetchFAQs();
   }, []);
+
+  const fetchFAQs = async () => {
+    try {
+      const response = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/faqs");
+      setFaqs(response.data);
+    } catch (error) {
+      console.error("Error fetching FAQs:", error);
+    }
+  };
 
   return (
     <motion.div 
@@ -30,9 +42,8 @@ export default function FAQ() {
       viewport={{ once: true }}
     >
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5"></div>
-      <h2 className="text-3xl font-bold mb-4 text-center bg-[#188bff] bg-clip-text text-transparent">
-        {t("faq.header")}
-      </h2>
+      <h2 className="text-3xl font-bold mb-4 text-center bg-[#188bff] bg-clip-text text-transparent">FAQ</h2>
+
       <div className="space-y-4" data-aos="fade-down">
         {faqs.map((faq, index) => (
           <div 
@@ -54,7 +65,7 @@ export default function FAQ() {
           </div>
         ))}
       </div>
-      
+
       {/* Contact Section */}
       <div className="text-center mt-10" data-aos="fade-up">
         <div className="flex flex-col items-center gap-4">
@@ -66,7 +77,7 @@ export default function FAQ() {
             className="flex items-center justify-center gap-2 px-6 py-3 text-white text-lg font-semibold rounded-lg bg-[#188bff] shadow-md hover:scale-105 transition transform duration-300"
           >
             <PhoneCall className="text-white" size={20} />
-            {t("faq.contactButton")}
+            Get in Touch
           </button>
         </div>
       </div>

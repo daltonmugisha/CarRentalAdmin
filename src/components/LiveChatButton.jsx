@@ -3,57 +3,75 @@ import { motion, AnimatePresence } from "framer-motion";
 import { AiFillMessage } from "react-icons/ai";
 import { FaTelegramPlane } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
 
 const LiveChatButton = () => {
   const { t } = useTranslation();
   const [showText, setShowText] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [showChat, setShowChat] = useState(false);
-  const [agreed, setAgreed] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [firstMessageSent, setFirstMessageSent] = useState(false);
+  const [clientId, setClientId] = useState(null);
+  const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setShowText(prev => !prev);
-    }, 2000);
+    let id = localStorage.getItem("livechat_client_id");
+    if (!id) {
+      id = uuidv4();
+      localStorage.setItem("livechat_client_id", id);
+    }
+    setClientId(id);
+  }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => setShowText((prev) => !prev), 2000);
     return () => clearInterval(interval);
   }, []);
 
-  const handleOpenModal = () => setIsOpen(true);
-  const handleCloseModal = () => setIsOpen(false);
-
-  const handleContinue = () => {
-    setIsOpen(false);
-    setShowChat(true);
-  };
-
-  const sendMessage = () => {
+  const sendMessage = async () => {
     if (input.trim() === "") return;
 
-    setMessages(prev => [...prev, `You: ${input}`]);
+    const userMsg = { from: "me", text: input };
+    setMessages((prev) => [...prev, userMsg]);
     setInput("");
-    setFirstMessageSent(true);
-    setLoading(true);
+    setIsTyping(true);
 
-    setTimeout(() => {
-      setMessages(prev => [...prev, "Hello! I'm here to help you."]);
-      setLoading(false);
-    }, 1000);
+    try {
+      const response = await axios.post(
+        "https://switchiify.net.rw/bonetProject/backend/public/ai-reply",
+        {
+          clientId,
+          message: input,
+        }
+      );
+
+      const aiReply = response.data.reply || "Thank you! We'll reply shortly.";
+
+      setTimeout(() => {
+        setIsTyping(false);
+        setMessages((prev) => [...prev, { from: "ai", text: aiReply }]);
+      }, 3500);
+    } catch (err) {
+      console.error(err);
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        { from: "ai", text: "Error contacting AI server." },
+      ]);
+    }
   };
 
   return (
     <>
-      {/* Live Chat Floating Button */}
+      {/* Floating Button */}
       <motion.button
-        onClick={handleOpenModal}
+        onClick={() => setIsOpen(true)}
         className="fixed bottom-[3.25rem] right-10 flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-5 py-3 rounded-full shadow-xl overflow-hidden z-[9999]"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.5 }}
       >
         <AiFillMessage className="w-6 h-6" />
         <AnimatePresence>
@@ -62,17 +80,10 @@ const LiveChatButton = () => {
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
+              transition={{ duration: 0.5 }}
               className="whitespace-nowrap overflow-hidden font-bold"
             >
-              <motion.span
-                initial={{ x: -10, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -10, opacity: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                {t("liveChat.button")}
-              </motion.span>
+              {t("liveChat.button") || "Chat with us"}
             </motion.span>
           )}
         </AnimatePresence>
@@ -82,131 +93,115 @@ const LiveChatButton = () => {
       {isOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999]">
           <div
-            className="absolute inset-0 bg-black opacity-70"
-            onClick={handleCloseModal}
+            className="absolute inset-0 bg-black opacity-60"
+            onClick={() => setIsOpen(false)}
           ></div>
-          <div className="relative bg-white p-6 rounded-lg shadow-xl w-90 h-96 flex flex-col">
+          <div className="relative bg-white p-6 rounded-lg shadow-2xl w-96 flex flex-col">
             <button
-              onClick={handleCloseModal}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl"
+              onClick={() => setIsOpen(false)}
+              className="absolute top-2 right-3 text-2xl font-bold text-gray-500 hover:text-red-500"
             >
               &times;
             </button>
-            <h2 className="text-lg font-bold bg-[#188bff] bg-clip-text text-transparent">
-              Bonet Elite Service
-            </h2>
-            <p className="text-gray-700 mt-2">
-            {t("liveChat.disclaimer")}
+            <h2 className="text-lg font-bold text-blue-600">Bonet Elite Service</h2>
+            <p className="mt-2 text-gray-700">
+              You're about to open a Live Chat with our AI assistant.
             </p>
             <div className="flex items-center mt-4">
               <input
                 type="checkbox"
                 id="agree"
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    setIsOpen(false);
+                    setShowChat(true);
+                  }
+                }}
                 className="w-5 h-5"
-                checked={agreed}
-                onChange={() => setAgreed(!agreed)}
               />
-              <label htmlFor="agree" className="text-gray-700 ml-2">
-              {t("liveChat.agreeTerms")}
+              <label htmlFor="agree" className="ml-2 text-gray-700 text-sm">
+                I agree to the terms
               </label>
             </div>
-            <button
-              onClick={handleContinue}
-              disabled={!agreed}
-              className={`mt-4 w-full px-4 py-2 rounded text-white shadow-md ${
-                agreed
-                  ? "bg-[#188bff] hover:scale-105"
-                  : "bg-gray-400 cursor-not-allowed"
-              }`}
-            >
-              {t("liveChat.continue")}
-            </button>
           </div>
         </div>
       )}
 
-      {/* Live Chat Window */}
+      {/* Chat Window */}
       {showChat && (
-        <div className="fixed bottom-5 right-5 w-80 h-96 bg-white shadow-lg rounded-lg border border-gray-200 flex flex-col z-[9999]">
-          <div className="p-3 bg-[#188bff] text-white flex items-center justify-between rounded-t-lg">
-            <div className="flex items-center gap-2">
-              <div className="bg-white w-10 h-8 rounded-full">
-                <img
-                  src="../assets/images/logo.png"
-                  alt="Logo"
-                  className="w-9 h-8 rounded-full"
-                />
-              </div>
-              <div>
-                <p className="text-sm">{t("liveChat.subtitle")}</p>
-                <p className="font-bold">{t("liveChat.title")}</p>
-              </div>
+        <div className="fixed bottom-5 right-5 w-96 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col z-[9999]">
+          {/* Header */}
+          <div className="p-4 bg-blue-600 text-white rounded-t-2xl shadow-md flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium">AI Assistant</p>
+              <p className="text-lg font-bold">Bonet Chat</p>
             </div>
             <button
               onClick={() => setShowChat(false)}
-              className="text-white text-2xl font-bold cursor-pointer"
+              className="text-2xl font-bold hover:text-red-300"
             >
               &times;
             </button>
           </div>
 
-          <div className="flex-1 p-3 overflow-y-auto">
-            {!firstMessageSent && (
-              <div className="flex justify-center items-center h-full">
-                <p className="text-gray-700 text-lg">
-                {t("liveChat.helpText")}
-                </p>
-              </div>
-            )}
-            {messages.map((msg, index) => (
-              <div key={index} className="flex mb-2">
-                {!msg.startsWith("You:") ? (
-                  <div className="flex items-center gap-2 max-w-[80%] bg-gray-300 text-black rounded-lg p-2 mr-auto">
-                    <img
-                      src="../assets/images/logo.png"
-                      alt="Bot"
-                      className="w-8 h-8 rounded-full"
-                    />
-                    <span>{msg}</span>
-                  </div>
+          {/* Messages */}
+          <div className="flex-1 p-4 overflow-y-auto bg-gray-100 space-y-4 font-lato">
+            {messages.map((m, i) => (
+              <div
+                key={i}
+                className={`w-fit max-w-[75%] px-4 py-2 text-sm rounded-2xl relative break-words font-lato ${
+                  m.from === "me"
+                    ? "ml-auto bg-blue-500 text-white rounded-br-none"
+                    : "mr-auto bg-white text-gray-800 rounded-bl-none"
+                }`}
+              >
+                {m.from === "ai" ? (
+                  <span
+                    className="[&>a]:text-blue-600 [&>a]:underline"
+                    dangerouslySetInnerHTML={{ __html: m.text }}
+                  />
                 ) : (
-                  <div className="text-sm p-2 rounded-lg max-w-[80%] bg-[#188bff] text-white ml-auto">
-                    {msg.replace("You: ", "")}
-                  </div>
+                  m.text
                 )}
+                <div
+                  className={`absolute top-0 w-0 h-0 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent ${
+                    m.from === "me"
+                      ? ""
+                      : "left-[-10px] border-r-[10px] border-r-white"
+                  }`}
+                />
               </div>
             ))}
-            {loading && (
-              <div className="flex gap-1 mt-2">
-                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></span>
-                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-150"></span>
-                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-300"></span>
+
+            {/* Typing indicator */}
+            {isTyping && (
+              <div className="w-fit max-w-[75%] px-4 py-2 text-sm rounded-2xl relative break-words font-lato mr-auto bg-white text-gray-800 border rounded-bl-none">
+                <div className="flex items-center gap-2">
+                  <span className="animate-pulse text-black">
+                    Bonet Assistant is typing...
+                  </span>
+                </div>
               </div>
             )}
           </div>
 
-          <div
-            className="mt-2 p-3 flex items-center gap-3 ml-4 border border-[#edf9ff] shadow-md"
-            style={{ width: "18pc", height: "50px", borderRadius: "20px" }}
-          >
+          {/* Input */}
+          <div className="p-3 bg-white border-t border-gray-300 flex items-center gap-2 rounded-b-1xl">
             <input
               type="text"
-              placeholder={firstMessageSent ? "" : t("liveChat.typeMessage")}
-              className="flex-1 px-3 py-2 rounded-full text-gray-700 focus:outline-none placeholder-gray-500"
+              className="flex-1 px-4 py-2 border border-gray-300 text-black rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              placeholder="Type your message..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendMessage()}
             />
             <button
               onClick={sendMessage}
-              className="bg-[#188bff] text-white p-2 rounded-full"
+              className="bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-full"
             >
-              <FaTelegramPlane />
+              <FaTelegramPlane className="w-4 h-4" />
             </button>
           </div>
-          <h1 className="text-gray-500 text-center text-xs mb-1 mt-1">
-          {t("liveChat.footer")}
-          </h1>
         </div>
       )}
     </>
