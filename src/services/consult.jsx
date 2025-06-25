@@ -63,7 +63,7 @@ export default function BusinessConsulting() {
 
     try {
       const res = await axios.post(
-        "http://localhost:8080/bonetProject/backend/public/consulting",
+        "https://switchiify.net.rw/bonetProject/backend/public/consulting",
         formData
       );
 

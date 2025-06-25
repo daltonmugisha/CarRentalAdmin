@@ -69,7 +69,7 @@ export default function InvestmentBusinessSetup() {
     }
 
     try {
-      const res = await fetch("http://localhost:8080/bonetProject/backend/public/investments", {
+      const res = await fetch("https://switchiify.net.rw/bonetProject/backend/public/investments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

@@ -57,7 +57,7 @@ export default function HRAdminSupport() {
 
     try {
       
-      const response = await axios.post("http://localhost:8080/bonetProject/backend/public/hrsupport", formData);
+      const response = await axios.post("http://switchiify.net.rw/bonetProject/backend/public/hrsupport", formData);
 
       console.log(response)
 

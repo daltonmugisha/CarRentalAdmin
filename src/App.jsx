@@ -59,6 +59,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ClientChat from "./clientChat";
 import BlogDetail from "./blogDetail";
+import AdvertisementPopup from "./adv";
 // import Header from "./components/header";
 
 
@@ -80,6 +81,7 @@ function App() {
               <>
               <ToastContainer position="top-right" autoClose={3000}  />
                 <LiveChatButton/>
+                <AdvertisementPopup />
                 <FirstHome />
                 <Services />
                 <WhyChooseBonet/>
@@ -188,14 +190,17 @@ function App() {
 
             <Route path="/business" element={
               <>
-            <FirstService /><Busines/><SuperFooter /><LiveChatButton/>
+            <FirstService />
+            <Busines/><SuperFooter /><LiveChatButton/>
 
               </>
             } />
 
             <Route path="/res-booking" element={
               <>
-            <FirstService /><System/><SuperFooter /><LiveChatButton/>
+            <FirstService />
+            <System/><SuperFooter />
+            <LiveChatButton/>
 
               </>
             } />

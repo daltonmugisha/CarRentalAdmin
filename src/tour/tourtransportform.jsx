@@ -60,7 +60,7 @@ const TransportForm = ({ onFinish }) => {
         <Col span={24}>
           <div className="flex justify-center -mt-3 mb-5">
             <Button type="primary" htmlType="submit">
-              Search Tour Transport
+              Submit Tour Transport
             </Button>
           </div>
         </Col>

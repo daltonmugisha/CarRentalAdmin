@@ -15,13 +15,13 @@ function Services() {
   const navigate = useNavigate();
   const [selectedService, setSelectedService] = useState(null);
 
-  // Get services list from translation JSON under "services.list"
   const services = t("services.list", { returnObjects: true });
 
   return (
-    <div className="w-full flex flex-col items-center p-8 min-h-[500px]">
+    <div className="w-full flex flex-col items-center p-8 min-h-[500px] font-roboto">
       <div className="w-20 h-1 bg-[#188bff] mx-auto mt-2 mb-5" />
-      <h2 className="text-gray-700 text-3xl font-bold text-center mb-6">
+      
+      <h2 className="text-gray-700 text-3xl font-bold text-center mb-6 font-raleway">
         {t("services.title", "Our Services").split(" ").map((word, i) => 
           i === 1 ? (
             <span key={i} className="bg-[#188bff] bg-clip-text text-transparent">
@@ -48,10 +48,15 @@ function Services() {
                   {icons[index]}
                 </div>
               </div>
-              <h3 className="bg-[#188bff] bg-clip-text text-transparent font-bold mt-3">
+
+              <h3 className="bg-[#188bff] bg-clip-text text-transparent font-bold mt-3 font-raleway">
                 {service.title}
               </h3>
-              <p className="text-gray-600 text-sm mt-2">{service.description}</p>
+
+              <p className="text-gray-600 text-sm mt-2">
+                {service.description}
+              </p>
+
               {selectedService === index && (
                 <>
                   <p className="text-gray-700 text-sm mt-3 border-t pt-3">
@@ -59,7 +64,7 @@ function Services() {
                   </p>
                   <div className="flex justify-center w-full mt-3">
                     <button
-                      className="text-bold mt-3 bg-[#188bff] text-white px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition-all"
+                      className="text-bold mt-3 bg-[#188bff] text-white px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition-all font-raleway"
                       onClick={() => navigate(service.route)}
                     >
                       {service.buttonText}

@@ -1,99 +1,77 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AiFillMessage } from "react-icons/ai";
 import { FaTelegramPlane } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
 
 const LiveChatButton = () => {
   const { t } = useTranslation();
   const [showText, setShowText] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [showChat, setShowChat] = useState(false);
-  const [agreed, setAgreed] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
-  const [firstMessageSent, setFirstMessageSent] = useState(false);
-  const [formVisible, setFormVisible] = useState(false);
-  const [userInfo, setUserInfo] = useState({ full_name: "", email: "", phone_number: "" });
-  const socketRef = useRef(null);
+  const [clientId, setClientId] = useState(null);
+  const [isTyping, setIsTyping] = useState(false);
+
+  useEffect(() => {
+    let id = localStorage.getItem("livechat_client_id");
+    if (!id) {
+      id = uuidv4();
+      localStorage.setItem("livechat_client_id", id);
+    }
+    setClientId(id);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => setShowText((prev) => !prev), 2000);
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (showChat && !socketRef.current) {
-      socketRef.current = new WebSocket("ws://localhost:8888?role=client");
-
-      socketRef.current.onmessage = (event) => {
-        setMessages((prev) => [...prev, { text: event.data }]);
-      };
-    }
-
-    return () => {
-      socketRef.current?.close();
-      socketRef.current = null;
-    };
-  }, [showChat]);
-
-  const sendMessage = () => {
+  const sendMessage = async () => {
     if (input.trim() === "") return;
 
-    const newMsg = { from: "me", text: input };
-    socketRef.current?.send(input);
-    setMessages((prev) => [...prev, newMsg]);
-
-    if (!firstMessageSent) {
-      setFirstMessageSent(true);
-      setInput("");
-      setTimeout(() => {
-        setMessages((prev) => [
-          ...prev,
-          {  text: "Thanks for reaching out. Please fill the form below." },
-        ]);
-        setFormVisible(true);
-      }, 600);
-    } else {
-      setInput("");
-    }
-  };
-
-  const submitUserMessage = async () => {
-    const { full_name, email, phone_number } = userInfo;
-
-    if (!full_name || !email || !phone_number) {
-      alert("Please fill out all fields.");
-      return;
-    }
+    const userMsg = { from: "me", text: input };
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+    setIsTyping(true);
 
     try {
-      const firstUserMessage = messages.find((m) => m.from === "me")?.text || "";
-      const { data } = await axios.post("http://localhost:8080/bonetProject/backend/public/chats", {
-        full_name,
-        email,
-        phone_number,
-        message: firstUserMessage,
-      });
+      const response = await axios.post(
+        "https://switchiify.net.rw/bonetProject/backend/public/ai-reply",
+        {
+          clientId,
+          message: input,
+        }
+      );
 
-      
-      setMessages((prev) => [...prev, { text: "Your message has been submitted!" }]);
-      setFormVisible(false);
-    } catch (error) {
-      console.error(error);
-      alert("There was an error submitting your message.");
+      const aiReply = response.data.reply || "Thank you! We'll reply shortly.";
+
+      setTimeout(() => {
+        setIsTyping(false);
+        setMessages((prev) => [...prev, { from: "ai", text: aiReply }]);
+      }, 3500);
+    } catch (err) {
+      console.error(err);
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        { from: "ai", text: "Error contacting AI server." },
+      ]);
     }
   };
 
   return (
     <>
-      {/* Floating Chat Button */}
+      {/* Floating Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
         className="fixed bottom-[3.25rem] right-10 flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-5 py-3 rounded-full shadow-xl overflow-hidden z-[9999]"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.5 }}
       >
         <AiFillMessage className="w-6 h-6" />
         <AnimatePresence>
@@ -102,17 +80,10 @@ const LiveChatButton = () => {
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
+              transition={{ duration: 0.5 }}
               className="whitespace-nowrap overflow-hidden font-bold"
             >
-              <motion.span
-                initial={{ x: -10, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -10, opacity: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                {t("liveChat.button")}
-              </motion.span>
+              {t("liveChat.button") || "Chat with us"}
             </motion.span>
           )}
         </AnimatePresence>
@@ -121,113 +92,116 @@ const LiveChatButton = () => {
       {/* Intro Modal */}
       {isOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999]">
-          <div className="absolute inset-0 bg-black opacity-70" onClick={() => setIsOpen(false)}></div>
-          <div className="relative bg-white p-6 rounded-lg shadow-xl w-90 h-96 flex flex-col">
-            <button onClick={() => setIsOpen(false)} className="absolute top-2 right-2 text-xl">&times;</button>
+          <div
+            className="absolute inset-0 bg-black opacity-60"
+            onClick={() => setIsOpen(false)}
+          ></div>
+          <div className="relative bg-white p-6 rounded-lg shadow-2xl w-96 flex flex-col">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-2 right-3 text-2xl font-bold text-gray-500 hover:text-red-500"
+            >
+              &times;
+            </button>
             <h2 className="text-lg font-bold text-blue-600">Bonet Elite Service</h2>
             <p className="mt-2 text-gray-700">
-              You are about to open a Live Chat with our Agents designed specifically for Bonet Elite Service.
+              You're about to open a Live Chat with our AI assistant.
             </p>
             <div className="flex items-center mt-4">
               <input
                 type="checkbox"
                 id="agree"
-                checked={agreed}
-                onChange={() => setAgreed(!agreed)}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    setIsOpen(false);
+                    setShowChat(true);
+                  }
+                }}
                 className="w-5 h-5"
               />
-              <label htmlFor="agree" className="ml-2 text-gray-700">I agree to the terms</label>
+              <label htmlFor="agree" className="ml-2 text-gray-700 text-sm">
+                I agree to the terms
+              </label>
             </div>
-            <button
-              disabled={!agreed}
-              onClick={() => { setIsOpen(false); setShowChat(true); }}
-              className={`mt-4 px-4 py-2 rounded text-white ${agreed ? "bg-blue-600 hover:scale-105" : "bg-gray-400 cursor-not-allowed"}`}
-            >
-              {t("liveChat.continue")}
-            </button>
           </div>
         </div>
       )}
 
       {/* Chat Window */}
       {showChat && (
-        <div className="fixed bottom-5 right-5 w-80 h-[500px] bg-white shadow-lg rounded-lg flex flex-col z-[9999]">
-          <div className="p-3 bg-blue-600 text-white flex items-center justify-between rounded-t-lg">
+        <div className="fixed bottom-5 right-5 w-96 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col z-[9999]">
+          {/* Header */}
+          <div className="p-4 bg-blue-600 text-white rounded-t-2xl shadow-md flex items-center justify-between">
             <div>
-              <p className="text-sm">Chat with Our Agent</p>
-              <p className="font-bold">Bonet Elite Service Live Chat</p>
+              <p className="text-sm font-medium">AI Assistant</p>
+              <p className="text-lg font-bold">Bonet Chat</p>
             </div>
-            <button onClick={() => setShowChat(false)} className="text-2xl font-bold">&times;</button>
+            <button
+              onClick={() => setShowChat(false)}
+              className="text-2xl font-bold hover:text-red-300"
+            >
+              &times;
+            </button>
           </div>
 
-          <div className="flex-1 p-3 overflow-y-auto space-y-2">
-            {!firstMessageSent && (
-              <p className="text-gray-700 text-center mt-20">What can we help you with?</p>
-            )}
+          {/* Messages */}
+          <div className="flex-1 p-4 overflow-y-auto bg-gray-100 space-y-4 font-lato">
             {messages.map((m, i) => (
               <div
-              key={i}
-              className={`relative p-3 rounded-xl w-fit max-w-[80%] text-sm ${
-                m.from === 'me'
-                  ? 'ml-auto bg-blue-500 text-white before:content-[""] before:absolute before:right-[-15px] before:top-3 before:border-[10px] before:border-transparent before:border-l-blue-500'
-                  : 'mr-auto bg-gray-200 text-black before:content-[""] before:absolute before:left-[-15px] before:top-3 before:border-[10px] before:border-transparent before:border-r-gray-200'
-              }`}
-            >
-              {m.text}
-            </div>
-            
-            
+                key={i}
+                className={`w-fit max-w-[75%] px-4 py-2 text-sm rounded-2xl relative break-words font-lato ${
+                  m.from === "me"
+                    ? "ml-auto bg-blue-500 text-white rounded-br-none"
+                    : "mr-auto bg-white text-gray-800 rounded-bl-none"
+                }`}
+              >
+                {m.from === "ai" ? (
+                  <span
+                    className="[&>a]:text-blue-600 [&>a]:underline"
+                    dangerouslySetInnerHTML={{ __html: m.text }}
+                  />
+                ) : (
+                  m.text
+                )}
+                <div
+                  className={`absolute top-0 w-0 h-0 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent ${
+                    m.from === "me"
+                      ? ""
+                      : "left-[-10px] border-r-[10px] border-r-white"
+                  }`}
+                />
+              </div>
             ))}
+
+            {/* Typing indicator */}
+            {isTyping && (
+              <div className="w-fit max-w-[75%] px-4 py-2 text-sm rounded-2xl relative break-words font-lato mr-auto bg-white text-gray-800 border rounded-bl-none">
+                <div className="flex items-center gap-2">
+                  <span className="animate-pulse text-black">
+                    Bonet Assistant is typing...
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
-          {formVisible ? (
-            <div className="p-1 border-t border-gray-200">
-              <input
-                type="text"
-                placeholder="Your Full Name"
-                value={userInfo.full_name}
-                onChange={(e) => setUserInfo({ ...userInfo, full_name: e.target.value })}
-                className="w-full px-2 py-1 rounded border text-black"
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                value={userInfo.email}
-                onChange={(e) => setUserInfo({ ...userInfo, email: e.target.value })}
-                className="w-full px-2 py-1 rounded border text-black"
-              />
-              <input
-                type="tel"
-                placeholder="Phone Number"
-                value={userInfo.phone_number}
-                onChange={(e) => setUserInfo({ ...userInfo, phone_number: e.target.value })}
-                className="w-full px-2 py-1 rounded border text-black"
-              />
-              <button
-                onClick={submitUserMessage}
-                className="w-full bg-blue-600 text-white py-2 rounded"
-              >
-                Submit
-              </button>
-            </div>
-          ) : (
-            <div className="p-1 flex items-center gap-2 border-t border-gray-200">
-              <input
-                type="text"
-                className="flex-1 px-3 py-2 rounded-full text-black border"
-                placeholder="Type your message..."
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-              />
-              <button
-                onClick={sendMessage}
-                className="bg-blue-600 text-white p-2 rounded-full"
-              >
-                <FaTelegramPlane />
-              </button>
-            </div>
-          )}
+          {/* Input */}
+          <div className="p-3 bg-white border-t border-gray-300 flex items-center gap-2 rounded-b-1xl">
+            <input
+              type="text"
+              className="flex-1 px-4 py-2 border border-gray-300 text-black rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              placeholder="Type your message..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+            />
+            <button
+              onClick={sendMessage}
+              className="bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-full"
+            >
+              <FaTelegramPlane className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       )}
     </>

@@ -7,7 +7,7 @@ const FirstHome = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const fullText = t("welcome_message"); // use translation key here
+  const fullText = t("welcome_message"); 
   const [displayText, setDisplayText] = useState("");
   const [deleting, setDeleting] = useState(false);
   const typingSpeed = 100;
@@ -29,6 +29,7 @@ const FirstHome = () => {
         }
       }
     };
+
     const timeout = setTimeout(handleTyping, deleting ? deletingSpeed : typingSpeed);
     return () => clearTimeout(timeout);
   }, [displayText, deleting, fullText]);
@@ -43,13 +44,13 @@ const FirstHome = () => {
       style={{ backgroundImage: "url('/image/1.jpg')" }}
     >
       <div className="absolute inset-0 bg-black/60 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-        <h1 className="font-lobster lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
+        <h1 className="font-raleway lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
           {displayText}
         </h1>
-        <p className="font-lobster text-2xl italic text-gray-300 mb-4 md:max-6xl">
+        <p className="font-raleway text-2xl italic text-gray-300 mb-4 md:max-6xl">
           {t("subtitle")}
         </p>
-        <p className="text-gray-200 max-w-[30pc]">
+        <p className="font-roboto text-gray-200 max-w-[30pc]">
           {t("description")}
         </p>
       </div>
@@ -66,7 +67,7 @@ const FirstHome = () => {
           ],
         }}
         whileHover={{ scale: 1.05 }}
-        className="bg-[#188bff] text-white bottom-[30px] md:bottom-[50px] px-5 py-2 rounded-lg text-base font-medium transition-transform absolute md:left-[150px] left-30 transform -translate-x-1/2 z-20"
+        className="font-raleway bg-[#188bff] text-white bottom-[30px] md:bottom-[50px] px-5 py-2 rounded-lg text-base font-medium transition-transform absolute md:left-[150px] left-30 transform -translate-x-1/2 z-20"
         onClick={() => navigate("/bookNow")}
         style={{ width: "200px" }}
       >

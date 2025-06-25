@@ -16,12 +16,13 @@ const HotelCard = () => {
     phone: '',
     guests: 1,
     checkinDate: '',
-    checkoutDate: ''
+    checkoutDate: '',
+    number_room:''
   });
 
   const fetchHotels = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/bonetProject/backend/public/hotels");
+      const response = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/hotels");
       setHotels(response.data.hotels);
       // console.log(response.data.hotels);
     } catch (err) {
@@ -49,7 +50,8 @@ const HotelCard = () => {
       phone: '',
       guests: 1,
       checkinDate: '',
-      checkoutDate: ''
+      checkoutDate: '',
+      number_room:''
     });
   };
 
@@ -67,12 +69,13 @@ const HotelCard = () => {
       phone: formData.phone,
       guest: formData.guests,
       checkin: formData.checkinDate,
-      checkout: formData.checkoutDate
+      checkout: formData.checkoutDate,
+      number_room: formData.number_room
     };
 
     try {
       console.log(payload);
-      const response= await axios.post('http://localhost:8080/bonetProject/backend/public/hotelBooking', payload);
+      const response= await axios.post('https://switchiify.net.rw/bonetProject/backend/public/hotelBooking', payload);
 
       console.log(response)
       toast.success('Booking submitted successfully!');
@@ -179,6 +182,20 @@ const HotelCard = () => {
                   required
                   className="mt-1 w-full p-3 border border-gray-300 rounded-md text-[#000]"
                   placeholder='Guests'
+                />
+              </div>
+
+
+              <div>
+                <label className="text-sm font-semibold text-gray-700">Number of Rooms</label>
+                <input
+                  type="number"
+                  name="number_room"
+                  value={formData.number_room}
+                  onChange={handleInputChange}
+                  required
+                  className="mt-1 w-full p-3 border border-gray-300 rounded-md text-[#000]"
+                  placeholder='Number of Rooms'
                 />
               </div>
 

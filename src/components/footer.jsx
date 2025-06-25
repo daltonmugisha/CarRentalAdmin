@@ -5,14 +5,15 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import axios from "axios";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
-  // const [faqs, setFaqs] = useState([]);
+   const [faqs, setFaqs] = useState([]);
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const faqs = t("faq.items", { returnObjects: true });
+  //const faqs = t("faq.items", { returnObjects: true });
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -25,7 +26,7 @@ export default function FAQ() {
 
   const fetchFAQs = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/bonetProject/backend/public/faqs");
+      const response = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/faqs");
       setFaqs(response.data);
     } catch (error) {
       console.error("Error fetching FAQs:", error);

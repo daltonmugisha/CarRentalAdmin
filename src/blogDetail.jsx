@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import axios from "axios";
 
 export default function BlogDetail() {
@@ -10,7 +11,7 @@ export default function BlogDetail() {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const response = await axios.get("http://localhost:8080/bonetProject/backend/public/blogs");
+        const response = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/blogs");
 
         const found = response.data.data.find(
           (item) => item.title === decodeURIComponent(title)
@@ -39,8 +40,8 @@ export default function BlogDetail() {
 
       {blog.image && (
         <img
-          src={`http://localhost:8080/bonetProject/backend/src/uploads/${blog.image}`}
-          alt={blog.title}
+          src={`https://switchiify.net.rw/bonetProject/backend/public/${blog.image}`}
+          alt={blog.image}
           className="w-full h-64 object-cover rounded-md mb-4"
         />
       )}
