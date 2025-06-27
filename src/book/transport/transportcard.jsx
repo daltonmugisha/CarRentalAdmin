@@ -8,6 +8,8 @@ import {
   DatePicker,
   Button,
   Spin,
+  TimePicker,
+  Form,
 } from "antd";
 import {
   TeamOutlined,
@@ -20,24 +22,11 @@ import { useJsApiLoader, Autocomplete } from "@react-google-maps/api";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { TimePicker } from "antd";
 
 const { Option } = Select;
 
 const TransportCard = () => {
-  const [formData, setFormData] = useState({
-    names: "",
-    email: "",
-    transport_service: null,
-    transport_type: null,
-    seats: "",
-    rent_time: "",
-    pickup_location: "",
-    dropoff_location: "",
-    pickup: null,
-    dropoff: null,
-  });
-
+  const [form] = Form.useForm();
   const [advertisements, setAdvertisements] = useState([]);
   const [loadingAds, setLoadingAds] = useState(true);
 
@@ -65,78 +54,37 @@ const TransportCard = () => {
     fetchAds();
   }, []);
 
-  const handleChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
-
   const handlePlaceChange = (field, ref) => {
     const place = ref.current.getPlace();
     if (place && place.formatted_address) {
-      handleChange(field, place.formatted_address);
+      form.setFieldValue(field, place.formatted_address);
     }
   };
 
   const handleTransportServiceChange = (value) => {
     if (value === "Hotel to Airport Pickups") {
-      setFormData((prev) => ({
-        ...prev,
+      form.setFieldsValue({
         transport_service: value,
         dropoff_location: "Kigali International Airport",
-        rent_time: "",
-      }));
+        rent_time: undefined,
+      });
     } else {
-      setFormData((prev) => ({
-        ...prev,
+      form.setFieldsValue({
         transport_service: value,
-        dropoff_location: "",
-      }));
+        dropoff_location: undefined,
+      });
     }
   };
 
   const handleContactNow = async () => {
-    const {
-      names,
-      email,
-      transport_service,
-      transport_type,
-      seats,
-      rent_time,
-      pickup_location,
-      dropoff_location,
-      pickup,
-      dropoff,
-    } = formData;
-
-    if (
-      !names ||
-      !email ||
-      !transport_service ||
-      !transport_type ||
-      !seats ||
-      (transport_service !== "Hotel to Airport Pickups" && !rent_time) ||
-      !pickup_location ||
-      !dropoff_location ||
-      !pickup ||
-      !dropoff
-    ) {
-      toast.error("Please fill all required fields!");
-      return;
-    }
-
-    const payload = {
-      names,
-      email,
-      transport_service,
-      transport_type,
-      seats,
-      rent_time: rent_time || null,
-      pickup_location,
-      dropoff_location,
-      pickup: pickup.format("YYYY-MM-DD"),
-      dropoff: dropoff.format("HH:mm:ss"),
-    };
-
     try {
+      const values = await form.validateFields();
+      const payload = {
+        ...values,
+        pickup: values.pickup.format("YYYY-MM-DD"),
+        dropoff: values.dropoff.format("HH:mm:ss"),
+      };
+
       const response = await axios.post(
         "https://switchiify.net.rw/bonetProject/backend/public/transportBooking",
         payload
@@ -144,213 +92,201 @@ const TransportCard = () => {
 
       if (response.data.id) {
         toast.success("Transport request submitted successfully!");
-        setFormData({
-          names: "",
-          email: "",
-          transport_service: null,
-          transport_type: null,
-          seats: "",
-          rent_time: "",
-          pickup_location: "",
-          dropoff_location: "",
-          pickup: null,
-          dropoff: null,
-        });
+        form.resetFields();
       } else {
         toast.error("Submission failed. Try again.");
       }
     } catch (error) {
-      console.error("Submit error:", error);
-      toast.error("An error occurred while submitting.");
+      toast.error("Please fill all required fields correctly.");
     }
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8">
+    <>
       <ToastContainer />
-
-      {/* Left - Form Section */}
-      <div className="flex-1">
-        <Card
-          title="Transport Details"
-          className="shadow-lg rounded-xl"
-          bodyStyle={{ padding: 24 }}
-        >
-          {/* Basic Info */}
-          <Row gutter={24} className="mb-5">
-            <Col span={12}>
-              <Input
-                prefix={<UserOutlined />}
-                placeholder="Full Name"
-                value={formData.names}
-                onChange={(e) => handleChange("names", e.target.value)}
-              />
-            </Col>
-            <Col span={12}>
-              <Input
-                prefix={<MailOutlined />}
-                placeholder="Email Address"
-                type="email"
-                value={formData.email}
-                onChange={(e) => handleChange("email", e.target.value)}
-              />
-            </Col>
-          </Row>
-
-          {/* Transport Selection */}
-          <Row gutter={24} className="mb-5">
-            <Col span={24}>
-              <Select
-                placeholder="Select Transport Service"
-                className="w-full"
-                value={formData.transport_service}
-                onChange={handleTransportServiceChange}
-              >
-                <Option value="Airport Transfers">Airport Transfers</Option>
-                <Option value="Hotel to Airport Pickups">Hotel to Airport Pickups</Option>
-                <Option value="Local Business Transport">Local Business Transport</Option>
-                <Option value="City Tours & Excursions">City Tours & Excursions</Option>
-                <Option value="Conference & Event Transport">Conference & Event Transport</Option>
-              </Select>
-            </Col>
-          </Row>
-
-          <Row gutter={24}>
-            <Col span={12}>
-              <Select
-                placeholder="Select Transport Type"
-                className="w-full"
-                value={formData.transport_type}
-                onChange={(value) => handleChange("transport_type", value)}
-              >
-                <Option value="Business & VIP Transport">Business & VIP Transport</Option>
-                <Option value="Tourist Transport Services">Tourist Transport Services</Option>
-              </Select>
-            </Col>
-          </Row>
-
-          {/* Seats and Locations */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
-            <div className="space-y-4">
-              <Input
-                prefix={<TeamOutlined />}
-                type="number"
-                placeholder="Number of Seats"
-                value={formData.seats}
-                onChange={(e) => handleChange("seats", e.target.value)}
-              />
-
-              {formData.transport_service !== "Hotel to Airport Pickups" && (
-                <Select
-                  className="w-full"
-                  value={formData.rent_time || undefined}
-                  onChange={(value) => handleChange("rent_time", value)}
-                  placeholder="Select Rent Time"
-                >
-                  <Option value="whole day">Whole Day</Option>
-                  <Option value="half day">Half Day</Option>
-                </Select>
-              )}
-            </div>
-
-            <div className="space-y-4">
-              {isLoaded && (
-                <>
-                  <Autocomplete
-                    onLoad={(ref) => (pickupRef.current = ref)}
-                    onPlaceChanged={() => handlePlaceChange("pickup_location", pickupRef)}
+      <Row gutter={[16, 16]} className="flex-wrap">
+        {/* Form Section */}
+        <Col xs={24} lg={10}>
+          <Card title="Transport Details" className="shadow-lg rounded-xl h-full">
+            <Form layout="vertical" form={form} initialValues={{ seats: 1 }}>
+              <Row gutter={16}>
+                <Col span={24}>
+                  <Form.Item
+                    label="Full Name"
+                    name="names"
+                    rules={[{ required: true, message: "Enter your name" }]}
                   >
-                    <Input
-                      prefix={<EnvironmentOutlined />}
-                      placeholder="Pickup Location"
-                      value={formData.pickup_location}
-                      onChange={(e) => handleChange("pickup_location", e.target.value)}
-                    />
-                  </Autocomplete>
+                    <Input prefix={<UserOutlined />} placeholder="Full Name" />
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Email"
+                    name="email"
+                    rules={[
+                      { required: true, type: "email", message: "Enter a valid email" },
+                    ]}
+                  >
+                    <Input prefix={<MailOutlined />} placeholder="Email Address" />
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Transport Service"
+                    name="transport_service"
+                    rules={[{ required: true, message: "Select service" }]}
+                  >
+                    <Select onChange={handleTransportServiceChange} placeholder="Select Service">
+                      <Option value="Airport Transfers">Airport Transfers</Option>
+                      <Option value="Hotel to Airport Pickups">Hotel to Airport Pickups</Option>
+                      <Option value="Local Business Transport">Local Business Transport</Option>
+                      <Option value="City Tours & Excursions">City Tours & Excursions</Option>
+                      <Option value="Conference & Event Transport">Conference & Event Transport</Option>
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Transport Type"
+                    name="transport_type"
+                    rules={[{ required: true, message: "Select type" }]}
+                  >
+                    <Select placeholder="Select Type">
+                      <Option value="Business & VIP Transport">Business & VIP Transport</Option>
+                      <Option value="Tourist Transport Services">Tourist Transport Services</Option>
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Number of Seats"
+                    name="seats"
+                    rules={[{ required: true, message: "Enter seats" }]}
+                  >
+                    <Input type="number" prefix={<TeamOutlined />} placeholder="Seats" />
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item label="Rent Time" name="rent_time">
+                    <Select placeholder="Select Rent Time" allowClear>
+                      <Option value="whole day">Whole Day</Option>
+                      <Option value="half day">Half Day</Option>
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Pickup Location"
+                    name="pickup_location"
+                    rules={[{ required: true, message: "Enter pickup location" }]}
+                  >
+                    {isLoaded ? (
+                      <Autocomplete
+                        onLoad={(ref) => (pickupRef.current = ref)}
+                        onPlaceChanged={() => handlePlaceChange("pickup_location", pickupRef)}
+                      >
+                        <Input prefix={<EnvironmentOutlined />} placeholder="Pickup Location" />
+                      </Autocomplete>
+                    ) : (
+                      <Input disabled placeholder="Loading maps..." />
+                    )}
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Drop-off Location"
+                    name="dropoff_location"
+                    rules={[{ required: true, message: "Enter drop-off location" }]}
+                  >
+                    {form.getFieldValue("transport_service") === "Hotel to Airport Pickups" ? (
+                      <Input value="Kigali International Airport" disabled />
+                    ) : isLoaded ? (
+                      <Autocomplete
+                        onLoad={(ref) => (dropoffRef.current = ref)}
+                        onPlaceChanged={() => handlePlaceChange("dropoff_location", dropoffRef)}
+                      >
+                        <Input prefix={<EnvironmentOutlined />} placeholder="Drop-off Location" />
+                      </Autocomplete>
+                    ) : (
+                      <Input disabled placeholder="Loading maps..." />
+                    )}
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Pickup Date"
+                    name="pickup"
+                    rules={[{ required: true, message: "Select pickup date" }]}
+                  >
+                    <DatePicker className="w-full" suffixIcon={<CalendarOutlined />} />
+                  </Form.Item>
+                </Col>
+                <Col span={24}>
+                  <Form.Item
+                    label="Pickup Time"
+                    name="dropoff"
+                    rules={[{ required: true, message: "Select pickup time" }]}
+                  >
+                    <TimePicker format="HH:mm" className="w-full" suffixIcon={<CalendarOutlined />} />
+                  </Form.Item>
+                </Col>
+                <Col span={24} className="text-center">
+                  <Button
+                    type="primary"
+                    size="large"
+                    className="px-10 rounded-full bg-gradient-to-r from-purple-700 to-pink-500"
+                    onClick={handleContactNow}
+                  >
+                    Submit Transport
+                  </Button>
+                </Col>
+              </Row>
+            </Form>
+          </Card>
+        </Col>
 
-                  {formData.transport_service !== "Hotel to Airport Pickups" ? (
-                    <Autocomplete
-                      onLoad={(ref) => (dropoffRef.current = ref)}
-                      onPlaceChanged={() => handlePlaceChange("dropoff_location", dropoffRef)}
-                    >
-                      <Input
-                        prefix={<EnvironmentOutlined />}
-                        placeholder="Drop-off Location"
-                        value={formData.dropoff_location}
-                        onChange={(e) => handleChange("dropoff_location", e.target.value)}
-                      />
-                    </Autocomplete>
-                  ) : (
-                    <Input
-                      prefix={<EnvironmentOutlined />}
-                      value="Kigali International Airport"
-                      disabled
-                    />
-                  )}
-                </>
-              )}
-
-              <div className="flex gap-4">
-                <DatePicker
-                  className="w-1/2"
-                  placeholder="Pickup Date"
-                  suffixIcon={<CalendarOutlined />}
-                  value={formData.pickup}
-                  onChange={(date) => handleChange("pickup", date)}
-                />
-
-                <TimePicker
-                  className="w-1/2"
-                  placeholder="Pickup Time"
-                  format="HH:mm"
-                  suffixIcon={<CalendarOutlined />}
-                  value={formData.dropoff}
-                  onChange={(time) => handleChange("dropoff", time)}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 text-center">
-            <Button
-              type="primary"
-              size="large"
-              className="px-10 rounded-full bg-gradient-to-r from-purple-700 to-pink-500"
-              onClick={handleContactNow}
-            >
-              Submit Transport
-            </Button>
-          </div>
-        </Card>
+        {/* Advertisement Section */}
+        <Col xs={24} lg={14}>
+  <Card title="Sponsored Services" className="shadow-md border border-gray-200 h-full">
+    {loadingAds ? (
+      <div className="text-center py-6">
+        <Spin />
       </div>
-
-      {/* Right - Advertisement Card */}
-      <div className="w-full md:w-[320px]">
-        <Card title="Sponsored Services" className="shadow-md border border-gray-200">
-          {loadingAds ? (
-            <div className="text-center py-6">
-              <Spin />
-            </div>
-          ) : advertisements.length > 0 ? (
-            advertisements.map((ad) => (
-              <div key={ad.id} className="mb-4 border-b pb-2">
-                {ad.image && (
+    ) : advertisements.length > 0 ? (
+      <Row gutter={[16, 16]}>
+        {advertisements.map((ad) => (
+          <Col xs={24} sm={12} key={ad.id}>
+            <Card
+              hoverable
+              cover={
+                ad.image && (
                   <img
                     src={`https://switchiify.net.rw/bonetProject/backend/public/${ad.image}`}
-                    alt={ad.title}
-                    className="w-full h-32 object-cover rounded mb-2"
+                    alt={ad.adv_title}
+                    className="h-32 object-cover rounded-t"
                   />
-                )}
-                <h4 className="font-semibold text-blue-500">{ad.adv_title}</h4>
-                <p className="text-sm text-gray-700 line-clamp-3">{ad.subtitle}</p>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-gray-500">No advertisements available.</p>
-          )}
-        </Card>
-      </div>
-    </div>
+                )
+              }
+              className="h-full"
+            >
+              <Card.Meta
+                title={<span className="text-blue-600 font-semibold">{ad.adv_title}</span>}
+                description={
+                  <p className="text-sm text-gray-700 mt-2">{ad.subtitle}</p>
+                }
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    ) : (
+      <p className="text-sm text-gray-500">No advertisements available.</p>
+    )}
+  </Card>
+</Col>
+
+      </Row>
+    </>
   );
 };
 

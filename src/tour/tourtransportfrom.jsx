@@ -25,7 +25,7 @@ const TransportForm = () => {
   useEffect(() => {
     const fetchAds = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/bonetProject/backend/public/advertisements");
+        const res = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/advertisements");
         setAds(res.data.slice(0, 3)); // Take only first 3 ads
       } catch (err) {
         console.error("Failed to load advertisements:", err);
@@ -45,7 +45,7 @@ const TransportForm = () => {
       };
 
       const response = await axios.post(
-        "http://localhost:8080/bonetProject/backend/public/tourTransports",
+        "https://switchiify.net.rw/bonetProject/backend/public/tourTransports",
         formattedData
       );
 
@@ -134,29 +134,29 @@ const TransportForm = () => {
       </div>
 
       {/* Advertisement Section */}
-      <div className="w-full md:w-[320px]">
-        <Card title="Sponsored Services" className="shadow-md border border-gray-200">
-          {loadingAds ? (
-            <Spin />
-          ) : ads.length > 0 ? (
-            ads.map((ad) => (
-              <div key={ad.id} className="mb-4 border-b pb-2">
-                {ad.image && (
-                  <img
-                    src={`http://localhost:8080/bonetProject/backend/public/uploads/${ad.image}`}
-                    alt={ad.title}
-                    className="w-full h-32 object-cover rounded mb-2"
-                  />
-                )}
-                <h4 className="font-semibold text-blue-500">{ad.title}</h4>
-                <p className="text-sm text-gray-700 line-clamp-3">{ad.description}</p>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-gray-500">No advertisements available.</p>
-          )}
-        </Card>
-      </div>
+     <div className="w-full md:w-[320px]">
+             <Card title="Sponsored Ads" className="shadow-md border border-gray-200">
+               {loadingAds ? (
+                 <Spin />
+               ) : ads.length > 0 ? (
+                 ads.map((ad) => (
+                   <div key={ad.id} className="mb-4 border-b pb-2">
+                     {ad.image && (
+                       <img
+                         src={`https://switchiify.net.rw/bonetProject/backend/public/${ad.image}`}
+                         alt={ad.title}
+                         className="w-full h-32 object-cover rounded mb-2"
+                       />
+                     )}
+                     <h4 className="font-semibold text-blue-500">{ad.adv_title}</h4>
+                     <p className="text-sm text-gray-700 line-clamp-3">{ad.subtitle}</p>
+                   </div>
+                 ))
+               ) : (
+                 <p className="text-sm text-gray-500">No advertisements available.</p>
+               )}
+             </Card>
+           </div>
 
       <ToastContainer position="top-right" autoClose={3000} />
     </div>
