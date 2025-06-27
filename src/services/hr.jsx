@@ -84,11 +84,35 @@ export default function HRAdminSupport() {
           WebkitBackgroundClip: "text",
           color: "transparent",
           textAlign: "center",
-          marginBottom: 48,
+          marginBottom: 8,
         }}
       >
         HR & Administrative Support
       </Title>
+      <div className="flex justify-center mt-5 mb-10">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <button
+            onClick={openModal}
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 flex items-center gap-2"
+          >
+            <FaPhoneAlt /> Need HR & Admin Support? Contact Us
+          </button>
+          <a
+            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#139320] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 flex items-center gap-2"
+          >
+            <img
+              src="../assets/images/white.png"
+              alt="WhatsApp"
+              className="h-6 w-6"
+            />
+            Quick Contact
+          </a>
+        </div>
+      </div>
+
 
       <Row gutter={[24, 24]} className="w-full">
         {hrServices.map((service, index) => (
@@ -120,34 +144,6 @@ export default function HRAdminSupport() {
           </Col>
         ))}
       </Row>
-
-      <Space direction="vertical" size="middle" style={{ marginTop: 48, width: "100%", textAlign: "center" }}>
-        <Button
-          type="primary"
-          icon={<FaPhoneAlt />}
-          size="large"
-          onClick={openModal}
-          style={{ backgroundColor: "#188bff", borderColor: "#188bff" }}
-        >
-          Need HR & Admin Support? Contact Us
-        </Button>
-
-        <a
-          href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#139320] text-white shadow-lg hover:opacity-90"
-          style={{ gap: 8 }}
-        >
-          <img
-            src="../assets/images/white.png"
-            alt="WhatsApp"
-            className="h-6 w-6"
-            style={{ marginRight: 8 }}
-          />
-          Quick Contact
-        </a>
-      </Space>
 
       <Modal
         title="HR & Administrative Support"

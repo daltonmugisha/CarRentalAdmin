@@ -189,7 +189,7 @@ export default function MenuBars() {
               <div className="flex justify-between items-center px-4 py-2 text-gray-700 hover:bg-gray-100 group-hover/hr:bg-gray-100 cursor-pointer">
                 <span className="flex items-center">
                   <FaUsers className="mr-2 text-blue-400 w-5 h-5" />
-                  <Link to="/hr-support" className="hover:text-blue-600">
+                  <Link to="/hrsupport" className="hover:text-blue-600">
                     {t('menu.hrAndAdminSupport')}
                   </Link>
                 </span>
