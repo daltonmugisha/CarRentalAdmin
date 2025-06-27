@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaPhoneAlt, FaTimes } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
+import { Form, Input, Button, Typography } from "antd";
 import "react-toastify/dist/ReactToastify.css";
 
 const investmentServices = [
@@ -50,34 +51,22 @@ const investmentServices = [
 
 export default function InvestmentBusinessSetup() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    fullnames: "",
-    email: "",
-    phone_number: "",
-    service_description: "",
-  });
+  const [form] = Form.useForm();
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async () => {
-    const { fullnames, email, phone_number, service_description} = formData;
-    if (!fullnames || !email || !phone_number || !service_description) {
-      toast.error("Please fill out all fields.");
-      return;
-    }
-
+  const handleSubmit = async (values) => {
     try {
-      const res = await fetch("https://switchiify.net.rw/bonetProject/backend/public/investments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const res = await fetch(
+        "https://switchiify.net.rw/bonetProject/backend/public/investments",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        }
+      );
 
       if (res.ok) {
         toast.success("Submitted successfully!");
-        setFormData({ fullnames: "", email: "", phone_number: "", service_description: "" });
+        form.resetFields();
         setIsPopupOpen(false);
       } else {
         toast.error("Submission failed. Try again!");
@@ -88,15 +77,25 @@ export default function InvestmentBusinessSetup() {
   };
 
   return (
-    <div className="p-6 max-w-full mx-auto">
-      <h2 className="text-3xl font-bold bg-[#188bff] bg-clip-text text-transparent text-center mb-6">
+    <div className="p-6 max-w-full mx-auto bg-gray-50 min-h-screen">
+      <ToastContainer />
+      <Typography.Title
+        level={2}
+        className="text-center text-transparent bg-clip-text bg-[#188bff] mb-8"
+        style={{
+          backgroundImage: "linear-gradient(to right, #188bff, #4fc3f7)",
+          WebkitBackgroundClip: "text",
+          color: "transparent",
+        }}
+      >
         Investment & Business Setup
-      </h2>
-      <div className="space-y-6">
+      </Typography.Title>
+
+      <div className="space-y-6 max-w-7xl mx-auto">
         {investmentServices.map((service, index) => (
           <div
             key={index}
-            className="bg-white shadow-lg rounded-2xl p-6 flex flex-col md:flex-row w-full mx-auto"
+            className="bg-white shadow-lg rounded-2xl p-6 flex flex-col md:flex-row w-full"
           >
             {index % 2 === 0 ? (
               <>
@@ -106,7 +105,7 @@ export default function InvestmentBusinessSetup() {
                   className="w-full md:w-1/3 h-60 object-cover rounded-md"
                 />
                 <div className="md:ml-6 mt-4 md:mt-0 flex-1">
-                  <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
+                  <h3 className="text-2xl font-semibold text-[#188bff]">
                     {service.title}
                   </h3>
                   <p className="text-gray-700 mt-2">{service.description}</p>
@@ -115,7 +114,7 @@ export default function InvestmentBusinessSetup() {
             ) : (
               <>
                 <div className="md:mr-6 mt-4 md:mt-0 flex-1">
-                  <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
+                  <h3 className="text-2xl font-semibold text-[#188bff]">
                     {service.title}
                   </h3>
                   <p className="text-gray-700 mt-2">{service.description}</p>
@@ -131,24 +130,24 @@ export default function InvestmentBusinessSetup() {
         ))}
       </div>
 
-      <div className="flex justify-center mt-6">
+      <div className="flex justify-center mt-10">
         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
           <button
             onClick={() => setIsPopupOpen(true)}
-            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 flex items-center gap-2"
           >
-            <FaPhoneAlt /> Need help starting or expanding your business? Let’s talk!
+            <FaPhoneAlt /> Need help starting or expanding your business?
           </button>
           <a
             href="https://wa.me/YOUR_WHATSAPP_NUMBER"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
+            className="bg-[#139320] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 flex items-center gap-2"
           >
             <img
               src="../assets/images/white.png"
               alt="WhatsApp"
-              className="h-6 w-6 mr-2"
+              className="h-6 w-6"
             />
             Quick Contact
           </a>
@@ -156,70 +155,71 @@ export default function InvestmentBusinessSetup() {
       </div>
 
       {isPopupOpen && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md relative">
             <button
               onClick={() => setIsPopupOpen(false)}
-              className="absolute top-2 right-2 text-gray-700 hover:text-gray-900"
+              className="absolute top-2 right-2 text-gray-600 hover:text-black"
             >
-              <FaTimes className="w-6 h-6" />
+              <FaTimes className="w-5 h-5" />
             </button>
-            <h2 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent mb-4">
+
+            <Typography.Title level={4} className="text-[#188bff] mb-2">
               Investment & Business Setup
-            </h2>
-            <p className="text-[15px] mb-4 text-gray-500">
-              Fill out this form, and we will reach out to you in no time
+            </Typography.Title>
+            <p className="text-sm text-gray-500 mb-4">
+              Fill out this form, and we’ll reach out shortly
             </p>
-            <input
-              type="text"
-              name="fullnames"
-              value={formData.fullnames}
-              onChange={handleChange}
-              placeholder="Full Names"
-              className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
-            />
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Email"
-              className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
-            />
-            <input
-              type="text"
-              name="phone_number"
-              value={formData.phone_number}
-              onChange={handleChange}
-              placeholder="Contact Number"
-              className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
-            />
-            <textarea
-              name="service_description"
-              value={formData.service_description}
-              onChange={handleChange}
-              placeholder="Write the full description of the service you want"
-              className="w-full p-2 border border-gray-500 rounded-md text-gray-700 placeholder-gray-400 placeholder:text-[13px] mb-3"
-              rows="4"
-            ></textarea>
-            <div className="flex justify-end space-x-2">
-              <button
-                onClick={() => setIsPopupOpen(false)}
-                className="px-4 py-2 bg-gray-400 text-white rounded-md hover:bg-gray-500"
+
+            <Form layout="vertical" form={form} onFinish={handleSubmit}>
+              <Form.Item
+                label="Full Names"
+                name="fullnames"
+                rules={[{ required: true, message: "Please enter your name" }]}
               >
-                Cancel
-              </button>
-              <button
-                onClick={handleSubmit}
-                className="px-4 py-2 bg-[#188bff] text-white rounded-md hover:opacity-80"
+                <Input placeholder="Full Names" />
+              </Form.Item>
+
+              <Form.Item
+                label="Email"
+                name="email"
+                rules={[
+                  { required: true, message: "Please enter your email" },
+                  { type: "email", message: "Invalid email address" },
+                ]}
               >
-                Submit
-              </button>
-            </div>
+                <Input placeholder="Email" />
+              </Form.Item>
+
+              <Form.Item
+                label="Phone Number"
+                name="phone_number"
+                rules={[{ required: true, message: "Please enter your contact number" }]}
+              >
+                <Input placeholder="Phone Number" />
+              </Form.Item>
+
+              <Form.Item
+                label="Service Description"
+                name="service_description"
+                rules={[{ required: true, message: "Please describe the service" }]}
+              >
+                <Input.TextArea
+                  placeholder="Write the full description of the service you want"
+                  rows={4}
+                />
+              </Form.Item>
+
+              <div className="flex justify-end gap-3">
+                <Button onClick={() => setIsPopupOpen(false)}>Cancel</Button>
+                <Button type="primary" htmlType="submit" className="bg-[#188bff]">
+                  Submit
+                </Button>
+              </div>
+            </Form>
           </div>
         </div>
       )}
-      <ToastContainer />
     </div>
   );
 }

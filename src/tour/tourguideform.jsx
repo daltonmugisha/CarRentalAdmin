@@ -22,12 +22,12 @@ const TourGuideForm = () => {
   const [ads, setAds] = useState([]);
   const [loadingAds, setLoadingAds] = useState(true);
 
-  // Fetch advertisements
+  
   useEffect(() => {
     const fetchAds = async () => {
       try {
         const res = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/advertisements");
-        setAds(res.data.slice(0, 3)); // Take only 3 ads
+        setAds(res.data.slice(0, 3)); 
       } catch (err) {
         console.error("Failed to load ads:", err);
       } finally {
@@ -188,7 +188,7 @@ const TourGuideForm = () => {
               <div key={ad.id} className="mb-4 border-b pb-2">
                 {ad.image && (
                   <img
-                    src={`https://switchiify.net.rw/bonetProject/backend/public/uploads/${ad.image}`}
+                    src={`https://switchiify.net.rw/bonetProject/backend/public/${ad.image}`}
                     alt={ad.title}
                     className="w-full h-32 object-cover rounded mb-2"
                   />

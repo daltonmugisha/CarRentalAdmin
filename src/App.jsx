@@ -30,7 +30,7 @@ import Recommendation from "./resources/Recommendations";
 import Business from "./resources/Business";
 import System from "./resources/Booking";
 import FirstDocument from "./documet/firstdocument";
-import DocumentSetupCard from "./documet/document";
+import DocumentSetupCard from "./documet/document"; 
 import BusinessInsights from "./documet/secdocument";
 import CTASection from "./components/call";
 import MapComponent from "./navigation/map";

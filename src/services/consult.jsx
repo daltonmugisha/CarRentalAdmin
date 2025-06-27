@@ -2,6 +2,13 @@ import axios from "axios";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaPhoneAlt, FaTimes } from "react-icons/fa";
+import {
+  Form,
+  Input,
+  Button,
+  Typography,
+  notification,
+} from "antd";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -43,38 +50,18 @@ const services = [
 export default function BusinessConsulting() {
   const { t } = useTranslation();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    fullnames: "",
-    email: "",
-    phone_number: "",
-    service_description: "",
-  });
+  const [form] = Form.useForm();
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async () => {
-    const { fullnames, email, phone_number, service_description } = formData;
-    if (!fullnames || !email || !phone_number || !service_description) {
-      toast.error("Please fill out all fields.");
-      return;
-    }
-
+  const handleSubmit = async (values) => {
     try {
       const res = await axios.post(
         "https://switchiify.net.rw/bonetProject/backend/public/consulting",
-        formData
+        values
       );
 
       if (res.status === 200 || res.status === 201) {
         toast.success("Submitted successfully!");
-        setFormData({
-          fullnames: "",
-          email: "",
-          phone_number: "",
-          service_description: "",
-        });
+        form.resetFields();
         setIsPopupOpen(false);
       } else {
         toast.error("Submission failed. Try again!");
@@ -86,9 +73,14 @@ export default function BusinessConsulting() {
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
-      <h2 className="text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent text-center mb-10">
+      <ToastContainer />
+      <Typography.Title
+        level={2}
+        className="text-center text-transparent bg-clip-text bg-[#188bff] mb-10"
+        style={{ backgroundImage: "linear-gradient(to right, #188bff, #4fc3f7)", WebkitBackgroundClip: "text", color: "transparent" }}
+      >
         Business Consulting
-      </h2>
+      </Typography.Title>
 
       <div className="grid gap-10 max-w-7xl mx-auto">
         {services.map((service, index) => (
@@ -104,7 +96,7 @@ export default function BusinessConsulting() {
               className="w-full md:w-2/5 object-cover rounded-xl"
             />
             <div className="md:ml-6 flex-1 mt-4 md:mt-0">
-              <h3 className="text-2xl font-semibold bg-[#188bff] bg-clip-text text-transparent">
+              <h3 className="text-2xl font-semibold text-[#188bff]">
                 {service.title}
               </h3>
               <p className="text-lg font-medium text-gray-700 mt-1">{service.subtitle}</p>
@@ -147,65 +139,69 @@ export default function BusinessConsulting() {
             >
               <FaTimes className="w-5 h-5" />
             </button>
-            <h2 className="text-2xl font-bold bg-[#188bff] bg-clip-text text-transparent mb-4">
+
+            <Typography.Title level={4} className="text-[#188bff]">
               Business Consulting
-            </h2>
+            </Typography.Title>
             <p className="text-sm text-gray-500 mb-4">
               Fill out this form and we’ll reach out shortly
             </p>
 
-            <input
-              type="text"
-              name="fullnames"
-              placeholder="Full Names"
-              value={formData.fullnames}
-              onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded mb-3 text-gray-700"
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded mb-3 text-gray-700"
-            />
-            <input
-              type="text"
-              name="phone_number"
-              placeholder="Contact Number"
-              value={formData.phone_number}
-              onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded mb-3 text-gray-700"
-            />
-            <textarea
-              name="service_description"
-              placeholder="Describe the service you need"
-              value={formData.service_description}
-              onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded mb-4 text-gray-700"
-              rows="4"
-            ></textarea>
+            <Form
+              layout="vertical"
+              form={form}
+              onFinish={handleSubmit}
+            >
+              <Form.Item
+                label="Full Names"
+                name="fullnames"
+                rules={[{ required: true, message: "Please enter your full name" }]}
+              >
+                <Input placeholder="Full Names" />
+              </Form.Item>
 
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={() => setIsPopupOpen(false)}
-                className="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500"
+              <Form.Item
+                label="Email"
+                name="email"
+                rules={[
+                  { required: true, message: "Please enter your email" },
+                  { type: "email", message: "Enter a valid email address" },
+                ]}
               >
-                Cancel
-              </button>
-              <button
-                onClick={handleSubmit}
-                className="bg-[#188bff] text-white px-4 py-2 rounded hover:opacity-90"
+                <Input placeholder="Email Address" />
+              </Form.Item>
+
+              <Form.Item
+                label="Phone Number"
+                name="phone_number"
+                rules={[{ required: true, message: "Please enter your contact number" }]}
               >
-                Submit
-              </button>
-            </div>
+                <Input placeholder="Contact Number" />
+              </Form.Item>
+
+              <Form.Item
+                label="Service Description"
+                name="service_description"
+                rules={[{ required: true, message: "Please describe the service you need" }]}
+              >
+                <Input.TextArea
+                  rows={4}
+                  placeholder="Describe the service you need"
+                />
+              </Form.Item>
+
+              <div className="flex justify-end gap-3">
+                <Button onClick={() => setIsPopupOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="primary" htmlType="submit" className="bg-[#188bff]">
+                  Submit
+                </Button>
+              </div>
+            </Form>
           </div>
         </div>
       )}
-
-<ToastContainer />
     </div>
   );
 }
