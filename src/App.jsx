@@ -60,6 +60,8 @@ import "react-toastify/dist/ReactToastify.css";
 import ClientChat from "./clientChat";
 import BlogDetail from "./blogDetail";
 import AdvertisementPopup from "./adv";
+import SecondService from "./services/secondservice";
+import ThirdService from "./services/thirdservice";
 // import Header from "./components/header";
 
 
@@ -108,7 +110,7 @@ function App() {
             } />
             <Route path="/about-us" element={
               <>
-                <FirstService />
+                <SecondService />
                 <MissionVisionComponent />
                 <WhyChooseBonet/>
                 {/* <ExperienceComponent /> */}
@@ -134,10 +136,11 @@ function App() {
             } />
             <Route path="/bookNow" element={
               <>
-            <FirstService />
+            <ThirdService />
             <ContainerWithButtons/>
             <Gallery/>
-            <SuperFooter /><LiveChatButton/>
+            <SuperFooter />
+            <LiveChatButton/>
 
               </>
             } />
@@ -175,7 +178,7 @@ function App() {
 
               </>
             } />
-            <Route path="/hr-support" element={
+            <Route path="/hrsupport" element={
               <>
             <FirstService /><HRAdminSupport/><SuperFooter /><LiveChatButton/>
 

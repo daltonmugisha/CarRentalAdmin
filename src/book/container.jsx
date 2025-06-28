@@ -62,7 +62,7 @@ const ContainerWithButtons = () => {
   };
 
   // List of keys for menu buttons
-  const menuKeys = ["hotel", "apartments", "transport", "tour"];
+  const menuKeys = ["hotel", "apartments", "transport", "tourism"];
 
   return (
     <div className="flex flex-col sm:flex-row h-screen overflow-hidden">
@@ -71,7 +71,7 @@ const ContainerWithButtons = () => {
     <div className="flex-1 p-4 sm:p-6 overflow-y-auto bg-gray-50">
       {/* Buttons */}
       <div className="mb-4 flex flex-wrap gap-3">
-        {["hotel", "apartments", "transport", "tour"].map((type) => (
+        {["hotel", "apartments", "transport", "tourism"].map((type) => (
           <button
             key={type}
             style={{ borderRadius: "10px" }}

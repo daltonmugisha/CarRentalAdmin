@@ -27,6 +27,7 @@ const { Option } = Select;
 
 const TransportCard = () => {
   const [form] = Form.useForm();
+  const [rentTime, setRentTime] = useState(null);
   const [advertisements, setAdvertisements] = useState([]);
   const [loadingAds, setLoadingAds] = useState(true);
 
@@ -75,6 +76,8 @@ const TransportCard = () => {
       });
     }
   };
+
+
 
   const handleContactNow = async () => {
     try {
@@ -153,27 +156,68 @@ const TransportCard = () => {
                   >
                     <Select placeholder="Select Type">
                       <Option value="Business & VIP Transport">Business & VIP Transport</Option>
-                      <Option value="Tourist Transport Services">Tourist Transport Services</Option>
+                      {/* <Option value="Tourist Transport Services">Tourist Transport Services</Option> */}
                     </Select>
                   </Form.Item>
                 </Col>
+
                 <Col span={24}>
                   <Form.Item
-                    label="Number of Seats"
-                    name="seats"
-                    rules={[{ required: true, message: "Enter seats" }]}
+                    label="Car Type"
+                    name="car_type"
+                    rules={[{ required: true, message: "Select Car Type" }]}
                   >
-                    <Input type="number" prefix={<TeamOutlined />} placeholder="Seats" />
-                  </Form.Item>
-                </Col>
-                <Col span={24}>
-                  <Form.Item label="Rent Time" name="rent_time">
-                    <Select placeholder="Select Rent Time" allowClear>
-                      <Option value="whole day">Whole Day</Option>
-                      <Option value="half day">Half Day</Option>
+                    <Select placeholder="Select Car Type">
+                      <Option value="Executive Sedans – First-Class (VIP)">Executive Sedans – First-Class (VIP)</Option>
+                      <Option value="Luxury SUVs – First-Class (VIP)">Luxury SUVs – First-Class (VIP)</Option>
+                      <Option value="Business-Class Sedans – Second-Class (Executive)">Business-Class Sedans – Second-Class (Executive)</Option>
+                      <Option value="Reliable SUVs – Second-Class (Business & NGO Use)">Reliable SUVs – Second-Class (Business & NGO Use)</Option>
+                      <Option value="Luxury Vans – VIP Group Transport">Luxury Vans – VIP Group Transport</Option>
                     </Select>
                   </Form.Item>
                 </Col>
+                <Col span={24}>
+  <Form.Item
+    label="Number of Seats"
+    name="seats"
+    rules={[{ required: true, message: "Enter seats" }]}
+  >
+    <Input
+      type="number"
+      min={0}
+      prefix={<TeamOutlined />}
+      placeholder="Seats"
+    />
+  </Form.Item>
+</Col>
+
+<Col span={24}>
+  <Form.Item label="Rent Time" name="rent_time">
+    <Select
+      placeholder="Select Rent Time"
+      allowClear
+      onChange={(value) => setRentTime(value)} // <--- This updates the state
+    >
+      <Option value="whole day">Whole Day</Option>
+      <Option value="half day">Half Day</Option>
+      <Option value="Trip">Trip</Option>
+      <Option value="More Days">More Days</Option>
+    </Select>
+  </Form.Item>
+</Col>
+
+{rentTime === 'More Days' && (
+  <Col span={24}>
+    <Form.Item
+      label="Number of Days"
+      name="number_of_days"
+      rules={[{ required: true, message: 'Please enter number of days' }]}
+    >
+      <Input type="number" min={1} placeholder="Enter number of days" />
+    </Form.Item>
+  </Col>
+)}
+
                 <Col span={24}>
                   <Form.Item
                     label="Pickup Location"

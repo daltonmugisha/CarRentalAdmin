@@ -81,6 +81,29 @@ export default function BusinessConsulting() {
       >
         Business Consulting
       </Typography.Title>
+      <div className="text-center mt-5 mb-10">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <button
+            onClick={() => setIsPopupOpen(true)}
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow hover:opacity-90 flex items-center gap-2"
+          >
+            <FaPhoneAlt /> Want expert business guidance? Schedule a consultation!
+          </button>
+          <a
+            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#139320] text-white px-6 py-3 rounded-lg shadow hover:opacity-90 flex items-center gap-2"
+          >
+            <img
+              src="../assets/images/white.png"
+              alt="WhatsApp"
+              className="h-6 w-6"
+            />
+            Quick Contact
+          </a>
+        </div>
+      </div>
 
       <div className="grid gap-10 max-w-7xl mx-auto">
         {services.map((service, index) => (
@@ -104,30 +127,6 @@ export default function BusinessConsulting() {
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="text-center mt-12">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => setIsPopupOpen(true)}
-            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow hover:opacity-90 flex items-center gap-2"
-          >
-            <FaPhoneAlt /> Want expert business guidance? Schedule a consultation!
-          </button>
-          <a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#139320] text-white px-6 py-3 rounded-lg shadow hover:opacity-90 flex items-center gap-2"
-          >
-            <img
-              src="../assets/images/white.png"
-              alt="WhatsApp"
-              className="h-6 w-6"
-            />
-            Quick Contact
-          </a>
-        </div>
       </div>
 
       {isPopupOpen && (

@@ -19,6 +19,29 @@ export default function HotelHospitality() {
         <p className="text-lg text-gray-700 inline-block px-4 py-2 rounded-md">
           {t("hotelHospitality.description")}
         </p>
+        <div className="text-center mt-10">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <button
+            onClick={() => setIsPopupOpen(true)}
+            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
+          >
+            <FaPhoneAlt /> {t("hotelHospitality.contactButton")}
+          </button>
+          <a
+            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
+          >
+            <img
+              src="../assets/images/white.png"
+              alt="WhatsApp"
+              className="h-6 w-6 mr-2"
+            />
+            {t("hotelHospitality.quickContact")}
+          </a>
+        </div>
+      </div>
       </div>
 
       <div className="space-y-10">
@@ -56,32 +79,6 @@ export default function HotelHospitality() {
             </div>
           );
         })}
-      </div>
-
-      <ExecutiveApartments />
-
-      <div className="text-center mt-10">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => setIsPopupOpen(true)}
-            className="bg-[#188bff] text-white px-6 py-3 rounded-lg shadow-md hover:opacity-80 transition flex items-center justify-center gap-2"
-          >
-            <FaPhoneAlt /> {t("hotelHospitality.contactButton")}
-          </button>
-          <a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
-          >
-            <img
-              src="../assets/images/white.png"
-              alt="WhatsApp"
-              className="h-6 w-6 mr-2"
-            />
-            {t("hotelHospitality.quickContact")}
-          </a>
-        </div>
       </div>
 
       {isPopupOpen && (
