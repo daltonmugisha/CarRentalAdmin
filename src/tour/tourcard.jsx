@@ -26,7 +26,7 @@ const TourTypeSelector = ({ onTourSubmit }) => {
       : {};
 
   return (
-    <div>
+    <div className="overflow-x-hidden"> {/* ✅ Fix overflow */}
       {/* Selection Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Card
@@ -38,7 +38,7 @@ const TourTypeSelector = ({ onTourSubmit }) => {
           <span className="text-3xl text-blue-500 mb-2">
             <CompassOutlined />
           </span>
-          <h3 className="text-xl text-blue-400 font-semibold">Tour Guide</h3>
+          <h3 className="text-xl text-blue-400 font-semibold">Tourism Guide</h3>
           <p>Find a local tour guide for your next trip</p>
         </Card>
 
@@ -51,19 +51,15 @@ const TourTypeSelector = ({ onTourSubmit }) => {
           <span className="text-3xl text-blue-500 mb-2">
             <CarOutlined />
           </span>
-          <h3 className="text-xl text-blue-400 font-semibold">Tour Transport</h3>
+          <h3 className="text-xl text-blue-400 font-semibold">Tourism Transport</h3>
           <p>Book your tour vehicle or transport easily</p>
         </Card>
       </div>
 
-      {/* Forms (shown only before submission) */}
+      {/* Forms */}
       <div className="mt-4">
-        {activeForm === "guide" && (
-          <TourGuideForm onFinish={handleGuideFinish} />
-        )}
-        {activeForm === "transport" && (
-          <TourTransportForm onFinish={handleTransportFinish} />
-        )}
+        {activeForm === "guide" && <TourGuideForm onFinish={handleGuideFinish} />}
+        {activeForm === "transport" && <TourTransportForm onFinish={handleTransportFinish} />}
       </div>
     </div>
   );

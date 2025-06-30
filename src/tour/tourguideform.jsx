@@ -22,12 +22,13 @@ const TourGuideForm = () => {
   const [ads, setAds] = useState([]);
   const [loadingAds, setLoadingAds] = useState(true);
 
-  
   useEffect(() => {
     const fetchAds = async () => {
       try {
-        const res = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/advertisements");
-        setAds(res.data.slice(0, 3)); 
+        const res = await axios.get(
+          "https://switchiify.net.rw/bonetProject/backend/public/advertisements"
+        );
+        setAds(res.data.slice(0, 3));
       } catch (err) {
         console.error("Failed to load ads:", err);
       } finally {
@@ -41,18 +42,18 @@ const TourGuideForm = () => {
   const handleSubmit = async (values) => {
     try {
       const payload = {
-        full_name: values.fullName,
+        full_name: values.full_name,
         email: values.email,
         language: values.language,
         destinations: values.destinations,
         travelDates: values.travelDates.map((d) => d.format("YYYY-MM-DD")),
-        tour_type: values.tourType,
-        activity_level: values.activityLevel,
+        tour_type: values.tour_type,
+        activity_level: values.activity_level,
         budget: values.budget,
         travelers: values.travelers,
         duration: values.duration,
         transport: values.transport,
-        requests: values.requests,
+        requests: values.requests || "",
       };
 
       await axios.post(
@@ -71,9 +72,8 @@ const TourGuideForm = () => {
 
   return (
     <div className="flex flex-col md:flex-row gap-8">
-      {/* Form section */}
       <div className="flex-1">
-        <h1 className="text-2xl font-bold text-blue-500 mb-2">Tour Guide Form</h1>
+        <h1 className="text-2xl font-bold text-blue-500 mb-2">Tourism Guide Form</h1>
         <p className="text-[16px] text-gray-700 mb-6">
           Please fill out this form to help us find your best tour options.
         </p>
@@ -86,7 +86,7 @@ const TourGuideForm = () => {
         >
           <Row gutter={24} className="p-5">
             <Col span={12}>
-              <Form.Item label="Full Name" name="fullName" rules={[{ required: true }]}>
+              <Form.Item label="Full Name" name="full_name" rules={[{ required: true }]}>
                 <Input placeholder="Enter your name" />
               </Form.Item>
               <Form.Item label="Email" name="email" rules={[{ required: true, type: "email" }]}>
@@ -108,7 +108,7 @@ const TourGuideForm = () => {
             </Col>
 
             <Col span={12}>
-              <Form.Item label="Tour Type" name="tourType" rules={[{ required: true }]}>
+              <Form.Item label="Tour Type" name="tour_type" rules={[{ required: true }]}>
                 <Select mode="multiple" placeholder="Select tour types">
                   <Option value="cultural">Cultural & Historical</Option>
                   <Option value="nature">Nature & Wildlife</Option>
@@ -121,7 +121,7 @@ const TourGuideForm = () => {
                 </Select>
               </Form.Item>
 
-              <Form.Item label="Activity Level" name="activityLevel" rules={[{ required: true }]}>
+              <Form.Item label="Activity Level" name="activity_level" rules={[{ required: true }]}>
                 <Select placeholder="Select level">
                   <Option value="low">Low</Option>
                   <Option value="moderate">Moderate</Option>
@@ -131,8 +131,15 @@ const TourGuideForm = () => {
 
               <Row gutter={16}>
                 <Col span={12}>
-                  <Form.Item label="Budget ($)" name="budget" rules={[{ required: true }]}>
-                    <Input type="number" placeholder="Total" />
+                  <Form.Item label="Budget" name="budget" rules={[{ required: true }]}>
+                    <Select placeholder="Select your budget">
+                      <Option value="budget-friendly">Budget-Friendly</Option>
+                      <Option value="mid-range">Mid-Range Comfort</Option>
+                      <Option value="premium">Premium Experience</Option>
+                      <Option value="vip">VIP Luxury Service</Option>
+                      <Option value="specific">I have a specific budget (indicate)</Option>
+                      <Option value="not-sure">I’m not sure – Please guide me</Option>
+                    </Select>
                   </Form.Item>
                 </Col>
                 <Col span={12}>
@@ -152,11 +159,10 @@ const TourGuideForm = () => {
 
               <Form.Item label="Transport Preference" name="transport" rules={[{ required: true }]}>
                 <Select placeholder="Select transport">
-                  <Option value="private">Private Car</Option>
-                  <Option value="group">Group Bus</Option>
-                  <Option value="walking">Walking</Option>
-                  <Option value="motorcycle">Motorcycle</Option>
-                  <Option value="any">Open to Any</Option>
+                  <Option value="suv">SUVs for adventure travel</Option>
+                  <Option value="safari">Safari Land Cruiser</Option>
+                  <Option value="minivans">Tourist Minivans (7–14 seaters)</Option>
+                  <Option value="buses">Tourism Buses (28+ seaters)</Option>
                 </Select>
               </Form.Item>
             </Col>
@@ -170,7 +176,7 @@ const TourGuideForm = () => {
             <Col span={24}>
               <div className="flex justify-center mt-4 mb-2">
                 <Button type="primary" htmlType="submit">
-                  Submit Tour
+                  Submit Tourism Guide
                 </Button>
               </div>
             </Col>
@@ -178,7 +184,7 @@ const TourGuideForm = () => {
         </Form>
       </div>
 
-      {/* Advertisement section */}
+      {/* Ads section */}
       <div className="w-full md:w-[320px]">
         <Card title="Sponsored Ads" className="shadow-md border border-gray-200">
           {loadingAds ? (
