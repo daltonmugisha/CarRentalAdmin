@@ -1,6 +1,5 @@
 // src/book/HotelCard.jsx
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useState } from "react";
 import {
   Row,
   Col,
@@ -15,31 +14,73 @@ import {
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import dayjs from "dayjs";
+import AccommodationHotel from "../book/custom/hotelCustom";
+
+const sampleHotels = [
+  {
+    hotel_name: "Kigali Serena Hotel",
+    image_url: "/image/kivuserena.png",
+    price: 150,
+    currency: "USD",
+    location: "Kigali City Center",
+  },
+  {
+    hotel_name: "One&Only Gorilla's Nest",
+    image_url: "/image/one.png",
+    price: 1200,
+    currency: "USD",
+    location: "Volcanoes National Park",
+  },
+  {
+    hotel_name: "Lake Kivu Serena Hotel",
+    image_url: "/image/kivuserena.png",
+    price: 180,
+    currency: "USD",
+    location: "Gisenyi, Lake Kivu",
+  },
+  {
+    hotel_name: "Hotel des Mille Collines",
+    image_url: "/image/millecolline.png",
+    price: 110,
+    currency: "USD",
+    location: "Kigali - Nyarugenge",
+  },
+  {
+    hotel_name: "Heaven Boutique Hotel",
+    image_url: "/image/heaven.png",
+    price: 90,
+    currency: "USD",
+    location: "Kiyovu, Kigali",
+  },
+  {
+    hotel_name: "Radisson Blu Hotel",
+    image_url: "/image/radison.png",
+    price: 200,
+    currency: "USD",
+    location: "Kigali Convention Center",
+  },
+  {
+    hotel_name: "Kivu Marina Bay Hotel",
+    image_url: "/image/kivumarina.png",
+    price: 160,
+    currency: "USD",
+    location: "Rusizi, Lake Kivu",
+  },
+  {
+    hotel_name: "Classic Hotel",
+    image_url: "/image/serena.png",
+    price: 60,
+    currency: "USD",
+    location: "Musanze",
+  }
+];
+
 
 const HotelCard = () => {
-  const [hotels, setHotels] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [selectedHotel, setSelectedHotel] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [showCustomModal, setShowCustomModal] = useState(false);
   const [form] = Form.useForm();
-
-  const fetchHotels = async () => {
-    try {
-      const response = await axios.get(
-        "https://switchiify.net.rw/bonetProject/backend/public/hotels"
-      );
-      setHotels(response.data.hotels);
-    } catch (err) {
-      setError("Failed to fetch hotels");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchHotels();
-  }, []);
 
   const handleBookNow = (hotel) => {
     setSelectedHotel(hotel);
@@ -54,7 +95,7 @@ const HotelCard = () => {
 
   const handleSubmit = async (values) => {
     const payload = {
-      hotel: selectedHotel.hotel_name || selectedHotel.hotel,
+      hotel: selectedHotel.hotel_name,
       names: values.fullName,
       email: values.email,
       phone: values.phone,
@@ -64,26 +105,26 @@ const HotelCard = () => {
       number_room: values.number_room,
     };
 
-    try {
-      await axios.post(
-        "https://switchiify.net.rw/bonetProject/backend/public/hotelBooking",
-        payload
-      );
-      toast.success("Booking submitted successfully!");
-      closeModal();
-    } catch (error) {
-      console.error(error);
-      toast.error("Booking submission failed!");
-    }
+    console.log("Booking Payload:", payload);
+    toast.success("🏨 Hotel booked successfully!");
+    closeModal();
   };
-
-  if (loading) return <p className="text-center mt-5">Loading hotels...</p>;
-  if (error) return <p className="text-center mt-5 text-red-500">{error}</p>;
 
   return (
     <div className="px-4">
+      {/* Custom Button */}
+      <div className="flex justify-end mb-4">
+        <button
+  onClick={() => setShowCustomModal(true)}
+  className="cursor-pointer bg-gradient-to-r from-blue-600 to-sky-500 text-white px-6 py-2 rounded-lg shadow-md font-semibold hover:from-blue-700 hover:to-sky-600 transition-all duration-300"
+>
+  + Custom
+</button>
+      </div>
+
+      {/* Hotel Cards */}
       <Row gutter={[16, 16]}>
-        {hotels.map((hotel, index) => (
+        {sampleHotels.map((hotel, index) => (
           <Col xs={24} sm={12} md={12} lg={8} key={index}>
             <Card
               hoverable
@@ -92,6 +133,10 @@ const HotelCard = () => {
                   alt={hotel.hotel_name}
                   src={hotel.image_url}
                   className="h-60 object-cover w-full"
+                  onError={(e) =>
+                    (e.target.src =
+                      "https://via.placeholder.com/300x200?text=Hotel+Image")
+                  }
                 />
               }
               className="shadow rounded-md"
@@ -99,16 +144,12 @@ const HotelCard = () => {
               <h1 className="text-lg font-semibold text-blue-500">
                 {hotel.hotel_name}
               </h1>
-              <p className="text-sm text-gray-500">
-                Located {hotel.distance_to_center} km from city center. {" "}
-                {hotel.is_free_cancellable ? "Free cancellation available." : ""}
-              </p>
-              <p className="mt-2 text-sm text-gray-600">{hotel.address}</p>
+              <p className="text-sm text-gray-600">{hotel.location}</p>
               <p className="text-blue-600 font-bold">
                 {hotel.price} {hotel.currency}
               </p>
               <Button
-                className="mt-3 w-1/2 py-4 h-[100px] bg-blue-500 hover:bg-blue-600"
+                className="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white"
                 onClick={() => handleBookNow(hotel)}
               >
                 Book Now
@@ -118,68 +159,38 @@ const HotelCard = () => {
         ))}
       </Row>
 
+      {/* Booking Modal */}
       <Modal
-  title={`Booking for ${selectedHotel?.hotel_name}`}
-  open={showModal}
-  onCancel={closeModal}
-  onOk={() => form.submit()}
-  okText="Submit Booking"
-  cancelText="Cancel"
-  destroyOnClose
-  okButtonProps={{
-   style: {
-  backgroundColor: '#188bff',
-  borderColor: '#188bff',
-  color: 'white',
-  fontWeight: '600',
-  padding: '6px 20px',
-  borderRadius: '6px',
-  transition: 'background-color 0.3s ease',
-}
-  }}
-  cancelButtonProps={{
-    style: {
-      backgroundColor: '#f0f0f0',
-      borderColor: '#ccc',
-      color: '#333',
-      fontWeight: '500',
-      padding: '6px 20px',
-      borderRadius: '6px',
-    },
-  }}
->
-  
-
-        <Form
-          form={form}
-          layout="vertical"
-          onFinish={handleSubmit}
-          preserve={false}
-        >
+        title={`Booking for ${selectedHotel?.hotel_name}`}
+        open={showModal}
+        onCancel={closeModal}
+        onOk={() => form.submit()}
+        okText="Submit Booking"
+        cancelText="Cancel"
+        destroyOnClose
+      >
+        <Form form={form} layout="vertical" onFinish={handleSubmit} preserve={false}>
           <Form.Item
             label="Full Name"
             name="fullName"
             rules={[{ required: true, message: "Please enter your full name" }]}
           >
-            <Input placeholder="Enter your name" />
+            <Input />
           </Form.Item>
-
           <Form.Item
             label="Email"
             name="email"
-            rules={[{ required: true, message: "Please enter your email" }]}
+            rules={[{ required: true, type: "email", message: "Please enter a valid email" }]}
           >
-            <Input type="email" placeholder="Enter your email" />
+            <Input />
           </Form.Item>
-
           <Form.Item
             label="Phone"
             name="phone"
-            rules={[{ required: true, message: "Please enter your phone" }]}
+            rules={[{ required: true, message: "Please enter your phone number" }]}
           >
-            <Input type="tel" placeholder="Enter your phone number" />
+            <Input />
           </Form.Item>
-
           <Form.Item
             label="Number of Guests"
             name="guests"
@@ -187,7 +198,6 @@ const HotelCard = () => {
           >
             <InputNumber min={1} className="w-full" />
           </Form.Item>
-
           <Form.Item
             label="Number of Rooms"
             name="number_room"
@@ -195,7 +205,6 @@ const HotelCard = () => {
           >
             <InputNumber min={1} className="w-full" />
           </Form.Item>
-
           <Form.Item
             label="Check-in Date"
             name="checkinDate"
@@ -203,7 +212,6 @@ const HotelCard = () => {
           >
             <DatePicker className="w-full" />
           </Form.Item>
-
           <Form.Item
             label="Check-out Date"
             name="checkoutDate"
@@ -213,6 +221,18 @@ const HotelCard = () => {
           </Form.Item>
         </Form>
       </Modal>
+
+      {/* Custom Modal */}
+      <Modal
+        title="Custom Hotel Accommodation Request"
+        open={showCustomModal}
+        onCancel={() => setShowCustomModal(false)}
+        footer={null}
+        destroyOnClose
+      >
+        <AccommodationHotel />
+      </Modal>
+
       <ToastContainer position="top-center" autoClose={3000} />
     </div>
   );

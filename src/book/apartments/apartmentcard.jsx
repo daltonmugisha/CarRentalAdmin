@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+// src/book/ApartmentCard.jsx
+import React, { useState } from "react";
 import {
+  Row,
+  Col,
   Card,
   Button,
   Modal,
@@ -10,37 +10,27 @@ import {
   Input,
   InputNumber,
   DatePicker,
-  Row,
-  Col,
-  Spin
 } from "antd";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import dayjs from "dayjs";
+import AccommodationForm from "../../book/custom/CustomCard";
 
-const { Meta } = Card;
+const sampleApartments = [
+  { name: "Norrsken Kigali Apartment", image: "image/millenium.jpg", price: 100, location: "Norrsken Hub, Kigali" },
+  { name: "Vision City Apartments", image: "image/city.jpg", price: 120, location: "Gaculiro, Kigali" },
+  { name: "Kigali Heights Residence", image: "image/classic.jpg", price: 150, location: "Kimihurura, Kigali" },
+  { name: "Ubumwe Grande Apartments", image: "image/5.jpg", price: 140, location: "CBD, Kigali" },
+  { name: "Green Hills Apartments", image: "image/millenium.jpg", price: 110, location: "Gisozi, Kigali" },
+  { name: "Palm Garden Villas", image: "image/amazing.jpg", price: 125, location: "Kimironko, Kigali" },
+  { name: "Kabeza Airport Apartments", image: "image/ituze.jpg", price: 85, location: "Kabeza, Kigali" },
+];
 
 const ApartmentCard = () => {
-  const [apartments, setApartments] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [selectedApartment, setSelectedApartment] = useState(null);
   const [showModal, setShowModal] = useState(false);
-
+  const [showCustomModal, setShowCustomModal] = useState(false);
   const [form] = Form.useForm();
-
-  const fetchApartments = async () => {
-    try {
-      const response = await axios.get("https://switchiify.net.rw/bonetProject/backend/public/hotels");
-      setApartments(response.data.apartments || []);
-    } catch (err) {
-      setError("Failed to fetch apartments");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchApartments();
-  }, []);
 
   const handleBookNow = (apartment) => {
     setSelectedApartment(apartment);
@@ -55,7 +45,7 @@ const ApartmentCard = () => {
 
   const handleSubmit = async (values) => {
     const payload = {
-      apartment: selectedApartment?.hotel_name || selectedApartment?.name,
+      apartment: selectedApartment.name,
       names: values.fullName,
       email: values.email,
       phone: values.phone,
@@ -65,53 +55,56 @@ const ApartmentCard = () => {
       number_room: values.number_room,
     };
 
-    try {
-      await axios.post("https://switchiify.net.rw/bonetProject/backend/public/apartmentBooking", payload);
-      toast.success("\ud83c\udfe0 Apartment booked successfully!");
-      closeModal();
-    } catch (error) {
-      console.error(error);
-      toast.error("\u274c Booking failed!");
-    }
+    console.log("Booking Payload:", payload);
+    toast.success("🏠 Apartment booked successfully!");
+    closeModal();
   };
-
-  if (loading) return <Spin className="mt-8 block mx-auto" tip="Loading apartments..." />;
-  if (error) return <p className="text-center mt-5 text-red-500">{error}</p>;
 
   return (
     <div className="px-4">
+      {/* Custom Button */}
+      <div className="flex justify-end mb-4">
+
+       <button
+  onClick={() => setShowCustomModal(true)}
+  className="cursor-pointer bg-gradient-to-r from-blue-600 to-sky-500 text-white px-6 py-2 rounded-lg shadow-md font-semibold hover:from-blue-700 hover:to-sky-600 transition-all duration-300"
+>
+  + Custom
+</button>
+
+
+       
+
+      </div>
+
+      {/* Apartment Cards */}
       <Row gutter={[16, 16]}>
-        {apartments.map((apartment, index) => (
+        {sampleApartments.map((apartment, index) => (
           <Col xs={24} sm={12} md={12} lg={8} key={index}>
             <Card
               hoverable
               cover={
                 <img
                   alt={apartment.name}
-                  src={apartment.image_url || apartment.image || "/default.jpg"}
+                  src={apartment.image}
                   className="h-60 object-cover w-full"
+                  onError={(e) =>
+                    (e.target.src =
+                      "https://via.placeholder.com/300x200?text=Apartment+Image")
+                  }
                 />
               }
               className="shadow-md rounded-md"
             >
-              <Meta
-                title={
-                  <span className="text-blue-600 font-bold text-lg">
-                    {apartment.hotel_name || apartment.name}
-                  </span>
-                }
-                description={
-                  <div className="mt-2">
-                    <p className="text-gray-600 text-sm">Spacious apartment with modern amenities.</p>
-                    <p className="text-gray-500 text-xs mt-1">{apartment.address || "Location not provided"}</p>
-                    <p className="font-semibold mt-2">
-                      {apartment.price} {apartment.currency || "USD"}
-                    </p>
-                  </div>
-                }
-              />
+              <h1 className="text-lg font-semibold text-blue-600">
+                {apartment.name}
+              </h1>
+              <p className="text-sm text-gray-600">{apartment.location}</p>
+              <p className="text-blue-600 font-bold mt-1">
+                ${apartment.price} USD
+              </p>
               <Button
-                className="mt-3 w-1/2 py-4 h-[100px] bg-blue-500 hover:bg-blue-600"
+                className="mt-3 w-full bg-blue-500 hover:bg-blue-600"
                 onClick={() => handleBookNow(apartment)}
               >
                 Book Now
@@ -121,8 +114,9 @@ const ApartmentCard = () => {
         ))}
       </Row>
 
+      {/* Booking Modal */}
       <Modal
-        title={`Booking for ${selectedApartment?.hotel_name || selectedApartment?.name}`}
+        title={`Booking for ${selectedApartment?.name}`}
         open={showModal}
         onCancel={closeModal}
         onOk={() => form.submit()}
@@ -131,87 +125,49 @@ const ApartmentCard = () => {
         destroyOnClose
         okButtonProps={{
           style: {
-            backgroundColor: '#188bff',
-            borderColor: '#188bff',
-            color: 'white',
-            fontWeight: '600',
-            padding: '6px 20px',
-            borderRadius: '6px'
-          }
+            backgroundColor: "#188bff",
+            borderColor: "#188bff",
+            color: "white",
+            fontWeight: "600",
+            padding: "6px 20px",
+            borderRadius: "6px",
+          },
         }}
       >
-        <Form
-          layout="vertical"
-          form={form}
-          onFinish={handleSubmit}
-          initialValues={{ guests: 1 }}
-        >
-          <Row gutter={16}>
-            <Col span={12}>
-              <Form.Item
-                label="Full Name"
-                name="fullName"
-                rules={[{ required: true, message: "Please enter your full name" }]}
-              >
-                <Input placeholder="Enter your full name" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Email"
-                name="email"
-                rules={[{ required: true, type: "email", message: "Enter a valid email" }]}
-              >
-                <Input placeholder="Enter your email" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Phone"
-                name="phone"
-                rules={[{ required: true, message: "Enter your phone number" }]}
-              >
-                <Input placeholder="Enter phone number" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Guests"
-                name="guests"
-                rules={[{ required: true, message: "Enter number of guests" }]}
-              >
-                <InputNumber min={1} className="w-full" placeholder="Guests" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Number of Rooms"
-                name="number_room"
-                rules={[{ required: true, message: "Enter number of rooms" }]}
-              >
-                <InputNumber min={1} className="w-full" placeholder="Rooms" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Check-in Date"
-                name="checkinDate"
-                rules={[{ required: true, message: "Select check-in date" }]}
-              >
-                <DatePicker className="w-full" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                label="Check-out Date"
-                name="checkoutDate"
-                rules={[{ required: true, message: "Select check-out date" }]}
-              >
-                <DatePicker className="w-full" />
-              </Form.Item>
-            </Col>
-          </Row>
+        <Form layout="vertical" form={form} onFinish={handleSubmit} initialValues={{ guests: 1 }}>
+          <Form.Item label="Full Name" name="fullName" rules={[{ required: true, message: "Enter your full name" }]}>
+            <Input placeholder="Enter full name" />
+          </Form.Item>
+          <Form.Item label="Email" name="email" rules={[{ required: true, type: "email", message: "Enter valid email" }]}>
+            <Input placeholder="Enter email" />
+          </Form.Item>
+          <Form.Item label="Phone" name="phone" rules={[{ required: true, message: "Enter phone number" }]}>
+            <Input placeholder="Enter phone number" />
+          </Form.Item>
+          <Form.Item label="Guests" name="guests" rules={[{ required: true }]}>
+            <InputNumber min={1} className="w-full" placeholder="Guests" />
+          </Form.Item>
+          <Form.Item label="Number of Rooms" name="number_room" rules={[{ required: true }]}>
+            <InputNumber min={1} className="w-full" placeholder="Rooms" />
+          </Form.Item>
+          <Form.Item label="Check-in Date" name="checkinDate" rules={[{ required: true }]}>
+            <DatePicker className="w-full" />
+          </Form.Item>
+          <Form.Item label="Check-out Date" name="checkoutDate" rules={[{ required: true }]}>
+            <DatePicker className="w-full" />
+          </Form.Item>
         </Form>
+      </Modal>
+
+      {/* Custom Modal with Form */}
+      <Modal
+        title="Custom Accommodation Request"
+        open={showCustomModal}
+        onCancel={() => setShowCustomModal(false)}
+        footer={null}
+        destroyOnClose
+      >
+        <AccommodationForm />
       </Modal>
 
       <ToastContainer position="top-center" autoClose={3000} />

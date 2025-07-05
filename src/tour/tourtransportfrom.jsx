@@ -13,7 +13,6 @@ import {
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import dayjs from "dayjs";
 
 const { Option } = Select;
 
@@ -22,13 +21,14 @@ const TransportForm = () => {
   const [ads, setAds] = useState([]);
   const [loadingAds, setLoadingAds] = useState(true);
 
+  // Fetch advertisements on mount
   useEffect(() => {
     const fetchAds = async () => {
       try {
         const res = await axios.get(
           "https://switchiify.net.rw/bonetProject/backend/public/advertisements"
         );
-        setAds(res.data.slice(0, 3));
+        setAds(res.data.slice(0, 3)); // Take only first 3 ads
       } catch (err) {
         console.error("Failed to load advertisements:", err);
       } finally {
@@ -41,26 +41,25 @@ const TransportForm = () => {
 
   const onFinish = async (values) => {
     try {
+      // Convert addons array to comma-separated string for adds_on
+      const adds_on = Array.isArray(values.addons)
+        ? values.addons.join(", ")
+        : "";
+
       const formattedData = {
-        name: values.name,
-        email: values.email,
-        datetime: values.datetime
-          ? dayjs(values.datetime).format("YYYY-MM-DD HH:mm:ss")
-          : null,
-        pickup: values.pickup,
-        dropoff: values.dropoff,
-        passengers: values.passengers,
-        vehicle: values.vehicle,
-        notes: values.notes || null,
-        adds_on: values.adds_on?.join(", ") || null, // ✅ match database column
+        ...values,
+        datetime: values.datetime ? values.datetime.toISOString() : null,
+        adds_on,          // rename addons -> adds_on with proper format
       };
+
+      // Remove the original addons key to avoid confusion
+      delete formattedData.addons;
 
       const response = await axios.post(
         "https://switchiify.net.rw/bonetProject/backend/public/tourTransports",
         formattedData
       );
 
-      console.log(formattedData)
       if (response.status === 200 || response.status === 201) {
         toast.success("Transport request submitted successfully!");
         form.resetFields();
@@ -81,8 +80,7 @@ const TransportForm = () => {
           Tourism Transport
         </h1>
         <p className="text-[16px] text-gray-700 mb-6">
-          Please fill out this form to search for the best recommended
-          transport.
+          Please fill out this form to search for the best recommended transport.
         </p>
 
         <Form
@@ -102,17 +100,13 @@ const TransportForm = () => {
               </Form.Item>
             </Col>
             <Col span={12}>
-              <Form.Item
-                label="Email"
-                name="email"
-                rules={[{ required: true, type: "email" }]}
-              >
+              <Form.Item label="Email" name="email" rules={[{ required: true }]}>
                 <Input placeholder="Enter your email" />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item
-                label="Datetime"
+                label="Date & Time"
                 name="datetime"
                 rules={[{ required: true }]}
               >
@@ -139,58 +133,59 @@ const TransportForm = () => {
             </Col>
             <Col span={12}>
               <Form.Item
-                label="Passengers"
+                label="Number of Passengers"
                 name="passengers"
                 rules={[{ required: true }]}
               >
-                <Input type="number" min={1} placeholder="Number of passengers" />
+                <Input
+                  type="number"
+                  min={1}
+                  placeholder="Number of passengers"
+                />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item
-                label="Vehicle Type"
+                label="Car Type"
                 name="vehicle"
                 rules={[{ required: true }]}
               >
-                <Select placeholder="Select Vehicle">
-                  <Option value="suv">SUVs for adventure travel</Option>
-                  <Option value="safari">Safari Land Cruiser</Option>
-                  <Option value="minivans">Tourist Minivans (7–14 seaters)</Option>
-                  <Option value="buses">Tourism Buses (28+ seaters)</Option>
+                <Select placeholder="Select vehicle">
+                  <Option value="suv">SUVs for Adventure Travel</Option>
+                  <Option value="cruiser">Safari Land Cruiser</Option>
+                  <Option value="minivan">Tourist Minivans (7–14 Seaters)</Option>
+                  <Option value="bus">Tourist Buses (28+ Seaters)</Option>
                 </Select>
               </Form.Item>
             </Col>
-
-            {/* ✅ FIXED Field Name */}
             <Col span={12}>
-              <Form.Item label="Tourist Add-ons & Support" name="adds_on">
-                <Select mode="multiple" placeholder="Select Add-ons">
-                  <Option value="driver-guides">Experienced driver-guides</Option>
-                  <Option value="multilingual-staff">
+              <Form.Item
+                label="Tourist Add-ons & Support"
+                name="addons"
+                rules={[{ required: true, message: "Please select at least one add-on" }]}
+              >
+                <Select mode="multiple" placeholder="Select available add-ons" allowClear>
+                  <Option value="driver">Experienced driver-guides</Option>
+                  <Option value="multilingual">
                     Multilingual staff (English, French, Kinyarwanda)
                   </Option>
                   <Option value="water-wifi">Bottled water and Wi-Fi</Option>
-                  <Option value="itinerary-support">
+                  <Option value="route-support">
                     Travel route support & itinerary suggestions
                   </Option>
-                  <Option value="airport-meet">Airport meet & greet</Option>
+                  <Option value="meet-greet">Airport meet & greet</Option>
                 </Select>
               </Form.Item>
             </Col>
-
             <Col span={24}>
               <Form.Item label="Extra Notes" name="notes">
-                <Input.TextArea
-                  rows={3}
-                  placeholder="Any preferences or luggage details?"
-                />
+                <Input.TextArea rows={3} placeholder="Any preferences or luggage details?" />
               </Form.Item>
             </Col>
-
             <Col span={24}>
               <div className="flex justify-center mt-2 mb-2">
                 <Button type="primary" htmlType="submit">
-                  Submit Tourism Transport
+                  Submit Tour Transport
                 </Button>
               </div>
             </Col>
@@ -200,10 +195,7 @@ const TransportForm = () => {
 
       {/* Advertisement Section */}
       <div className="w-full md:w-[320px]">
-        <Card
-          title="Sponsored Ads"
-          className="shadow-md border border-gray-200"
-        >
+        <Card title="Sponsored Ads" className="shadow-md border border-gray-200">
           {loadingAds ? (
             <Spin />
           ) : ads.length > 0 ? (
