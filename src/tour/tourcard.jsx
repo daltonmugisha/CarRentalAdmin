@@ -26,7 +26,7 @@ const TourTypeSelector = ({ onTourSubmit }) => {
       : {};
 
   return (
-    <div className="overflow-x-hidden"> {/* ✅ Fix overflow */}
+    <div>
       {/* Selection Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Card
@@ -56,10 +56,14 @@ const TourTypeSelector = ({ onTourSubmit }) => {
         </Card>
       </div>
 
-      {/* Forms */}
+      {/* Forms (shown only before submission) */}
       <div className="mt-4">
-        {activeForm === "guide" && <TourGuideForm onFinish={handleGuideFinish} />}
-        {activeForm === "transport" && <TourTransportForm onFinish={handleTransportFinish} />}
+        {activeForm === "guide" && (
+          <TourGuideForm onFinish={handleGuideFinish} />
+        )}
+        {activeForm === "transport" && (
+          <TourTransportForm onFinish={handleTransportFinish} />
+        )}
       </div>
     </div>
   );
