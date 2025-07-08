@@ -15,6 +15,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import dayjs from "dayjs";
 import AccommodationHotel from "../book/custom/hotelCustom";
+import axios from "axios";
 
 const sampleHotels = [
   {
@@ -105,7 +106,10 @@ const HotelCard = () => {
       number_room: values.number_room,
     };
 
-    console.log("Booking Payload:", payload);
+    const response=await axios.post('https://switchiify.net.rw/bonetProject/backend/public/hotelBooking',payload);
+
+    
+    //console.log("Booking Payload:", response);
     toast.success("🏨 Hotel booked successfully!");
     closeModal();
   };
@@ -146,7 +150,7 @@ const HotelCard = () => {
               </h1>
               <p className="text-sm text-gray-600">{hotel.location}</p>
               <p className="text-blue-600 font-bold">
-                {hotel.price} {hotel.currency}
+                {/* {hotel.price} {hotel.currency} */}
               </p>
               <Button
                 className="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white"

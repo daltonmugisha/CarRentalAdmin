@@ -15,6 +15,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import dayjs from "dayjs";
 import AccommodationForm from "../../book/custom/CustomCard";
+import axios from "axios";
 
 const sampleApartments = [
   { name: "Norrsken Kigali Apartment", image: "image/millenium.jpg", price: 100, location: "Norrsken Hub, Kigali" },
@@ -54,8 +55,8 @@ const ApartmentCard = () => {
       checkout: dayjs(values.checkoutDate).format("YYYY-MM-DD"),
       number_room: values.number_room,
     };
-
-    console.log("Booking Payload:", payload);
+    const response=await axios.post('https://switchiify.net.rw/bonetProject/backend/public/apartmentBooking',payload);
+    //console.log("Booking Payload:", response);
     toast.success("🏠 Apartment booked successfully!");
     closeModal();
   };
@@ -101,7 +102,7 @@ const ApartmentCard = () => {
               </h1>
               <p className="text-sm text-gray-600">{apartment.location}</p>
               <p className="text-blue-600 font-bold mt-1">
-                ${apartment.price} USD
+                {/* ${apartment.price} USD */}
               </p>
               <Button
                 className="mt-3 w-full bg-blue-500 hover:bg-blue-600"
