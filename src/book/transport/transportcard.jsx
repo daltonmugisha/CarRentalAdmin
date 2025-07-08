@@ -86,12 +86,14 @@ const TransportCard = () => {
         status: "not replied",
         days_number: values.number_of_days || "",
       };
+      //console.log(`data entered ${payload}`);
 
       const response = await axios.post(
         "https://switchiify.net.rw/bonetProject/backend/public/transportBooking",
         payload
       );
 
+      //console.log(response);
       if (response.data.id) {
         toast.success("✅ Transport request submitted!");
         form.resetFields();
