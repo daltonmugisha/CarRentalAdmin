@@ -122,7 +122,7 @@ const HotelCard = () => {
   onClick={() => setShowCustomModal(true)}
   className="cursor-pointer bg-gradient-to-r from-blue-600 to-sky-500 text-white px-6 py-2 rounded-lg shadow-md font-semibold hover:from-blue-700 hover:to-sky-600 transition-all duration-300"
 >
-  + Custom
+  Book Hotel Accommodation
 </button>
       </div>
 
