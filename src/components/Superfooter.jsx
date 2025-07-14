@@ -66,7 +66,7 @@ const SuperFooter = () => {
           <p className="text-gray-500 mb-2">{t("footer.contactDescription")}</p>
 
           <p className="text-gray-500 font-medium">
-            <span>{t("footer.whatsappCall")}</span> +XXXX XXX XXX
+            <span>{t("footer.whatsappCall")}</span> 0726 300 260
           </p>
           <p className="text-gray-500 font-medium">
             <span>{t("footer.email")}</span> info@bonetElite.com
