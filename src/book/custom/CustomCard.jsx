@@ -47,6 +47,7 @@ const AccommodationForm = () => {
         guests: values.guests,
         purpose_of_stay: values.purpose_of_stay,
         location: values.custom_location || values.location,
+        transport: values.transport,
         checkin_date: checkinDate?.format("YYYY-MM-DD"),
         checkout_date: checkoutDate?.format("YYYY-MM-DD"),
         room_type: values.room_type,
@@ -112,6 +113,19 @@ const AccommodationForm = () => {
               </Form.Item>
             </Col>
           </Row>
+          <Form.Item
+                        label="Transport"
+                        name="transport"
+                        rules={[{ required: true, message: "Select Transport" }]}
+                      >
+                        <Select placeholder="Select Transport">
+                          <Option value="Executive Sedans – First-Class (VIP)">Executive Sedans – First-Class (VIP)</Option>
+                          <Option value="Luxury SUVs – First-Class (VIP)">Luxury SUVs – First-Class (VIP)</Option>
+                          <Option value="Business-Class Sedans – Second-Class (Executive)">Business-Class Sedans – Second-Class (Executive)</Option>
+                          <Option value="Reliable SUVs – Second-Class (Business & NGO Use)">Reliable SUVs – Second-Class (Business & NGO Use)</Option>
+                          <Option value="Luxury Vans – VIP Group Transport">Luxury Vans – VIP Group Transport</Option>
+                        </Select>
+                      </Form.Item>
 
           <Row gutter={[16, 16]}>
             <Col xs={24} sm={12}>

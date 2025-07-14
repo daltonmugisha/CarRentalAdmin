@@ -19,6 +19,7 @@ import {
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import dayjs from "dayjs";
 
 const { Option } = Select;
 const { RangePicker } = DatePicker;
@@ -38,7 +39,12 @@ const AccommodationHotel = () => {
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
-      const [checkinDate, checkoutDate] = values.date_range || [];
+
+      if (!values.date_range || values.date_range.length !== 2) {
+        return toast.error("❌ Please select both check-in and check-out dates.");
+      }
+
+      const [checkinDate, checkoutDate] = values.date_range;
 
       const payload = {
         full_name: values.full_name,
@@ -47,28 +53,34 @@ const AccommodationHotel = () => {
         guests: values.guests,
         purpose_of_stay: values.purpose_of_stay,
         custom_location: values.custom_location || values.location,
-        checkin_date: checkinDate?.format("YYYY-MM-DD"),
-        checkout_date: checkoutDate?.format("YYYY-MM-DD"),
+        location: values.location,
+        checkin_date: dayjs(checkinDate).format("YYYY-MM-DD"),
+        checkout_date: dayjs(checkoutDate).format("YYYY-MM-DD"),
         hotel_level: values.hotel_level,
+        transport: values.transport,
         budget_range: values.budget_range,
         custom_budget: values.custom_budget || null,
         special_needs: values.special_needs || "",
       };
 
-      await axios.post("https://switchiify.net.rw/bonetProject/backend/public/hotel-requests", payload); // ✅ adjust if needed
+      console.log(payload);
+
+      await axios.post("https://switchiify.net.rw/bonetProject/backend/public/hotel-requests", payload);
 
       toast.success("✅ Hotel request submitted!");
       form.resetFields();
+      setBudgetType(null);
+      setLocationType(null);
     } catch (err) {
-      toast.error("❌ Failed to submit request");
       console.error(err);
+      toast.error("❌ Failed to submit request");
     }
   };
 
   return (
     <div className="w-full">
       <Card
-        title={<h2 className="text-xl text-blue-500 font-semibold">Accommodation Request For hotel</h2>}
+        title={<h2 className="text-xl text-blue-500 font-semibold">Accommodation Request For Hotel</h2>}
         className="shadow rounded-lg"
       >
         <Form layout="vertical" form={form}>
@@ -166,7 +178,10 @@ const AccommodationHotel = () => {
                 name="location"
                 rules={[{ required: true }]}
               >
-                <Input prefix={<EnvironmentOutlined />} placeholder="e.g., Kigali, Gasabo" />
+                <Input
+                  prefix={<EnvironmentOutlined />}
+                  placeholder="e.g., Kigali, Gasabo"
+                />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
@@ -175,7 +190,11 @@ const AccommodationHotel = () => {
                 name="date_range"
                 rules={[{ required: true }]}
               >
-                <RangePicker className="w-full" suffixIcon={<CalendarOutlined />} />
+                <RangePicker
+                  className="w-full"
+                  suffixIcon={<CalendarOutlined />}
+                  format="YYYY-MM-DD"
+                />
               </Form.Item>
             </Col>
           </Row>
@@ -196,13 +215,29 @@ const AccommodationHotel = () => {
                 </Select>
               </Form.Item>
             </Col>
+            <Form.Item
+              label="Transport"
+              name="transport"
+              rules={[{ required: true, message: "Select Transport" }]}
+            >
+              <Select placeholder="Select Transport">
+                <Option value="Executive Sedans – First-Class (VIP)">Executive Sedans – First-Class (VIP)</Option>
+                <Option value="Luxury SUVs – First-Class (VIP)">Luxury SUVs – First-Class (VIP)</Option>
+                <Option value="Business-Class Sedans – Second-Class (Executive)">Business-Class Sedans – Second-Class (Executive)</Option>
+                <Option value="Reliable SUVs – Second-Class (Business & NGO Use)">Reliable SUVs – Second-Class (Business & NGO Use)</Option>
+                <Option value="Luxury Vans – VIP Group Transport">Luxury Vans – VIP Group Transport</Option>
+              </Select>
+            </Form.Item>
             <Col xs={24} sm={12}>
               <Form.Item
                 label="Budget (Per Night)"
                 name="budget_range"
                 rules={[{ required: true }]}
               >
-                <Select placeholder="Select budget" onChange={handleBudgetChange}>
+                <Select
+                  placeholder="Select budget"
+                  onChange={handleBudgetChange}
+                >
                   <Option value="150_200">$150 – $200</Option>
                   <Option value="200_400">$200 – $400</Option>
                   <Option value="400_plus">$400+</Option>
@@ -232,11 +267,13 @@ const AccommodationHotel = () => {
             </Col>
           </Row>
 
+          {/* ➕ Added Information Section */}
+          
+
           <Row>
             <Col span={24} className="text-center mt-4">
               <Button
                 type="primary"
-                htmlType="submit"
                 size="large"
                 onClick={handleSubmit}
                 className="px-10 rounded-full bg-gradient-to-r from-blue-600 to-green-500"

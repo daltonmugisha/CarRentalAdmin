@@ -58,9 +58,11 @@ export default function HRAdminSupport() {
   const onFinish = async (values) => {
     try {
       const response = await axios.post(
-        "http://switchiify.net.rw/bonetProject/backend/public/hrsupport",
+        "https://switchiify.net.rw/bonetProject/backend/public/hrsupport",
         values
       );
+
+      
       if (response.status === 200 || response.status === 201) {
         toast.success("Request submitted successfully!");
         form.resetFields();
