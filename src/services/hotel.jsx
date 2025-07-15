@@ -79,11 +79,11 @@ export default function HotelHospitality() {
             <FaPhoneAlt /> {t("hotelHospitality.contactButton")}
           </button>
           <a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
-          >
+  href="https://api.whatsapp.com/send?phone=250726300260"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
+>
             <img
               src="../assets/images/white.png"
               alt="WhatsApp"
@@ -124,13 +124,20 @@ export default function HotelHospitality() {
 
       {/* Ant Design Modal */}
       <Modal
-        title={selectedService === "hotel" ? "Hotel Booking" : "Apartment Booking"}
-        open={isPopupOpen}
-        onCancel={() => setIsPopupOpen(false)}
-        footer={null}
-        width={700}
-        centered
-      >
+  title={
+    <span className="text-[#188bff] text-lg font-semibold">
+      {selectedService === "hotel"
+        ? "Travel & Hospitality Booking"
+        : "Travel & Hospitality Booking"}
+    </span>
+  }
+  open={isPopupOpen}
+  onCancel={() => setIsPopupOpen(false)}
+  footer={null}
+  width={700}
+  centered
+>
+
         {/* Service Selector */}
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-600 mb-1">Select Service</label>

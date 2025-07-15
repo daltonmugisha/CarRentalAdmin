@@ -27,7 +27,7 @@ const AdvisoryServices = () => {
 
   const handleWhatsApp = () => {
     const message = `Hello, I'm interested in your ${selectedService || "Advisory"} services. Can we discuss?`;
-    const whatsappUrl = `https://wa.me/250794377409?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/250726300260?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 

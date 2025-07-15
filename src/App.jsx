@@ -62,13 +62,6 @@ import BlogDetail from "./blogDetail";
 import AdvertisementPopup from "./adv";
 import SecondService from "./services/secondservice";
 import ThirdService from "./services/thirdservice";
-// import Header from "./components/header";
-
-
-
-//contxt
-// import { HotelProvider } from './context/HotelContext'; // Import provider
-// import HotelCard from './book/HotelCard'; // Import component
 
 
 function App() {

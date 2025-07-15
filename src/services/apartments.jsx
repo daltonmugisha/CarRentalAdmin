@@ -57,11 +57,11 @@ export default function BusinessConsulting() {
             <FaPhoneAlt /> {buttonHelp}
           </button>
           <a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 rounded-lg bg-[#139320] shadow-md hover:opacity-80 transition flex items-center justify-center border border-gray-300"
-          >
+  href="https://wa.me/250726300260"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
+>
             <img
               src="../assets/images/white.png"
               alt="WhatsApp"
