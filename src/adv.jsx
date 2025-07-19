@@ -17,7 +17,7 @@ const AdvertisementPopup = () => {
   useEffect(() => {
     if (ads.length === 0) return;
 
-    const showTimer = setTimeout(() => setShowAd(true), 3000); // First ad after 3s
+    const showTimer = setTimeout(() => setShowAd(true), 10000); // First ad after 10s
 
     return () => clearTimeout(showTimer);
   }, [ads]);
@@ -30,8 +30,8 @@ const AdvertisementPopup = () => {
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % ads.length);
         setShowAd(true);
-      }, 500); // Delay before showing next ad
-    }, 8000); // Rotate every 8s
+      }, 1000); // Delay before showing next ad
+    }, 10000); // Rotate every 8s
 
     return () => clearInterval(rotateTimer);
   }, [showAd, ads]);

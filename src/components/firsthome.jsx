@@ -68,7 +68,7 @@ const FirstHome = () => {
         }}
         whileHover={{ scale: 1.05 }}
         className="font-raleway bg-[#188bff] text-white bottom-[30px] md:bottom-[50px] px-5 py-2 rounded-lg text-base font-medium transition-transform absolute md:left-[150px] left-30 transform -translate-x-1/2 z-20"
-        onClick={() => navigate("/bookNow")}
+        onClick={() => navigate("/services")}
         style={{ width: "200px" }}
       >
         {t("get_started")}
