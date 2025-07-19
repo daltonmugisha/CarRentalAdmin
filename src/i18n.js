@@ -8,13 +8,13 @@ i18n
   .use(LanguageDetector) // detect user language
   .use(initReactI18next) // pass the i18n instance to react-i18next
   .init({
-    fallbackLng: 'en',  // default language if detection fails
+    fallbackLng: 'en',  // default language fallback
     debug: true,        // turn off in production
     interpolation: {
       escapeValue: false, // react already safe from xss
     },
     backend: {
-      loadPath: '/locales/{{lng}}/translation.json', // path to translations
+      loadPath: '/locales/{{lng}}/translation.json', // path to translations files
     },
   });
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -11,36 +11,48 @@ const QuickButtons = () => {
   const location = useLocation();
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
 
+  // Start with English explicitly, then update after i18n ready
+  const [language, setLanguage] = useState("en");
 
-  const language = i18n.language || "en";
+  useEffect(() => {
+    setLanguage(i18n.language || "en");
+
+    const onLanguageChanged = (lng) => {
+      setLanguage(lng);
+    };
+
+    i18n.on("languageChanged", onLanguageChanged);
+
+    return () => {
+      i18n.off("languageChanged", onLanguageChanged);
+    };
+  }, [i18n]);
 
   const flagImages = {
     en: "../assets/images/usa.png",
-    fr: "../assets/images/fench.png",
+    fr: "../assets/images/french.png",
   };
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
     setMobileDropdownOpen(false);
+    setDesktopDropdownOpen(false);
   };
 
   const getActiveClass = (path) =>
-    location.pathname === path
-      ? "text-blue-600 font-semibold"
-      : "text-gray-700";
+    location.pathname === path ? "text-blue-600 font-semibold" : "text-gray-700";
 
   return (
-
     <>
-    {/* Desktop view */}
-    <div className="hidden md:flex space-x-4 items-center">
+      {/* Desktop view */}
+      <div className="hidden md:flex space-x-4 items-center">
         <div className="relative">
           <button
             onClick={() => setDesktopDropdownOpen(!desktopDropdownOpen)}
             className="flex ml-13 items-center space-x-2 px-4 py-2 text-gray-700 font-bold text-[12px] rounded-md border border-[#188bff]"
           >
             <img
-              src={flagImages[language]}
+              src={flagImages[language] || flagImages.en}
               alt="Flag"
               className="w-5 h-5 max-w-5 max-h-5 object-contain"
             />
@@ -49,13 +61,10 @@ const QuickButtons = () => {
           {desktopDropdownOpen && (
             <div
               style={{ borderRadius: "5px" }}
-              className="absolute left-10 mt-2 w-32 bg-white border border-[#188bff] shadow-lg text-[12px] text-gray-700 z-9999"
+              className="absolute left-10 mt-2 w-32 bg-white border border-[#188bff] shadow-lg text-[12px] text-gray-700 z-50"
             >
               <button
-        onClick={() => {
-          changeLanguage("en");
-          setDesktopDropdownOpen(false);
-        }}
+                onClick={() => changeLanguage("en")}
                 className="flex w-full items-center px-3 py-2 hover:bg-gray-200"
               >
                 <img
@@ -66,10 +75,7 @@ const QuickButtons = () => {
                 English
               </button>
               <button
-                onClick={() => {
-                changeLanguage("fr");
-                setDesktopDropdownOpen(false);
-              }}
+                onClick={() => changeLanguage("fr")}
                 className="flex w-full items-center px-3 py-2 hover:bg-gray-200"
               >
                 <img
@@ -85,15 +91,16 @@ const QuickButtons = () => {
 
         <Link to="/contact">
           <button className="px-4 py-2 font-bold rounded-md text-white bg-[#188bff]">
-          {t("common.contactUs")}
+            {t("common.contactUs")}
           </button>
         </Link>
 
-        <div className="">
+        <div>
           <ChatBot />
         </div>
       </div>
 
+      {/* Mobile menu button */}
       <button
         className="md:hidden text-blue-500 text-2xl"
         onClick={() => setIsOpen(true)}
@@ -124,7 +131,7 @@ const QuickButtons = () => {
               className="flex items-center space-x-2 px-3 py-2 text-gray-700 font-bold text-sm rounded-md border border-gray-300"
             >
               <img
-                src={flagImages[language]}
+                src={flagImages[language] || flagImages.en}
                 alt="Flag"
                 className="w-5 h-5 object-contain"
               />

@@ -90,11 +90,11 @@ export default function BusinessConsulting() {
             <FaPhoneAlt /> Want expert business guidance? Schedule a consultation!
           </button>
           <a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#139320] text-white px-6 py-3 rounded-lg shadow hover:opacity-90 flex items-center gap-2"
-          >
+  href="https://wa.me/250726300260"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
+>
             <img
               src="../assets/images/white.png"
               alt="WhatsApp"

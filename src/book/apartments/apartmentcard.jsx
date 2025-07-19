@@ -9,7 +9,6 @@ import {
   Form,
   Input,
   Select,
-  InputNumber,
   DatePicker,
 } from "antd";
 import { toast, ToastContainer } from "react-toastify";
@@ -23,6 +22,7 @@ import {
   EnvironmentOutlined,
   CalendarOutlined,
 } from "@ant-design/icons";
+import { FaHotel, FaCogs, FaClipboardCheck } from "react-icons/fa";
 import axios from "axios";
 
 const { Option } = Select;
@@ -44,7 +44,12 @@ const ApartmentCard = () => {
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [form] = Form.useForm();
   const [budgetType, setBudgetType] = useState(null);
-    const [locationType, setLocationType] = useState(null);
+  const [locationType, setLocationType] = useState(null);
+  const [expanded, setExpanded] = useState({
+    belief: false,
+    services: false,
+    booking: false,
+  });
 
   const handleBookNow = (apartment) => {
     setSelectedApartment(apartment);
@@ -55,6 +60,8 @@ const ApartmentCard = () => {
     setShowModal(false);
     setSelectedApartment(null);
     form.resetFields();
+    setBudgetType(null);
+    setLocationType(null);
   };
 
   const handleBudgetChange = (value) => {
@@ -64,10 +71,15 @@ const ApartmentCard = () => {
     }
   };
 
+  const toggleExpand = (id) => {
+    setExpanded((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (values) => {
     try {
-      const values = await form.validateFields();
       const [checkinDate, checkoutDate] = values.date_range || [];
 
       const payload = {
@@ -92,58 +104,105 @@ const ApartmentCard = () => {
       form.resetFields();
       setBudgetType(null);
       setLocationType(null);
+      setShowModal(false);
+      setSelectedApartment(null);
     } catch (err) {
       console.error(err);
       toast.error("❌ Failed to submit apartment request");
     }
   };
 
+  const InfoCard = ({ icon, title, content, id, titleColor = "text-[#188bff]" }) => {
+    const isExpanded = expanded[id];
+    return (
+      <div
+        className="bg-white border border-blue-100 rounded-2xl shadow-md p-6 hover:shadow-lg transition duration-300 cursor-pointer relative"
+        onClick={() => toggleExpand(id)}
+      >
+        <div className="flex items-start gap-3 mb-4">
+          <div className={`${titleColor} text-2xl mt-1`}>{icon}</div>
+          <h3 className={`text-xl font-bold ${titleColor}`}>{title}</h3>
+        </div>
+
+        <div
+          className={`text-gray-700 text-sm text-left leading-relaxed overflow-hidden transition-all duration-300 ${
+            isExpanded ? "max-h-[800px]" : "max-h-[120px]"
+          }`}
+        >
+          <div className={`${!isExpanded ? "fade-bottom relative" : ""}`}>{content}</div>
+        </div>
+
+        <div
+          className={`${titleColor} text-sm font-medium mt-3 underline`}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleExpand(id);
+          }}
+        >
+          {isExpanded ? "View Less" : "View More"}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="px-4">
-      {/* Custom Button */}
-     <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 md:p-10 mb-10 shadow-sm">
-  <h3 className="text-3xl font-extrabold text-blue-700 mb-4">
-    Why Settle for Ordinary, When You Deserve Exceptional?
-  </h3>
-  
-  <p className="text-gray-700 text-lg leading-relaxed mb-6">
-    At <strong className="text-blue-600">Bonet Elite Services</strong>, we believe travel is more than movement — 
-    it's an experience that should reflect your standards, lifestyle, and goals. Whether you're coming for business, 
-    leisure, or a life moment, your accommodation should support who you are and what you value: <strong>comfort</strong>, 
-    <strong> class</strong>, <strong>privacy</strong>, and <strong>efficiency</strong>.
-  </p>
+      {/* Info Cards */}
+      <div className="grid md:grid-cols-3 gap-6 mb-10">
+        <InfoCard
+          id="belief"
+          icon={<FaHotel />}
+          title="Why Settle for Ordinary?"
+          titleColor="text-[#188bff]"
+          content={
+            <>
+              At <span className="text-[#188bff] font-medium">Bonet Elite Services</span>, we believe travel is more than movement — it's an experience that should reflect your standards, lifestyle, and goals. Whether you're coming for business, leisure, or a life moment, your accommodation should support who you are and what you value — <strong>comfort</strong>, <strong>class</strong>, <strong>privacy</strong>, and <strong>efficiency</strong>.
+            </>
+          }
+        />
+        <InfoCard
+          id="services"
+          icon={<FaCogs />}
+          title="What We Do Differently"
+          titleColor="text-[#188bff]"
+          content={
+            <>
+              We don’t just book hotels. We craft custom stays that fit you — your schedule, your preferences, and your priorities. From the moment you land to the moment you check out, we make sure every detail works in your favor.
+              <ul className="list-disc list-outside pl-5 mt-3 space-y-1">
+                <li>Premium hotel selection tailored to your request</li>
+                <li>Flexibility with check-in/out times and services</li>
+                <li>Executive transport and airport pickup on request</li>
+                <li>Room setup for business, family, or special occasions</li>
+                <li>Personalized assistance every step of the way</li>
+              </ul>
+            </>
+          }
+        />
+        <InfoCard
+          id="booking"
+          icon={<FaClipboardCheck />}
+          title="How to Book"
+          titleColor="text-[#188bff]"
+          content={
+            <>
+              Tell us what you’re looking for — hotel type, location, preferences — and we’ll come back to you with a customized proposal that matches your standards. No limits, no pressure, just curated comfort. Fill out the short form below and let us take care of the rest.
+            </>
+          }
+        />
+      </div>
 
-  <div className="border-t border-blue-200 pt-6 mb-6">
-    <h4 className="text-2xl font-semibold text-blue-600 mb-3">What We Do Differently</h4>
-    <ul className="list-disc list-inside text-gray-700 text-base leading-loose">
-      <li>Premium hotel selection tailored to your request</li>
-      <li>Flexibility with check-in/out times and services</li>
-      <li>Executive transport and airport pickup on request</li>
-      <li>Room setup for business, family, or special occasions</li>
-      <li>Personalized assistance every step of the way</li>
-    </ul>
-  </div>
-
-  <div className="border-t border-blue-200 pt-6 mb-6">
-    <h4 className="text-2xl font-semibold text-blue-600 mb-3">How to Book</h4>
-    <p className="text-gray-700 text-base leading-relaxed">
-      Tell us what you’re looking for — hotel type, location, preferences — and we’ll come back to
-      you with a customized proposal that matches your standards.
-      <br />
-      <strong className="text-blue-600">Click the "Book Hotel Accommodation" button to get started.</strong>
-    </p>
-  </div>
-
-  <div className="flex justify-end">
-    <button
-      onClick={() => setShowCustomModal(true)}
-      className="bg-gradient-to-r from-blue-600 to-sky-500 text-white px-6 py-3 rounded-lg shadow-md font-semibold hover:from-blue-700 hover:to-sky-600 transition-all duration-300"
-    >
-      Book Appartment Accommodation
-    </button>
-  </div>
-</div>
-
+      {/* CTA Button */}
+      <div className="text-center mb-10">
+        <h4 className="text-xl font-semibold text-[#188bff] mb-4">
+          Ready to experience premium comfort?
+        </h4>
+        <Button
+          onClick={() => setShowCustomModal(true)}
+          className="bg-gradient-to-r from-blue-600 to-sky-500 text-white px-8 py-3 rounded-lg shadow-lg font-semibold hover:from-blue-700 hover:to-sky-600 transition-all duration-300"
+        >
+          Book Apartment Accommodation
+        </Button>
+      </div>
 
       {/* Apartment Cards */}
       <Row gutter={[16, 16]}>
@@ -157,20 +216,15 @@ const ApartmentCard = () => {
                   src={apartment.image}
                   className="h-60 object-cover w-full"
                   onError={(e) =>
-                    (e.target.src =
-                      "https://via.placeholder.com/300x200?text=Apartment+Image")
+                    (e.target.src = "https://via.placeholder.com/300x200?text=Apartment+Image")
                   }
                 />
               }
               className="shadow-md rounded-md"
             >
-              <h1 className="text-lg font-semibold text-blue-600">
-                {apartment.name}
-              </h1>
+              <h1 className="text-lg font-semibold text-blue-600">{apartment.name}</h1>
               <p className="text-sm text-gray-600">{apartment.location}</p>
-              <p className="text-blue-600 font-bold mt-1">
-                {/* ${apartment.price} USD */}
-              </p>
+              <p className="text-blue-600 font-bold mt-1">${apartment.price} USD</p>
               <Button
                 className="mt-3 w-full bg-blue-500 hover:bg-blue-600"
                 onClick={() => handleBookNow(apartment)}
@@ -186,204 +240,172 @@ const ApartmentCard = () => {
       <Modal
         title={`Booking for ${selectedApartment?.name}`}
         open={showModal}
-        onCancel={closeModal}  
+        onCancel={closeModal}
         footer={null}
         destroyOnClose
       >
-        <Form layout="vertical" form={form}>
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Full Name"
-                        name="full_name"
-                        rules={[{ required: true }]}
-                      >
-                        <Input prefix={<UserOutlined />} placeholder="Full Name" />
-                      </Form.Item>
-                    </Col>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Email"
-                        name="email"
-                        rules={[{ required: true, type: "email" }]}
-                      >
-                        <Input prefix={<MailOutlined />} placeholder="Email Address" />
-                      </Form.Item>
-                    </Col>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Phone"
-                        name="phone"
-                        rules={[{ required: true }]}
-                      >
-                        <Input prefix={<PhoneOutlined />} placeholder="Phone Number" />
-                      </Form.Item>
-                    </Col>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Guests"
-                        name="guests"
-                        rules={[{ required: true }]}
-                      >
-                        <Input type="number" min={1} placeholder="e.g. 2" />
-                      </Form.Item>
-                    </Col>
-                  </Row>
-                  <Form.Item
-                                label="Transport"
-                                name="transport"
-                                rules={[{ required: true, message: "Select Transport" }]}
-                              >
-                                <Select placeholder="Select Transport">
-                                  <Option value="Executive Sedans – First-Class (VIP)">Executive Sedans – First-Class (VIP)</Option>
-                                  <Option value="Luxury SUVs – First-Class (VIP)">Luxury SUVs – First-Class (VIP)</Option>
-                                  <Option value="Business-Class Sedans – Second-Class (Executive)">Business-Class Sedans – Second-Class (Executive)</Option>
-                                  <Option value="Reliable SUVs – Second-Class (Business & NGO Use)">Reliable SUVs – Second-Class (Business & NGO Use)</Option>
-                                  <Option value="Luxury Vans – VIP Group Transport">Luxury Vans – VIP Group Transport</Option>
-                                </Select>
-                              </Form.Item>
-        
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Purpose of Stay"
-                        name="purpose_of_stay"
-                        rules={[{ required: true }]}
-                      >
-                        <Select placeholder="Select purpose">
-                          <Option value="business">Business Travel</Option>
-                          <Option value="honeymoon">Honeymoon / Romantic</Option>
-                          <Option value="family">Family Vacation</Option>
-                          <Option value="diplomatic">Diplomatic Visit</Option>
-                          <Option value="vip_event">VIP Event</Option>
-                        </Select>
-                      </Form.Item>
-                    </Col>
-        
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Preferred Location"
-                        name="preferred_location"
-                        rules={[{ required: true }]}
-                      >
-                        <Select
-                          placeholder="Choose location"
-                          onChange={(value) => {
-                            setLocationType(value);
-                            if (value !== "other") {
-                              form.setFieldsValue({ custom_location: undefined });
-                            }
-                          }}
-                        >
-                          <Option value="kcc">Kigali City Center</Option>
-                          <Option value="embassy">Embassy Area</Option>
-                          <Option value="vision_city">Vision City</Option>
-                          <Option value="musanze">Musanze</Option>
-                          <Option value="lake_kivu">Lake Kivu</Option>
-                          <Option value="other">Other</Option>
-                        </Select>
-                      </Form.Item>
-        
-                      {locationType === "other" && (
-                        <Form.Item
-                          name="custom_location"
-                          rules={[{ required: true }]}
-                        >
-                          <Input placeholder="Custom Location" />
-                        </Form.Item>
-                      )}
-                    </Col>
-        
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Location (Province, District)"
-                        name="location"
-                        rules={[{ required: true }]}
-                      >
-                        <Input prefix={<EnvironmentOutlined />} placeholder="e.g., Kigali, Gasabo" />
-                      </Form.Item>
-                    </Col>
-        
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Stay Dates"
-                        name="date_range"
-                        rules={[{ required: true }]}
-                      >
-                        <RangePicker className="w-full" suffixIcon={<CalendarOutlined />} />
-                      </Form.Item>
-                    </Col>
-                  </Row>
-        
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Room Type"
-                        name="room_type"
-                        rules={[{ required: true }]}
-                      >
-                        <Select placeholder="Select room type">
-                          <Option value="executive">Executive Room</Option>
-                          <Option value="deluxe">Deluxe Room</Option>
-                          <Option value="penthouse">Penthouse Suite</Option>
-                          <Option value="villa">Private Villa</Option>
-                        </Select>
-                      </Form.Item>
-                    </Col>
-        
-                    <Col xs={24} sm={12}>
-                      <Form.Item
-                        label="Budget (Per Night)"
-                        name="budget_range"
-                        rules={[{ required: true }]}
-                      >
-                        <Select placeholder="Select budget" onChange={handleBudgetChange}>
-                          <Option value="150_200">$150 – $200</Option>
-                          <Option value="200_400">$200 – $400</Option>
-                          <Option value="400_plus">$400+</Option>
-                          <Option value="custom">Custom</Option>
-                        </Select>
-                      </Form.Item>
-        
-                      {budgetType === "custom" && (
-                        <Form.Item
-                          name="custom_budget"
-                          rules={[
-                            { required: true, message: "Enter budget amount" },
-                            { pattern: /^\d+$/, message: "Only numbers allowed" },
-                          ]}
-                        >
-                          <Input placeholder="Enter custom budget $" type="number" />
-                        </Form.Item>
-                      )}
-                    </Col>
-                  </Row>
-        
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24}>
-                      <Form.Item
-                        label="Special Needs or Notes"
-                        name="special_needs"
-                      >
-                        <Input.TextArea rows={3} placeholder="Write anything important..." />
-                      </Form.Item>
-                    </Col>
-                  </Row>
-        
-                  <Row>
-                    <Col span={24} className="text-center mt-4">
-                      <Button
-                        type="primary"
-                        htmlType="submit"
-                        size="large"
-                        onClick={handleSubmit}
-                        className="px-10 rounded-full bg-gradient-to-r from-blue-600 to-green-500"
-                      >
-                        Submit Request
-                      </Button>
-                    </Col>
-                  </Row>
-                </Form>
+        <Form layout="vertical" form={form} onFinish={handleSubmit}>
+          <Row gutter={[16, 16]}>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Full Name" name="full_name" rules={[{ required: true }]}>
+                <Input prefix={<UserOutlined />} placeholder="Full Name" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Email" name="email" rules={[{ required: true, type: "email" }]}>
+                <Input prefix={<MailOutlined />} placeholder="Email Address" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Phone" name="phone" rules={[{ required: true }]}>
+                <Input prefix={<PhoneOutlined />} placeholder="Phone Number" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Guests" name="guests" rules={[{ required: true }]}>
+                <Input type="number" min={1} placeholder="e.g. 2" />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Form.Item
+            label="Transport"
+            name="transport"
+            rules={[{ required: true, message: "Select Transport" }]}
+          >
+            <Select placeholder="Select Transport">
+              <Option value="Executive Sedans – First-Class (VIP)">
+                Executive Sedans – First-Class (VIP)
+              </Option>
+              <Option value="Luxury SUVs – First-Class (VIP)">Luxury SUVs – First-Class (VIP)</Option>
+              <Option value="Business-Class Sedans – Second-Class (Executive)">
+                Business-Class Sedans – Second-Class (Executive)
+              </Option>
+              <Option value="Reliable SUVs – Second-Class (Business & NGO Use)">
+                Reliable SUVs – Second-Class (Business & NGO Use)
+              </Option>
+              <Option value="Luxury Vans – VIP Group Transport">Luxury Vans – VIP Group Transport</Option>
+            </Select>
+          </Form.Item>
+
+          <Row gutter={[16, 16]}>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Purpose of Stay" name="purpose_of_stay" rules={[{ required: true }]}>
+                <Select placeholder="Select purpose">
+                  <Option value="business">Business Travel</Option>
+                  <Option value="honeymoon">Honeymoon / Romantic</Option>
+                  <Option value="family">Family Vacation</Option>
+                  <Option value="diplomatic">Diplomatic Visit</Option>
+                  <Option value="vip_event">VIP Event</Option>
+                </Select>
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} sm={12}>
+              <Form.Item
+                label="Preferred Location"
+                name="preferred_location"
+                rules={[{ required: true }]}
+              >
+                <Select
+                  placeholder="Choose location"
+                  onChange={(value) => {
+                    setLocationType(value);
+                    if (value !== "other") {
+                      form.setFieldsValue({ custom_location: undefined });
+                    }
+                  }}
+                >
+                  <Option value="kcc">Kigali City Center</Option>
+                  <Option value="embassy">Embassy Area</Option>
+                  <Option value="vision_city">Vision City</Option>
+                  <Option value="musanze">Musanze</Option>
+                  <Option value="lake_kivu">Lake Kivu</Option>
+                  <Option value="other">Other</Option>
+                </Select>
+              </Form.Item>
+
+              {locationType === "other" && (
+                <Form.Item name="custom_location" rules={[{ required: true }]}>
+                  <Input placeholder="Custom Location" />
+                </Form.Item>
+              )}
+            </Col>
+
+            <Col xs={24} sm={12}>
+              <Form.Item
+                label="Location (Province, District)"
+                name="location"
+                rules={[{ required: true }]}
+              >
+                <Input prefix={<EnvironmentOutlined />} placeholder="e.g., Kigali, Gasabo" />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} sm={12}>
+              <Form.Item label="Stay Dates" name="date_range" rules={[{ required: true }]}>
+                <RangePicker className="w-full" suffixIcon={<CalendarOutlined />} />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Row gutter={[16, 16]}>
+            <Col xs={24} sm={12}>
+              <Form.Item label="Room Type" name="room_type" rules={[{ required: true }]}>
+                <Select placeholder="Select room type">
+                  <Option value="executive">Executive Room</Option>
+                  <Option value="deluxe">Deluxe Room</Option>
+                  <Option value="penthouse">Penthouse Suite</Option>
+                  <Option value="villa">Private Villa</Option>
+                </Select>
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} sm={12}>
+              <Form.Item label="Budget (Per Night)" name="budget_range" rules={[{ required: true }]}>
+                <Select placeholder="Select budget" onChange={handleBudgetChange}>
+                  <Option value="150_200">$150 – $200</Option>
+                  <Option value="200_400">$200 – $400</Option>
+                  <Option value="400_plus">$400+</Option>
+                  <Option value="custom">Custom</Option>
+                </Select>
+              </Form.Item>
+
+              {budgetType === "custom" && (
+                <Form.Item
+                  name="custom_budget"
+                  rules={[
+                    { required: true, message: "Enter budget amount" },
+                    { pattern: /^\d+$/, message: "Only numbers allowed" },
+                  ]}
+                >
+                  <Input placeholder="Enter custom budget $" type="number" />
+                </Form.Item>
+              )}
+            </Col>
+          </Row>
+
+          <Row gutter={[16, 16]}>
+            <Col xs={24}>
+              <Form.Item label="Special Needs or Notes" name="special_needs">
+                <Input.TextArea rows={3} placeholder="Write anything important..." />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Row>
+            <Col span={24} className="text-center mt-4">
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                className="px-10 rounded-full bg-gradient-to-r from-blue-600 to-green-500"
+              >
+                Submit Request
+              </Button>
+            </Col>
+          </Row>
+        </Form>
       </Modal>
 
       {/* Custom Modal with Form */}

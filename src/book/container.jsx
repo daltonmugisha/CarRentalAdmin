@@ -10,7 +10,6 @@ import TransportCard from "./transport/transportcard";
 import TransportMore from "./transport/transportmore";
 import TourTypeSelector from "../tour/tourcard";
 import TransportForm from "../tour/tourtransportform";
-// import CustomCard from "./custom/CustomCard";
 
 
 const ContainerWithButtons = () => {
