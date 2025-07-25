@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState ,useEffect} from "react";
+import {useLocation} from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
@@ -38,6 +39,23 @@ const ContainerWithButtons = () => {
       setShowDetailsMobile(true);
     }
   };
+  const location = useLocation();
+
+useEffect(() => {
+  const hash = location.hash;
+
+  if (hash === "#tourism") {
+    setActiveComponent("tourism");
+
+    setTimeout(() => {
+      const elem = document.getElementById("tourism");
+      if (elem) {
+        elem.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 300); 
+  }
+}, [location]);
+
 
   const bookApartment = (apartment) => {
     setBookedApartment(apartment);
@@ -126,9 +144,13 @@ const ContainerWithButtons = () => {
       {activeComponent === "transport" && bookedTransport && (
         <TransportMore bookedTransport={bookedTransport} goBack={goBackFromMobileDetail} />
       )}
-      {activeComponent === "tourism" && tourData && (
+      
+      <div id="tourism">
+  {activeComponent === "tourism" && tourData && (
         <TourMore tourData={tourData} goBack={() => setTourData(null)} />
       )}
+</div>
+
       {/* {activeComponent === "custom" && customData && (
         // <TourMore customData={customData} goBack={() => setCustomData(null)} />
       )} */}

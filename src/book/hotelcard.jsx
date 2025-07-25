@@ -270,9 +270,9 @@ const HotelCard = () => {
                 {hotel.hotel_name}
               </h1>
               <p className="text-sm text-gray-600">{hotel.location}</p>
-              <p className="text-blue-600 font-bold">
+              {/* <p className="text-blue-600 font-bold">
                 {hotel.price} {hotel.currency}
-              </p>
+              </p> */}
               <Button
                 className="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white"
                 onClick={() => handleBookNow(hotel)}

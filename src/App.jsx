@@ -62,6 +62,13 @@ import BlogDetail from "./blogDetail";
 import AdvertisementPopup from "./adv";
 import SecondService from "./services/secondservice";
 import ThirdService from "./services/thirdservice";
+// import Header from "./components/header";
+
+
+
+//contxt
+// import { HotelProvider } from './context/HotelContext'; // Import provider
+// import HotelCard from './book/HotelCard'; // Import component
 
 
 function App() {
@@ -70,13 +77,13 @@ function App() {
   const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
   return (
         <div className="bg-white min-h-screen text-center text-white">
-        {shouldShowNavbar && <Navbar />}{/* Conditionally render the Navbar */}
+        {shouldShowNavbar && <Navbar />}
           <Routes>
             <Route path="/" element={
               <>
               <ToastContainer position="top-right" autoClose={3000}  />
-                <LiveChatButton/>
-                <AdvertisementPopup />
+               
+                {/* <AdvertisementPopup /> */}
                 <FirstHome />
                 <Services />
                 <WhyChooseBonet/>
@@ -111,8 +118,7 @@ function App() {
                 <MeetOurFounder />
                 <Testimonials />
                 <Gallery/>
-                <SuperFooter />
-                {/* <LiveChatButton/> */}
+                {/* <SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
@@ -143,51 +149,44 @@ function App() {
             <FirstService />
             <ContainerWithButtons/>
             <Gallery/>
-            <SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/contact" element={
               <>
-            <FirstService /><ContactUs /><GoogleMapEmbed /><MapComponent/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><ContactUs /><GoogleMapEmbed /><MapComponent/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/travel" element={
               <>
             <FirstService />
-            <HotelHospitality/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <HotelHospitality/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/investment" element={
               <>
-            <FirstService /><InvestmentBusinessSetup/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><InvestmentBusinessSetup/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/consulting" element={
               <>
-            <FirstService /><BusinessConsulting/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><BusinessConsulting/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/hrsupport" element={
               <>
-            <FirstService /><HRAdminSupport/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><HRAdminSupport/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             <Route path="/customer" element={
               <>
-            <FirstService /><Customer/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><Customer/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
@@ -195,8 +194,7 @@ function App() {
             <Route path="/business" element={
               <>
             <FirstService />
-            <Busines/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <Busines/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
@@ -212,56 +210,49 @@ function App() {
 
             <Route path="/res-business" element={
               <>
-            <FirstService /><Business/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><Business/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
            
            <Route path="/res-leveraging" element={
               <>
-            <FirstService /><LevelAging/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><LevelAging/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
 
             <Route path="/res-recomm" element={
               <>
-            <FirstService /><Recommendation/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><Recommendation/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
 
             <Route path="/blog-investment" element={
               <>
-            <FirstService /><InvestmentOpportunities/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><InvestmentOpportunities/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
 
             <Route path="/blog-travel-tips" element={
               <>
-            <FirstService /><TravelTips/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><TravelTips/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
             
             <Route path="/blog-business" element={
               <>
-            <FirstService /><InvestingInRwanda/><BusinessRegistration/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><InvestingInRwanda/><BusinessRegistration/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />
 
             <Route path="/map" element={
               <>
-            <FirstService /><MapComponent/><SuperFooter />
-            {/* <LiveChatButton/> */}
+            {/* <FirstService /><MapComponent/><SuperFooter /><LiveChatButton/> */}
 
               </>
             } />

@@ -224,7 +224,7 @@ const ApartmentCard = () => {
             >
               <h1 className="text-lg font-semibold text-blue-600">{apartment.name}</h1>
               <p className="text-sm text-gray-600">{apartment.location}</p>
-              <p className="text-blue-600 font-bold mt-1">${apartment.price} USD</p>
+              {/* <p className="text-blue-600 font-bold mt-1">${apartment.price} USD</p> */}
               <Button
                 className="mt-3 w-full bg-blue-500 hover:bg-blue-600"
                 onClick={() => handleBookNow(apartment)}
