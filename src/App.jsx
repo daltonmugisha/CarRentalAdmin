@@ -75,7 +75,6 @@ function App() {
             <Route path="/" element={
               <>
               <ToastContainer position="top-right" autoClose={3000}  />
-                <LiveChatButton/>
                 <AdvertisementPopup />
                 <FirstHome />
                 <Services />
