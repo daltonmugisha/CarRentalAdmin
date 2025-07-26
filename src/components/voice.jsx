@@ -57,7 +57,7 @@ const ElitePopup = () => {
                 </div>
                 <div>
                   <p className="text-sm">Chat with customer support</p>
-                  <p className="font-bold">Bonet Elite Service Chatbot</p>
+                  <p className="font-bold">Bonet Elite Service Chatbot uuekjlajkd</p>
                 </div>
               </div>
               <button onClick={() => setShowChat(false)} className="text-white text-2xl font-bold">&times;</button>

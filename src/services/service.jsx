@@ -75,12 +75,12 @@ function ServicesPage() {
 
               {selectedService === index && (
                 <div className="mt-3 w-full flex flex-col items-center">
-                  <p className="text-gray-700 text-sm border-t pt-3">
+                  <p className="text-gray-700 text-sm border-t pt-3 font-Inder">
                     {service.details}
                   </p>
 
                   <button
-                    className="mt-4 bg-[#188bff] text-white font-semibold cursor-pointer rounded-lg w-30 h-10"
+                    className="mt-4 bg-[#188bff] text-white font-semibold text-Boogaloo cursor-pointer rounded-lg w-30 h-10"
                     onClick={() => navigate(service.route)}
                   >
                     {t("service.more")}

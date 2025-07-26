@@ -56,18 +56,13 @@ const AdvertisementPopup = () => {
               alt={ad.image}
               className="w-full h-40 object-cover"
             />
-            <button
-              onClick={handleClose}
-              className="absolute top-1 right-2 text-white text-xl font-bold bg-black bg-opacity-50 rounded-full px-2"
-            >
-              &times;
-            </button>
+           
           </div>
           <div className="p-3">
-            <h3 className="text-lg font-semibold text-gray-800">
+            <h3 className="text-lg font-bold text-boogalo text-gray-800">
               {ad.adv_title}
             </h3>
-            <p className="text-sm text-gray-600">{ad.subtitle}</p>
+            <p className="text-sm  text-4xl text-Inder text-gray-600">{ad.subtitle}</p>
           </div>
         </motion.div>
       )}

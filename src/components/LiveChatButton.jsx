@@ -15,6 +15,7 @@ const LiveChatButton = () => {
   const [messages, setMessages] = useState([]);
   const [clientId, setClientId] = useState(null);
   const [isTyping, setIsTyping] = useState(false);
+  const [firstMessageSent, setFirstMessageSent] = useState("");
 
   useEffect(() => {
     let id = localStorage.getItem("livechat_client_id");

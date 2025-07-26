@@ -14,7 +14,7 @@ const FirstHome = () => {
   const typingSpeed = 100;
   const deletingSpeed = 50;
 
-  // Advertisement state
+ 
   const [ads, setAds] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAd, setShowAd] = useState(false);
@@ -91,13 +91,13 @@ const FirstHome = () => {
     >
       {/* 🔲 Overlay */}
       <div className="absolute inset-0 bg-black/60 flex flex-col justify-center text-left px-4 sm:px-8 lg:px-12 z-10">
-        <h1 className="font-raleway lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl font-bold bg-[#188bff] bg-clip-text text-transparent max-w-[400px] leading-tight">
+        <h1 className="font-Inder lg:max-w-[450px] lg:text-[45px] text-[40px] h-[120px] sm:text-4xl  bg-[#188bff] bg-clip-text text-transparent max-w-[800px] leading-tight">
           {displayText}
         </h1>
-        <p className="font-raleway text-2xl italic text-gray-300 mb-4 md:max-6xl">
+        <p className="font-Inder text-2xl italic text-gray-300 mb-4 md:max-6xl">
           {t("subtitle")}
         </p>
-        <p className="font-roboto text-gray-200 max-w-[30pc]">
+        <p className="font-Inder text-gray-200 max-w-[30pc]">
           {t("description")}
         </p>
       </div>
@@ -139,18 +139,18 @@ const FirstHome = () => {
                 alt={ad.image}
                 className="w-full h-full object-cover"
               />
-              <button
+              {/* <button
                 onClick={handleCloseAd}
                 className="absolute top-1 right-2 text-black text-xl font-bold bg-gray bg-opacity-50 rounded-full px-2"
               >
                 &times;
-              </button>
+              </button> */}
             </div>
             <div className="p-3">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-white font-poetsen">
                 {ad.adv_title}
               </h3>
-              <p className="text-sm text-[#f5f5f5]">{ad.subtitle}</p>
+              <p className="text-sm text-[#f5f5f5] text-4xl font-poetsen">{ad.subtitle}</p>
             </div>
           </motion.div>
         )}
