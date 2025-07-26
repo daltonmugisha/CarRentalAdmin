@@ -195,12 +195,6 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
       <motion.button
         onClick={() => {
           setShowChat(true)
-          // save the random secret key to local storage or cooky with or to last for 30 days
-
-
-       
-   
-
         }}
         className="fixed bottom-[3.25rem] right-10 flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-5 py-3 rounded-full shadow-xl z-[9999]"
         initial={{ scale: 0.9, opacity: 0 }}
@@ -223,7 +217,6 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
         </AnimatePresence>
       </motion.button>
 
-      {/* Intro Modal */}
       {isOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999]">
           <div
@@ -273,7 +266,7 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
       {/* Chat Window */}
       {showChat && (
         <div className="fixed bottom-5 right-5 w-96 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col z-[9999]">
-          {/* Header with ❓ icon */}
+
           <div className="p-4 bg-blue-600 text-white rounded-t-2xl shadow-md flex items-center justify-between">
             <div className="flex items-center gap-3">
             <div className="bg-white w-10 h-10 rounded-full">
@@ -353,7 +346,7 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
                   className={`absolute top-0 w-0 h-0 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent ${
                     m.from === "me"
                       ? ""
-                      : "left-[-10px] border-r-[10px] border-r-white"
+                      : ""
                   }`}
                 />
                 <div ref={messagesEndRef} />
@@ -390,7 +383,7 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
             {backendMessages.map((m, i) => (
               <div
                 key={i}
-                className={`w-fit max-w-[75%] px-4 py-2 text-sm rounded-2xl relative break-words font-lato ${
+                className={`relative min-w-[2%] max-w-fit px-3 py-3 rounded-2xl shadow-md break-words text-sm ${
                   m.sender_type === "customer"
                     ? "ml-auto bg-blue-500 text-white rounded-br-none"
                     : "mr-auto bg-white text-gray-800 rounded-bl-none"
@@ -405,7 +398,7 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
                   className={`absolute top-0 w-0 h-0 border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent ${
                     m.sender_type === "customer"
                       ? ""
-                      : "left-[-10px] border-r-[10px] border-r-white"
+                      : ""
                   }`}
                 />
                   <div ref={messagesEndRef} />
@@ -423,8 +416,8 @@ const formattedDate = theDate.toISOString().slice(0, 19).replace("T", " ");
           <div className="p-3 bg-white border-t border-gray-300 flex items-center gap-2 rounded-b-1xl">
             <input
               type="text"
-              className="flex-1 px-4 py-2 border border-gray-300 text-black rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder={t("chatbot.askPlaceholder") || "Type your message..."}
+              className="flex-1 px-4 py-2 border border-gray-300 text-gray-900  rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              placeholder={ "Type your message..."}
               value={firstMessageSent}
             
               onChange={(e)=> setFirstMessageSent(e.target.value)}

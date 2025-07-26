@@ -106,7 +106,7 @@ const LiveChatButton = () => {
             </button>
             <h2 className="text-lg font-bold text-blue-600">Bonet Elite Service</h2>
             <p className="mt-2 text-gray-700">
-              You're about to open a Live Chat with our AI assistant.
+              
             </p>
             <div className="flex items-center mt-4">
               <input

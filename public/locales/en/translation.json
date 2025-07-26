@@ -293,10 +293,12 @@
         "image": "/assets/images/transfertsaroporttransportpriv.jpg"
       },
       {
-        "title": "Personalized Tour Guides",
+        "title": "Personalized Tourism Guides",
         "subtitle": "Explore Rwanda’s best destinations with expert guides.",
         "description": "Discover Rwanda’s breathtaking landscapes, cultural heritage, and wildlife with knowledgeable local guides.",
-        "image": "/assets/images/guidestouristiquespersonnaliss.jpg"
+        "image": "/assets/images/guidestouristiquespersonnaliss.jpg",
+        "BookButton":"Book A Tourism"
+
       },
       {
         "title": "Luxury & VIP Elite Services",
