@@ -90,6 +90,7 @@ export default function InvestmentBusinessSetup() {
       >
         Investment & Business Setup
       </Typography.Title>
+
       <div className="flex justify-center mt-5 mb-10">
         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
           <button
@@ -153,9 +154,10 @@ export default function InvestmentBusinessSetup() {
         ))}
       </div>
 
+      {/* Popup Form Modal */}
       {isPopupOpen && (
-        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md relative">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-start sm:items-center justify-center p-4 pt-8 sm:pt-0 overflow-auto">
+          <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md relative mt-4 sm:mt-0 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setIsPopupOpen(false)}
               className="absolute top-2 right-2 text-gray-600 hover:text-black"

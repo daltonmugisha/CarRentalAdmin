@@ -1,15 +1,8 @@
-import axios from "axios";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { FaPhoneAlt, FaTimes } from "react-icons/fa";
-import {
-  Form,
-  Input,
-  Button,
-  Typography,
-  notification,
-} from "antd";
+import { Form, Input, Button, Typography } from "antd";
 import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
 import "react-toastify/dist/ReactToastify.css";
 
 const services = [
@@ -48,7 +41,6 @@ const services = [
 ];
 
 export default function BusinessConsulting() {
-  const { t } = useTranslation();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [form] = Form.useForm();
 
@@ -77,7 +69,11 @@ export default function BusinessConsulting() {
       <Typography.Title
         level={2}
         className="text-center text-transparent bg-clip-text bg-[#188bff] mb-10"
-        style={{ backgroundImage: "linear-gradient(to right, #188bff, #4fc3f7)", WebkitBackgroundClip: "text", color: "transparent" }}
+        style={{
+          backgroundImage: "linear-gradient(to right, #188bff, #4fc3f7)",
+          WebkitBackgroundClip: "text",
+          color: "transparent",
+        }}
       >
         Business Consulting
       </Typography.Title>
@@ -90,11 +86,11 @@ export default function BusinessConsulting() {
             <FaPhoneAlt /> Want expert business guidance? Schedule a consultation!
           </button>
           <a
-  href="https://wa.me/250726300260"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
->
+            href="https://wa.me/250726300260"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 bg-[#139320] text-white rounded-lg shadow hover:opacity-80 flex items-center"
+          >
             <img
               src="../assets/images/white.png"
               alt="WhatsApp"
@@ -129,9 +125,12 @@ export default function BusinessConsulting() {
         ))}
       </div>
 
+      {/* Popup Modal */}
       {isPopupOpen && (
-        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md relative">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-start sm:items-center justify-center p-4 pt-8 sm:pt-0 overflow-auto">
+          <div
+            className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md relative mt-4 sm:mt-0 max-h-[90vh] overflow-y-auto"
+          >
             <button
               onClick={() => setIsPopupOpen(false)}
               className="absolute top-3 right-3 text-gray-600 hover:text-black"
@@ -139,18 +138,14 @@ export default function BusinessConsulting() {
               <FaTimes className="w-5 h-5" />
             </button>
 
-            <Typography.Title level={4} className="text-[#188bff]">
+            <Typography.Title level={4} className="text-[#188bff] mb-2">
               Business Consulting
             </Typography.Title>
             <p className="text-sm text-gray-500 mb-4">
               Fill out this form and we’ll reach out shortly
             </p>
 
-            <Form
-              layout="vertical"
-              form={form}
-              onFinish={handleSubmit}
-            >
+            <Form layout="vertical" form={form} onFinish={handleSubmit}>
               <Form.Item
                 label="Full Names"
                 name="fullnames"
@@ -190,9 +185,7 @@ export default function BusinessConsulting() {
               </Form.Item>
 
               <div className="flex justify-end gap-3">
-                <Button onClick={() => setIsPopupOpen(false)}>
-                  Cancel
-                </Button>
+                <Button onClick={() => setIsPopupOpen(false)}>Cancel</Button>
                 <Button type="primary" htmlType="submit" className="bg-[#188bff]">
                   Submit
                 </Button>
