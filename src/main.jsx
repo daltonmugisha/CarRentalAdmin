@@ -1,15 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom' 
-import './index.css'
+// src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
-import './i18n';
+import './index.css'
+import './styles/scrollbar.css';
 
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter> {/* ✅ wrap App here */}
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
       <App />
-    </BrowserRouter>
-  </StrictMode>,
+  </React.StrictMode>,
 )
