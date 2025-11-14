@@ -104,7 +104,7 @@ export default function Login() {
             SteveAuto Group
           </h1>
           <p className="text-[15px] font-light opacity-90 mb-4">
-            Empire Control Center
+            Empire Control Center fuck fuck fuck fuk fuc k
           </p>
 
           {/* Social Icons */}
